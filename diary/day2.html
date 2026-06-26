@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day 2 - Python Execution Model &amp; Memory Management</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="shortcut icon" href="../assets/images/favicon.png" type="image/x-icon">
+    <link rel="stylesheet" href="../style.css?v=5">
+</head>
+
+<body>
+
+    <header class="entry-head ch1">
+            <nav class="entry-nav" aria-label="Diary">
+                <a href="../index.html#chapters">← All entries</a>
+                <a href="../index.html#ch1-title">Python, properly</a>
+            </nav>
+            <h1>Day 2: Python Execution Model &amp; Memory Management</h1>
+            <div class="entry-facts">
+                <p><strong>Training:</strong> Agentic AI Training</p>
+                <p><strong>Organisation:</strong> Auribises Technologies</p>
+            </div>
+        </header>
+
+    <main class="day-page">
+
+        <h2>Learning Objectives</h2>
+        <p>Today's session focused on understanding Python's internal execution model rather than writing complex programs. We explored how Python executes a program, manages memory, stores objects, and organizes data using different types of containers.</p>
+        <h2>Topics Covered</h2>
+        <ul>
+        <li>Python Installation</li>
+        <li><code>__name__</code> (Dunder Variable)</li>
+        <li>Process and Threads</li>
+        <li>Stack &amp; Heap Memory</li>
+        <li>Model, Container, and Object</li>
+        <li>Single Value Container</li>
+        <li>Multi Value Container</li>
+        <li>Reference Variables</li>
+        <li>List</li>
+        <li>Tuple</li>
+        </ul>
+        <h2>1. Python Installation</h2>
+        <p>Python was successfully installed and configured on the system. We also learned how to execute Python programs from the terminal.</p>
+        <h2>2. Dunder Variable (<code>__name__</code>)</h2>
+        <p><code>__name__</code> is one of Python's built-in magic (dunder) variables. It helps determine whether a Python file is being executed directly or imported into another Python file.</p>
+        <h3>Program</h3>
+        <p><strong>Source Code:</strong> <code>code/01_dunder_variable.py</code></p>
+        <h3>Program Screenshot</h3>
+        <p><em>(Insert your code screenshot here)</em></p>
+        <h3>Output Screenshot</h3>
+        <p><em>(Insert terminal output here)</em></p>
+        <h3>Observation</h3>
+        <ul>
+        <li>When a file is executed directly, <code>__name__</code> becomes <code>__main__</code>.</li>
+        <li>Python executes statements sequentially from top to bottom.</li>
+        </ul>
+        <h2>3. Process and Threads</h2>
+        <p>Whenever a Python program starts, the Operating System creates a <strong>Process</strong>.</p>
+        <p>A Process contains:</p>
+        <ul>
+        <li>Program Code</li>
+        <li>Memory</li>
+        <li>Resources</li>
+        <li>Threads</li>
+        </ul>
+        <p>Every Process contains one <strong>Main Thread</strong>, and additional <strong>Child Threads</strong> can be created if required.</p>
+        <p>Tasks inside a single thread execute sequentially.</p>
+        <h3>Class Diagram</h3>
+        <p><em>(Insert Process &amp; Thread diagram here)</em></p>
+        <h3>Key Points</h3>
+        <ul>
+        <li>Every Python program runs inside a Process.</li>
+        <li>Every Process has one Main Thread.</li>
+        <li>Child Threads can also be created.</li>
+        <li>Tasks inside one thread execute sequentially.</li>
+        </ul>
+        <h2>4. Stack and Heap Memory</h2>
+        <p>Python mainly uses two memory areas during execution.</p>
+        <h2>Stack Memory</h2>
+        <p>Stores:</p>
+        <ul>
+        <li>Reference Variables</li>
+        <li>Function Calls</li>
+        </ul>
+        <h2>Heap Memory</h2>
+        <p>Stores:</p>
+        <ul>
+        <li>Actual Objects</li>
+        <li>Values created during execution</li>
+        </ul>
+        <h3>Memory Diagram</h3>
+        <p><em>(Insert Stack &amp; Heap Memory diagram here)</em></p>
+        <h3>Observation</h3>
+        <p>Variables never store the actual data.</p>
+        <p>Instead, they store the <strong>reference (memory address)</strong> of objects stored in Heap Memory.</p>
+        <h2>5. Model, Container and Object</h2>
+        <p>One interesting concept discussed during today's session was that the terms <strong>Model</strong>, <strong>Container</strong>, and <strong>Object</strong> refer to the same entity but are used in different contexts.</p>
+        <table><thead><tr><th>Term</th><th>Context</th></tr></thead><tbody><tr><td>Model</td><td>Software Architecture</td></tr><tr><td>Container</td><td>Memory Management</td></tr><tr><td>Object</td><td>Programming</td></tr></tbody></table>
+        <p>Although the terminology changes, they all represent data stored and managed by Python.</p>
+        <h3>Types</h3>
+        <pre><code>Model / Container / Object
+│
+├── Single Value Container
+│
+└── Multi Value Container</code></pre>
+        <h2>6. Single Value Container</h2>
+        <p>A Single Value Container stores only one value.</p>
+        <p>Python variables are <strong>Reference Variables</strong>, meaning they store the reference (address) of an object instead of the object itself.</p>
+        <p>The <code>id()</code> function returns the identity (memory address) of an object.</p>
+        <p>When an immutable value changes, Python creates a <strong>new object</strong>, and the reference variable points to the new memory location.</p>
+        <h3>Program</h3>
+        <p><strong>Source Code:</strong> <code>code/02_single_value_container.py</code></p>
+        <h3>Program Screenshot</h3>
+        <p><em>(Insert screenshot here)</em></p>
+        <h3>Output Screenshot</h3>
+        <p><em>(Insert terminal output here)</em></p>
+        <h3>Observation</h3>
+        <ul>
+        <li>Variables store references.</li>
+        <li>Objects are stored in Heap Memory.</li>
+        <li>Updating immutable data creates a new object.</li>
+        <li>Multiple variables with the same immutable value may point to the same object.</li>
+        </ul>
+        <h2>7. Multi Value Container</h2>
+        <p>A Multi Value Container stores multiple values together.</p>
+        <p>Examples include:</p>
+        <ul>
+        <li>List</li>
+        <li>Tuple</li>
+        </ul>
+        <p>A Multi Value Container may contain:</p>
+        <ul>
+        <li><strong>Homogeneous Data</strong> (same data type)</li>
+        <li><strong>Heterogeneous Data</strong> (different data types)</li>
+        </ul>
+        <p>Nested containers are also possible.</p>
+        <h3>Program</h3>
+        <p><strong>Source Code:</strong> <code>code/03_multi_value_container.py</code></p>
+        <h3>Program Screenshot</h3>
+        <p><em>(Insert screenshot here)</em></p>
+        <h3>Output Screenshot</h3>
+        <p><em>(Insert terminal output here)</em></p>
+        <h3>Observation</h3>
+        <ul>
+        <li>Stores multiple values.</li>
+        <li>Can be homogeneous or heterogeneous.</li>
+        <li>Nested containers are supported.</li>
+        </ul>
+        <h2>8. List</h2>
+        <p>A List is a mutable, ordered collection that allows duplicate values.</p>
+        <h3>Properties</h3>
+        <ul>
+        <li>Ordered</li>
+        <li>Mutable</li>
+        <li>Duplicate values allowed</li>
+        </ul>
+        <h3>Program</h3>
+        <p><strong>Source Code:</strong> <code>code/03_multi_value_container.py</code></p>
+        <h3>Screenshot</h3>
+        <p><em>(Insert List example screenshot here)</em></p>
+        <h3>Observation</h3>
+        <p>List elements can be modified after creation.</p>
+        <h2>9. Tuple</h2>
+        <p>A Tuple is an immutable, ordered collection that allows duplicate values.</p>
+        <h3>Properties</h3>
+        <ul>
+        <li>Ordered</li>
+        <li>Immutable</li>
+        <li>Duplicate values allowed</li>
+        </ul>
+        <h3>Program</h3>
+        <p><strong>Source Code:</strong> <code>code/03_multi_value_container.py</code></p>
+        <h3>Screenshot</h3>
+        <p><em>(Insert Tuple example / error screenshot here)</em></p>
+        <h3>Observation</h3>
+        <p>Attempting to modify a tuple results in a <code>TypeError</code> because tuples are immutable.</p>
+        <h2>Programs Practiced</h2>
+        <table><thead><tr><th>Program</th><th>Description</th></tr></thead><tbody><tr><td><code>01_dunder_variable.py</code></td><td>Understanding the <code>__name__</code> magic variable</td></tr><tr><td><code>02_single_value_container.py</code></td><td>Reference variables, object creation, and memory behaviour</td></tr><tr><td><code>03_multi_value_container.py</code></td><td>Multi-value containers, Lists, and Tuples</td></tr></tbody></table>
+        <h2>Key Learnings</h2>
+        <ul>
+        <li>Understood the purpose of the <code>__name__</code> magic variable.</li>
+        <li>Learned how Python programs execute inside a Process.</li>
+        <li>Understood the difference between Main Thread and Child Threads.</li>
+        <li>Explored Stack and Heap Memory.</li>
+        <li>Learned that Python variables are Reference Variables.</li>
+        <li>Understood that <strong>Model</strong>, <strong>Container</strong>, and <strong>Object</strong> describe the same concept in different contexts.</li>
+        <li>Explored Single Value and Multi Value Containers.</li>
+        <li>Compared Lists and Tuples based on mutability.</li>
+        </ul>
+        <h2>Day 2 Summary</h2>
+        <p>Today's session focused on understanding Python's execution model and memory management. We explored how Python programs run inside a process, how tasks are executed using threads, and how memory is divided into Stack and Heap. We also learned how Python variables reference objects stored in memory and studied the concepts of Single Value and Multi Value Containers, along with the behavior of Lists and Tuples.</p>
+
+    </main>
+
+    <nav class="entry-pager" aria-label="Previous and next entry">
+        <a class="prev" href="day1.html">← Day 1</a>
+        <a class="next" href="day3.html">Day 3 →</a>
+    </nav>
+
+</body>
+
+</html>
