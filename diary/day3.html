@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day 3 - Hashing, Reference Copy &amp; Data Modeling</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="shortcut icon" href="../assets/images/favicon.png" type="image/x-icon">
+    <link rel="stylesheet" href="../style.css?v=5">
+</head>
+
+<body>
+
+    <header class="entry-head ch1">
+            <nav class="entry-nav" aria-label="Diary">
+                <a href="../index.html#chapters">← All entries</a>
+                <a href="../index.html#ch1-title">Python, properly</a>
+            </nav>
+            <h1>Day 3: Hashing, Reference Copy &amp; Data Modeling</h1>
+            <div class="entry-facts">
+                <p><strong>Date:</strong> 27 June 2026</p>
+                <p><strong>Training:</strong> Agentic AI Training</p>
+                <p><strong>Organisation:</strong> Auribises Technologies</p>
+            </div>
+        </header>
+
+    <main class="day-page">
+
+        <h2>Session Overview</h2>
+        <p>The third day focused on understanding how Python stores data in memory, the concept of hashing, and reference copy operations for different data structures.</p>
+        <p>The session also introduced organizing real-world application data (MakeMyTrip and BookMyShow) using Python collections such as Lists and Dictionaries.</p>
+        <h2>Topics Covered</h2>
+        <ul>
+        <li>Hashing</li>
+        <li>Hash Function</li>
+        <li>Hash Buckets</li>
+        <li>Hashing Numbers</li>
+        <li>Hashing Strings</li>
+        <li>Memory Representation</li>
+        <li>Single Value Containers</li>
+        <li>Multi Value Containers</li>
+        <li>Lists</li>
+        <li>Sets</li>
+        <li>Dictionaries</li>
+        <li>Reference Copy</li>
+        <li>Deep Understanding of Memory</li>
+        <li>Real-world Data Modeling</li>
+        </ul>
+        <h2>Practical Programs</h2>
+        <ul>
+        <li>Hashing Numbers</li>
+        <li>Hashing Strings</li>
+        <li>Reference Copy using Integer</li>
+        <li>Reference Copy using List</li>
+        <li>Reference Copy using Set</li>
+        <li>Reference Copy using Dictionary</li>
+        <li>Memory Visualization</li>
+        <li>MakeMyTrip Data Model</li>
+        <li>BookMyShow Data Model</li>
+        </ul>
+        <h2>Assignment</h2>
+        <p>Organize the following applications as Python Models:</p>
+        <ul>
+        <li>MakeMyTrip</li>
+        <li>BookMyShow</li>
+        </ul>
+        <p>Implement using</p>
+        <ul>
+        <li>List of Dictionaries</li>
+        <li>Dictionary containing Lists</li>
+        <li>Nested Dictionaries</li>
+        </ul>
+        <h2>Learning Outcome</h2>
+        <p>After completing Day 3, I learned:</p>
+        <ul>
+        <li>How hashing works internally.</li>
+        <li>Difference between value copy and reference copy.</li>
+        <li>Why mutable and immutable objects behave differently.</li>
+        <li>How Lists, Sets and Dictionaries are stored in memory.</li>
+        <li>How real applications organize their data.</li>
+        <li>Importance of structured data models before database implementation.</li>
+        </ul>
+
+        <h2>Detailed notes</h2>
+        <h3>1. Hashing</h3>
+        <p>Hashing is a technique used to convert data into a fixed-size integer called a Hash Code.</p>
+        <p>Hash Function</p>
+        <p>hash(x) = x % n</p>
+        <p>where</p>
+        <p>x = data n = number of buckets</p>
+        <p>Example</p>
+        <p>Number = 26</p>
+        <p>Buckets = 13</p>
+        <p>Hash</p>
+        <p>26 % 13 = 0</p>
+        <p>Store data inside Bucket 0.</p>
+        <img src="../assets/images/m-day03-hashing.jpg" alt="Hashing Memory" class="activity-image" loading="lazy">
+        <h3>Hashing of Strings</h3>
+        <p>Python internally computes hash values for strings.</p>
+        <p>Example</p>
+        <p>"Apple"</p>
+        <p>↓</p>
+        <p>hash("Apple")</p>
+        <p>↓</p>
+        <p>Large Integer</p>
+        <p>↓</p>
+        <p>Mapped to Bucket</p>
+        <h3>Why Hashing?</h3>
+        <ul>
+        <li>Fast Searching</li>
+        <li>Fast Insertion</li>
+        <li>Fast Deletion</li>
+        <li>Used in Dictionaries</li>
+        <li>Used in Sets</li>
+        <li>Used in Database Indexing</li>
+        <li>Used in Password Storage</li>
+        <li>Used in Caching</li>
+        </ul>
+        <h3>Memory Representation</h3>
+        <p>Single Value</p>
+        <p>x = 10</p>
+        <p>Memory</p>
+        <p>Variable</p>
+        <p>↓</p>
+        <p>Address</p>
+        <p>↓</p>
+        <p>Value</p>
+        <p>Multiple Values</p>
+        <p>List</p>
+        <p>student = ["John","Bob","Mike"]</p>
+        <p>Variable</p>
+        <p>↓</p>
+        <p>Reference</p>
+        <p>↓</p>
+        <p>List Object</p>
+        <p>↓</p>
+        <p>Each element stored separately</p>
+        <img src="../assets/images/m-day03-multi_value_in_memory.jpg" alt="Multi_Value" class="activity-image" loading="lazy">
+        <p>Dictionary</p>
+        <p>student = {</p>
+        <p>"name":"John",</p>
+        <p>"age":20</p>
+        <p>}</p>
+        <p>Variable</p>
+        <p>↓</p>
+        <p>Dictionary Object</p>
+        <p>↓</p>
+        <p>Key-Value pairs</p>
+        <p>Set</p>
+        <p>Stores only unique elements.</p>
+        <p>Internally uses hashing.</p>
+        <h3>Reference Copy</h3>
+        <p>Reference Copy means two variables point to the same object.</p>
+        <p>Example</p>
+        <p>data=[10,20,30,40,50]</p>
+        <p>number=data</p>
+        <p>Both variables point to the same list.</p>
+        <p>Changing one affects the other.</p>
+        <img src="../assets/images/m-day03-reference_copy_operation.jpg" alt="Reference Copy" class="activity-image" loading="lazy">
+        <h3>Immutable Objects</h3>
+        <p>Integer</p>
+        <p>Float</p>
+        <p>String</p>
+        <p>Tuple</p>
+        <p>They create new memory after modification.</p>
+        <h3>Mutable Objects</h3>
+        <p>List</p>
+        <p>Dictionary</p>
+        <p>Set</p>
+        <p>They modify the same memory.</p>
+        <h3>Practical Use Cases</h3>
+        <p>Reference copy is useful when</p>
+        <ul>
+        <li>Multiple modules use same data</li>
+        <li>Shared configurations</li>
+        <li>Cache objects</li>
+        <li>Large datasets</li>
+        <li>Game states</li>
+        <li>GUI components</li>
+        <li>MVC Architecture Models</li>
+        </ul>
+
+        <h2>Assignment - Data Modeling using Python Dictionaries</h2>
+        <h3>Objective</h3>
+        <p>The objective of this assignment was to observe real-world applications and organize their data using Python dictionaries and nested data structures.</p>
+        <p>The assignment focused on representing complex UI information in a structured manner without implementing any business logic.</p>
+        <h3>Assignment 1: MakeMyTrip Data Modeling</h3>
+        <h3>Problem Statement</h3>
+        <p>Analyze the MakeMyTrip flight booking page and organize the displayed information into a well-structured Python dictionary.</p>
+        <img src="../assets/images/m-day03-assignment_1.jpg" alt="Assignment 1" class="activity-image" loading="lazy">
+        <h3>Approach</h3>
+        <p>The complete flight booking information was represented using <strong>nested dictionaries</strong> to maintain a hierarchical relationship between different sections of the application.</p>
+        <p>The following components were modeled:</p>
+        <ul>
+        <li>Flight title</li>
+        <li>Coupon offers</li>
+        <li>Flight offers (Popular &amp; Cheapest)</li>
+        <li>Onward flight details</li>
+        <li>Return flight details</li>
+        <li>Additional offers and services</li>
+        </ul>
+        <h3>Data Structure Used</h3>
+        <pre><code>Dictionary
+│
+├── title
+├── coupon
+│   ├── MMTSECUREINT
+│   └── ICICIINTEMI
+│
+├── offer
+│   ├── Popular
+│   └── Cheapest
+│
+├── details
+│   ├── Onward
+│   └── Return
+│
+└── other_offers</code></pre>
+        <h3>Key Concepts Applied</h3>
+        <ul>
+        <li>Dictionary</li>
+        <li>Nested Dictionary</li>
+        <li>Key-Value Mapping</li>
+        <li>Hierarchical Data Organization</li>
+        <li>Real-world Data Modeling</li>
+        </ul>
+        <h3>Why Dictionary?</h3>
+        <p>A dictionary was selected because it:</p>
+        <ul>
+        <li>Stores data using meaningful keys.</li>
+        <li>Provides fast access to values using keys.</li>
+        <li>Represents hierarchical relationships efficiently.</li>
+        <li>Is easy to maintain and extend.</li>
+        <li>Closely resembles JSON objects used in modern web applications.</li>
+        </ul>
+        <h3>Learning Outcome</h3>
+        <p>Through this assignment, I learned how to:</p>
+        <ul>
+        <li>Analyze a real-world application interface.</li>
+        <li>Break complex UI into logical data components.</li>
+        <li>Represent hierarchical information using nested dictionaries.</li>
+        <li>Design scalable and readable data models.</li>
+        </ul>
+        <h3>Assignment 2: BookMyShow Data Modeling</h3>
+        <h3>Problem Statement</h3>
+        <p>Study the BookMyShow movie ticket booking interface and organize its seating information using Python data structures.</p>
+        <img src="../assets/images/m-day03-assignment_2.jpg" alt="Assignment 2" class="activity-image" loading="lazy">
+        <h3>Approach</h3>
+        <p>The theatre seating layout was represented using nested dictionaries.</p>
+        <p>The data model includes:</p>
+        <ul>
+        <li>Ticket Categories</li>
+        <li>Ticket Price</li>
+        <li>Row-wise Seat Arrangement</li>
+        <li>Individual Seat Numbers</li>
+        <li>Seat Availability Status</li>
+        <li>Wheelchair Accessible Seats</li>
+        </ul>
+        <h3>Data Structure Used</h3>
+        <pre><code>Dictionary
+│
+├── CLASSIC
+│   ├── price
+│   ├── A Row
+│   ├── B Row
+│   └── C Row
+│
+└── PRIME
+    ├── price
+    ├── D Row
+    ├── E Row
+    └── F Row</code></pre>
+        <h3>Key Concepts Applied</h3>
+        <ul>
+        <li>Dictionary</li>
+        <li>Nested Dictionary</li>
+        <li>Hierarchical Data Representation</li>
+        <li>Real-world Data Modeling</li>
+        <li>Structured Data Organization</li>
+        </ul>
+        <h3>Why Dictionary?</h3>
+        <p>A dictionary was chosen because it:</p>
+        <ul>
+        <li>Organizes seat categories efficiently.</li>
+        <li>Allows quick access to any row or seat.</li>
+        <li>Makes updating seat availability simple.</li>
+        <li>Provides a scalable structure for larger seating layouts.</li>
+        </ul>
+        <h3>Learning Outcome</h3>
+        <p>This assignment helped me understand how:</p>
+        <ul>
+        <li>Movie ticket booking systems organize seating information.</li>
+        <li>Hierarchical relationships can be represented using nested dictionaries.</li>
+        <li>Structured data models simplify data management and future expansion.</li>
+        </ul>
+        <h3>Overall Concepts Practiced</h3>
+        <ul>
+        <li>Dictionary</li>
+        <li>Nested Dictionary</li>
+        <li>Key-Value Mapping</li>
+        <li>Hierarchical Data Organization</li>
+        <li>Real-world Data Modeling</li>
+        <li>Structured Programming</li>
+        <li>Data Representation</li>
+        </ul>
+        <h3>Files Included</h3>
+        <table><thead><tr><th>File</th><th>Description</th></tr></thead><tbody><tr><td><code>makemytrip.py</code></td><td>Represents the MakeMyTrip flight booking interface using nested dictionaries.</td></tr><tr><td><code>bookmyshow.py</code></td><td>Represents the BookMyShow theatre seating layout using nested dictionaries.</td></tr></tbody></table>
+        <h3>Skills Gained</h3>
+        <ul>
+        <li>Python Dictionaries</li>
+        <li>Nested Dictionaries</li>
+        <li>Data Modeling</li>
+        <li>Problem Analysis</li>
+        <li>Hierarchical Data Representation</li>
+        <li>Real-world Application Modeling</li>
+        <li>Structured Programming</li>
+        </ul>
+        <h3>Conclusion</h3>
+        <p>This assignment strengthened my understanding of Python dictionaries by applying them to model real-world applications. It demonstrated how hierarchical and structured data can be represented efficiently using nested dictionaries, making the data more organized, scalable, and easier to maintain.</p>
+
+    </main>
+
+    <nav class="entry-pager" aria-label="Previous and next entry">
+        <a class="prev" href="day2.html">← Day 2</a>
+        <a class="next" href="day4.html">Day 4 →</a>
+    </nav>
+
+</body>
+
+</html>
