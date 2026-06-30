@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day 4 - Python Memory, Main Function, Loops, and Chess Board Pattern</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="shortcut icon" href="../assets/images/favicon.png" type="image/x-icon">
+    <link rel="stylesheet" href="../style.css?v=5">
+</head>
+
+<body>
+
+    <header class="entry-head ch1">
+            <nav class="entry-nav" aria-label="Diary">
+                <a href="../index.html#chapters">← All entries</a>
+                <a href="../index.html#ch1-title">Python, properly</a>
+            </nav>
+            <h1>Day 4: Python Memory, Main Function, Loops, and Chess Board Pattern</h1>
+            <div class="entry-facts">
+                <p><strong>Training:</strong> Agentic AI Training</p>
+                <p><strong>Organisation:</strong> Auribises Technologies</p>
+            </div>
+        </header>
+
+    <main class="day-page">
+
+        <h2>Session Overview</h2>
+        <p>The fourth day focused on understanding Python's execution flow, memory representation, iteration techniques, and nested loops.</p>
+        <p>The session introduced how Python stores Sets and Dictionaries in memory, the purpose of the <code>main()</code> function, different number systems, iteration over collections, and pattern generation using nested loops.</p>
+        <p>The day concluded with implementing a Chess Board pattern to understand multidimensional data traversal.</p>
+        <h2>Topics Covered</h2>
+        <h2>Memory Representation</h2>
+        <ul>
+        <li>Set in Memory</li>
+        <li>Dictionary in Memory</li>
+        <li>Stack Frame</li>
+        <li>Function Call Stack</li>
+        </ul>
+        <h2>Functions</h2>
+        <ul>
+        <li>main() Function</li>
+        <li>Purpose of main()</li>
+        <li><code>if __name__ == &quot;__main__&quot;:</code></li>
+        <li>Execution Flow</li>
+        </ul>
+        <h2>Number Systems</h2>
+        <ul>
+        <li>Binary</li>
+        <li>Octal</li>
+        <li>Hexadecimal</li>
+        </ul>
+        <h2>Iteration</h2>
+        <h3>Lists</h3>
+        <ul>
+        <li>Index Based Iteration</li>
+        <li>Enhanced For Loop</li>
+        </ul>
+        <h3>Dictionary</h3>
+        <ul>
+        <li>Iterating Keys</li>
+        <li>Iterating Values</li>
+        <li>Iterating Key-Value Pairs</li>
+        </ul>
+        <h3>While Loop</h3>
+        <ul>
+        <li>Counter Controlled Loop</li>
+        <li>Condition Controlled Loop</li>
+        </ul>
+        <h3>Nested Loops</h3>
+        <ul>
+        <li>Traversing Multidimensional Data</li>
+        <li>Pattern Printing</li>
+        </ul>
+        <h2>Pattern Programming</h2>
+        <ul>
+        <li>Chess Board Pattern</li>
+        <li>Nested Loop Logic</li>
+        <li>Row and Column Traversal</li>
+        </ul>
+        <h2>Learning Outcomes</h2>
+        <p>By the end of this session, I learned:</p>
+        <ul>
+        <li>How Sets and Dictionaries are stored in memory.</li>
+        <li>Python function execution using stack frames.</li>
+        <li>The purpose of the <code>main()</code> function.</li>
+        <li>Different number system representations.</li>
+        <li>Multiple methods of iterating through data structures.</li>
+        <li>Using nested loops to solve multidimensional problems.</li>
+        <li>Pattern generation through logical thinking.</li>
+        </ul>
+        <h2>Folder Structure</h2>
+        <pre><code>Day-04
+│
+├── README.md
+├── Notes.md
+├── code/
+├── assignment/
+└── images/</code></pre>
+        <h2>Technologies Used</h2>
+        <ul>
+        <li>Python 3</li>
+        <li>Visual Studio Code</li>
+        <li>Git</li>
+        <li>GitHub</li>
+        </ul>
+        <h2>Key Takeaways</h2>
+        <ul>
+        <li>Memory visualization improves understanding of data structures.</li>
+        <li><code>main()</code> controls program execution.</li>
+        <li>Loops are fundamental for data traversal.</li>
+        <li>Nested loops simplify multidimensional problems.</li>
+        <li>Pattern programming strengthens logical thinking.</li>
+        </ul>
+
+        <h2>Detailed notes</h2>
+        <h3>Set in Memory</h3>
+        <p>A Set stores unique and unordered elements.</p>
+        <h3>Characteristics</h3>
+        <ul>
+        <li>Mutable</li>
+        <li>No duplicate values</li>
+        <li>Unordered collection</li>
+        <li>Implemented using hashing</li>
+        </ul>
+        <h3>Memory Representation</h3>
+        <p>&lt;img width="652" height="377" alt="set_in_memory" src="https://github.com/user-attachments/assets/275ee880-beec-4d53-aaf1-aa05961dfe4a" /&gt;</p>
+        <h3>Dictionary in Memory</h3>
+        <p>Dictionary stores key-value pairs.</p>
+        <h3>Characteristics</h3>
+        <ul>
+        <li>Mutable</li>
+        <li>Keys are unique</li>
+        <li>Fast lookup using hashing</li>
+        </ul>
+        <h3>Memory Representation</h3>
+        <p>&lt;img width="546" height="325" alt="dict_in_memory" src="https://github.com/user-attachments/assets/dc7e876c-a61b-4b90-b076-4cc677b620b2" /&gt;</p>
+        <h3>Stack Frame</h3>
+        <p>Whenever a function is called,</p>
+        <ul>
+        <li>A new stack frame is created.</li>
+        <li>Local variables are stored inside the frame.</li>
+        <li>Frame is destroyed after function execution.</li>
+        </ul>
+        <p>&lt;img width="535" height="314" alt="main_frame" src="https://github.com/user-attachments/assets/71e8410c-82fa-4621-a1b5-66b212990cbf" /&gt;</p>
+        <h3>main() Function</h3>
+        <p>Python executes code from top to bottom.</p>
+        <p>Using</p>
+        <pre><code class="language-python">if __name__ == &quot;__main__&quot;:</code></pre>
+        <p>ensures that specific code runs only when the file is executed directly.</p>
+        <p>Benefits</p>
+        <ul>
+        <li>Better modularity</li>
+        <li>Code reusability</li>
+        <li>Prevents unintended execution during imports</li>
+        </ul>
+        <h3>Number Systems and Memory Address Representation</h3>
+        <p>In Python, every object created in memory has a unique identity, which can be obtained using the built-in <code>id()</code> function.</p>
+        <pre><code class="language-python">x = 100
+
+print(id(x))</code></pre>
+        <p><strong>Output (Example)</strong></p>
+        <pre><code>2398475620880</code></pre>
+        <p>The value returned by <code>id()</code> is an integer representing the memory address (or object identity). Since memory addresses are commonly represented in <strong>Hexadecimal</strong>, Python provides functions to convert numbers into different number systems.</p>
+        <h3>Using <code>hex()</code> with <code>id()</code></h3>
+        <p>The memory address returned by <code>id()</code> can be converted into hexadecimal using the <code>hex()</code> function.</p>
+        <pre><code class="language-python">x = 100
+
+print(id(x))
+print(hex(id(x)))</code></pre>
+        <p><strong>Output (Example)</strong></p>
+        <pre><code>2398475620880
+0x22e7a67d090</code></pre>
+        <p>Here,</p>
+        <ul>
+        <li><code>id(x)</code> returns the object's identity.</li>
+        <li><code>hex(id(x))</code> converts that identity into hexadecimal format.</li>
+        <li>The prefix <code>0x</code> indicates a hexadecimal number.</li>
+        </ul>
+        <p>This representation is widely used in debugging, memory visualization, and low-level programming because hexadecimal values are shorter and easier to interpret than large decimal numbers.</p>
+        <h3>Binary Number System (<code>bin()</code>)</h3>
+        <ul>
+        <li>Base: <strong>2</strong></li>
+        <li>Digits Used: <strong>0 and 1</strong></li>
+        </ul>
+        <pre><code class="language-python">num = 25
+
+print(bin(num))</code></pre>
+        <p><strong>Output</strong></p>
+        <pre><code>0b11001</code></pre>
+        <p>The prefix <code>0b</code> represents a binary number.</p>
+        <h3>Octal Number System (<code>oct()</code>)</h3>
+        <ul>
+        <li>Base: <strong>8</strong></li>
+        <li>Digits Used: <strong>0 to 7</strong></li>
+        </ul>
+        <pre><code class="language-python">num = 25
+
+print(oct(num))</code></pre>
+        <p><strong>Output</strong></p>
+        <pre><code>0o31</code></pre>
+        <p>The prefix <code>0o</code> represents an octal number.</p>
+        <h3>Hexadecimal Number System (<code>hex()</code>)</h3>
+        <ul>
+        <li>Base: <strong>16</strong></li>
+        <li>Digits Used: <strong>0–9 and A–F</strong></li>
+        </ul>
+        <pre><code class="language-python">num = 255
+
+print(hex(num))</code></pre>
+        <p><strong>Output</strong></p>
+        <pre><code>0xff</code></pre>
+        <p>The prefix <code>0x</code> represents a hexadecimal number.</p>
+        <table><thead><tr><th>Function</th><th>Purpose</th><th>Example Output</th></tr></thead><tbody><tr><td><code>id()</code></td><td>Returns the unique identity (memory address) of an object</td><td><code>2398475620880</code></td></tr><tr><td><code>hex(id())</code></td><td>Displays the memory address in hexadecimal format</td><td><code>0x22e7a67d090</code></td></tr><tr><td><code>bin()</code></td><td>Converts a decimal number to binary</td><td><code>0b11001</code></td></tr><tr><td><code>oct()</code></td><td>Converts a decimal number to octal</td><td><code>0o31</code></td></tr><tr><td><code>hex()</code></td><td>Converts a decimal number to hexadecimal</td><td><code>0xff</code></td></tr></tbody></table>
+        <h3>Key Takeaway</h3>
+        <p>The <code>id()</code> function helps identify the memory location (object identity) of an object. Since memory addresses are conventionally represented in hexadecimal, <code>hex(id(object))</code> provides a more readable representation. The <code>bin()</code>, <code>oct()</code>, and <code>hex()</code> functions are useful for converting decimal numbers into different number systems, which are commonly used in computer architecture, debugging, and system-level programming.</p>
+        <h3>Iteration (Loops)</h3>
+        <p>Loops are used to execute a block of code repeatedly. They simplify repetitive tasks and make programs more efficient.</p>
+        <h3>List Iteration</h3>
+        <p>Python provides multiple ways to iterate through a list.</p>
+        <h3>1. Index-Based Iteration</h3>
+        <p>This method uses the index position of each element.</p>
+        <h3>Syntax</h3>
+        <pre><code class="language-python">for index in range(len(list_name)):
+    # Access element using index</code></pre>
+        <h3>Example</h3>
+        <pre><code class="language-python">fruits = [&quot;Apple&quot;, &quot;Mango&quot;, &quot;Orange&quot;]
+
+for index in range(len(fruits)):
+    print(index, fruits[index])</code></pre>
+        <h3>Advantages</h3>
+        <ul>
+        <li>Access both index and value.</li>
+        <li>Useful when updating list elements.</li>
+        </ul>
+        <h3>2. Enhanced For Loop</h3>
+        <p>The enhanced for loop directly accesses each element without using an index.</p>
+        <h3>Syntax</h3>
+        <pre><code class="language-python">for element in iterable:
+    # Statements</code></pre>
+        <h3>Example</h3>
+        <pre><code class="language-python">fruits = [&quot;Apple&quot;, &quot;Mango&quot;, &quot;Orange&quot;]
+
+for fruit in fruits:
+    print(fruit)</code></pre>
+        <h3>Advantages</h3>
+        <ul>
+        <li>Simple and readable.</li>
+        <li>No need to manage index values.</li>
+        </ul>
+        <h3>Dictionary Iteration</h3>
+        <p>Dictionaries can be traversed using keys, values, or key-value pairs.</p>
+        <h3>Iterating Through Keys</h3>
+        <h3>Syntax</h3>
+        <pre><code class="language-python">for key in dictionary_name:
+    # Statements</code></pre>
+        <h3>Example</h3>
+        <pre><code class="language-python">student = {
+    &quot;name&quot;: &quot;Mannat&quot;,
+    &quot;age&quot;: 20
+}
+
+for key in student:
+    print(key)</code></pre>
+        <h3>Iterating Through Values</h3>
+        <h3>Syntax</h3>
+        <pre><code class="language-python">for value in dictionary_name.values():
+    # Statements</code></pre>
+        <h3>Example</h3>
+        <pre><code class="language-python">for value in student.values():
+    print(value)</code></pre>
+        <h3>Iterating Through Key-Value Pairs</h3>
+        <h3>Syntax</h3>
+        <pre><code class="language-python">for key, value in dictionary_name.items():
+    # Statements</code></pre>
+        <h3>Example</h3>
+        <pre><code class="language-python">for key, value in student.items():
+    print(key, value)</code></pre>
+        <h3>While Loop</h3>
+        <p>A <code>while</code> loop executes repeatedly as long as the given condition evaluates to <code>True</code>.</p>
+        <h3>Syntax</h3>
+        <pre><code class="language-python">while condition:
+    # Statements</code></pre>
+        <h3>Example</h3>
+        <pre><code class="language-python">count = 1
+
+while count &lt;= 5:
+    print(count)
+    count += 1</code></pre>
+        <h3>Characteristics</h3>
+        <ul>
+        <li>Condition-controlled loop.</li>
+        <li>Best suited when the number of iterations is unknown beforehand.</li>
+        <li>Ensure the loop condition eventually becomes <code>False</code> to avoid an infinite loop.</li>
+        </ul>
+        <h3>Nested Loops</h3>
+        <p>Nested loops are loops inside another loop. They are commonly used to process multidimensional data such as matrices, tables, and patterns.</p>
+        <h3>Syntax</h3>
+        <pre><code class="language-python">for outer_variable in outer_iterable:
+    for inner_variable in inner_iterable:
+        # Statements</code></pre>
+        <h3>Example</h3>
+        <pre><code class="language-python">for row in range(3):
+    for column in range(3):
+        print(&quot;*&quot;, end=&quot; &quot;)
+    print()</code></pre>
+        <h3>Applications</h3>
+        <ul>
+        <li>Matrix traversal</li>
+        <li>Pattern printing</li>
+        <li>Chess board representation</li>
+        <li>Two-dimensional data processing</li>
+        </ul>
+        <h3>Chess Board Pattern</h3>
+        <p>Uses</p>
+        <ul>
+        <li>Nested loops</li>
+        <li>Row index</li>
+        <li>Column index</li>
+        </ul>
+        <p>Alternating values create the chess board structure.</p>
+        <p>&lt;img width="604" height="161" alt="chess_board" src="https://github.com/user-attachments/assets/2a2d676e-134c-4eb6-810b-c820d840f016" /&gt;</p>
+        <h3>Summary</h3>
+        <p>Today's session focused on memory visualization, execution flow, iteration techniques, and nested loop applications.</p>
+
+        <h2>Assignment - Chess Board Pattern</h2>
+        <h3>Objective</h3>
+        <p>The objective of this assignment was to understand multidimensional data representation using nested loops by creating a Chess Board pattern.</p>
+        <h3>Problem Statement</h3>
+        <p>Design a Chess Board structure using Python.</p>
+        <p>The board should represent alternating black and white squares using logical conditions and nested loops.</p>
+        <h3>Approach</h3>
+        <p>The solution uses nested loops.</p>
+        <ul>
+        <li>Outer loop represents rows.</li>
+        <li>Inner loop represents columns.</li>
+        <li>A condition determines whether a square should be black or white based on row and column indices.</li>
+        </ul>
+        <h3>Concepts Applied</h3>
+        <ul>
+        <li>Nested Loops</li>
+        <li>Pattern Programming</li>
+        <li>Conditional Statements</li>
+        <li>Multidimensional Traversal</li>
+        <li>Matrix Representation</li>
+        </ul>
+        <h3>Logic</h3>
+        <pre><code>For each row
+
+    For each column
+
+        Check parity
+
+        Print alternating value</code></pre>
+        <h3>Output</h3>
+        <p>&lt;img width="604" height="161" alt="chess_board" src="https://github.com/user-attachments/assets/832af9d3-3135-44fa-a716-5550861c159e" /&gt;</p>
+        <h3>Learning Outcome</h3>
+        <p>Through this assignment, I learned:</p>
+        <ul>
+        <li>How nested loops work together.</li>
+        <li>Representing a 2D grid using loops.</li>
+        <li>Pattern generation using logical conditions.</li>
+        <li>Breaking complex patterns into smaller steps.</li>
+        </ul>
+        <h3>Skills Practiced</h3>
+        <ul>
+        <li>Nested Loops</li>
+        <li>Pattern Logic</li>
+        <li>Matrix Traversal</li>
+        <li>Problem Solving</li>
+        <li>Python Fundamentals</li>
+        </ul>
+        <h3>Conclusion</h3>
+        <p>This assignment strengthened my understanding of nested loops and multidimensional data traversal by implementing a Chess Board pattern. It demonstrated how logical conditions combined with iteration can be used to solve real-world grid-based problems efficiently.</p>
+
+        <h2>Screenshots</h2>
+        <img src="../assets/images/m-day04-chess_board.jpg" alt="Chess board" class="activity-image" loading="lazy">
+        <img src="../assets/images/m-day04-dict_in_memory.jpg" alt="Dict in memory" class="activity-image" loading="lazy">
+        <img src="../assets/images/m-day04-main_frame.jpg" alt="Main frame" class="activity-image" loading="lazy">
+        <img src="../assets/images/m-day04-set_in_memory.jpg" alt="Set in memory" class="activity-image" loading="lazy">
+        <img src="../assets/images/m-day04-set_use_hashing.jpg" alt="Set use hashing" class="activity-image" loading="lazy">
+
+    </main>
+
+    <nav class="entry-pager" aria-label="Previous and next entry">
+        <a class="prev" href="day3.html">← Day 3</a>
+        <a class="next" href="day5.html">Day 5 →</a>
+    </nav>
+
+</body>
+
+</html>
