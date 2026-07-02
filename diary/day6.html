@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day 6 - Functions, Debugging &amp; Memory Representation</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="shortcut icon" href="../assets/images/favicon.png" type="image/x-icon">
+    <link rel="stylesheet" href="../style.css?v=5">
+</head>
+
+<body>
+
+    <header class="entry-head ch1">
+            <nav class="entry-nav" aria-label="Diary">
+                <a href="../index.html#chapters">← All entries</a>
+                <a href="../index.html#ch1-title">Python, properly</a>
+            </nav>
+            <h1>Day 6: Functions, Debugging &amp; Memory Representation</h1>
+            <div class="entry-facts">
+                <p><strong>Date:</strong> 01 July 2026</p>
+                <p><strong>Training:</strong> Agentic AI Training</p>
+                <p><strong>Organisation:</strong> Auribises Technologies</p>
+            </div>
+        </header>
+
+    <main class="day-page">
+
+        <h2>Session Overview</h2>
+        <p>Day 06 focused on writing reusable code using functions and understanding how Python manages data in memory. The session began with debugging techniques using breakpoints and logs, followed by function creation, parameters, default arguments, variable-length arguments, keyword arguments, and return statements.</p>
+        <p>A major emphasis was placed on understanding how Python passes data to functions through reference copying, including single-value and multi-value objects using memory representation. The session also covered function redefinition and deep copying to avoid unintended modifications to mutable objects.</p>
+        <h2>Topics Covered</h2>
+        <ul>
+        <li>Debugging</li>
+        <li>Breakpoints</li>
+        <li>Logs</li>
+        <li>Functions</li>
+        <li>Parameters</li>
+        <li>Default Parameter Values</li>
+        <li>Reference Copy Operation</li>
+        <li>Single Value Objects</li>
+        <li>Multi Value Objects</li>
+        <li>Memory Representation</li>
+        <li>Function Redefinition</li>
+        <li>Variable Arguments (<code>*args</code>)</li>
+        <li>Keyword Arguments (<code>**kwargs</code>)</li>
+        <li>Deep Copy</li>
+        <li>Return Statement</li>
+        </ul>
+        <h2>Folder Structure</h2>
+        <pre><code>Day-06/
+│
+├── README.md
+├── Notes.md
+├── Assignment.md
+├── code/ 
+│   ├── functions.py
+│   ├── reference_copy.py
+│   ├── args_kwargs.py
+│   ├── deep_copy.py
+│   └── return_examples.py
+│
+└── images/</code></pre>
+        <h2>Learning Outcomes</h2>
+        <p>After completing Day 06, I can:</p>
+        <ul>
+        <li>Debug Python programs using breakpoints and logs.</li>
+        <li>Create and call functions.</li>
+        <li>Pass parameters with default values.</li>
+        <li>Understand Python's reference copy behavior.</li>
+        <li>Differentiate between mutable and immutable objects.</li>
+        <li>Use <code>*args</code> and <code>**kwargs</code>.</li>
+        <li>Redefine functions.</li>
+        <li>Perform deep copying when required.</li>
+        <li>Return values from functions effectively.</li>
+        </ul>
+        <h2>Key Takeaway</h2>
+        <p>Functions help write modular and reusable code, while understanding memory representation and reference copying helps prevent common programming errors.</p>
+
+        <h2>Detailed notes</h2>
+        <h3>1. Debugging</h3>
+        <p>Debugging is the process of finding and fixing errors in a program.</p>
+        <h3>Breakpoint</h3>
+        <p>A breakpoint pauses program execution at a specific line, allowing us to inspect variables and understand program flow.</p>
+        <h3>Logs</h3>
+        <p>Logs display messages during execution to help track program behavior and identify issues.</p>
+        <h3>2. Functions</h3>
+        <p>A function is a reusable block of code that performs a specific task.</p>
+        <h3>Syntax</h3>
+        <pre><code class="language-python">def function_name():
+    statements</code></pre>
+        <p>Example</p>
+        <pre><code class="language-python">def greet():
+    print(&quot;Hello!&quot;)
+
+greet()</code></pre>
+        <h3>3. Parameters</h3>
+        <p>Parameters allow values to be passed into a function.</p>
+        <p>Example</p>
+        <pre><code class="language-python">def greet(name):
+    print(&quot;Hello&quot;, name)
+
+greet(&quot;Mannat&quot;)</code></pre>
+        <h3>4. Default Parameter Values</h3>
+        <p>Default values are used when no argument is provided.</p>
+        <p>Example</p>
+        <pre><code class="language-python">def greet(name=&quot;Guest&quot;):
+    print(&quot;Hello&quot;, name)
+
+greet()
+greet(&quot;Mannat&quot;)</code></pre>
+        <h3>5. Reference Copy Operation</h3>
+        <p>Python passes object references to functions.</p>
+        <h3>Single Value Objects (Immutable)</h3>
+        <p>Examples:</p>
+        <ul>
+        <li>int</li>
+        <li>float</li>
+        <li>string</li>
+        <li>tuple</li>
+        </ul>
+        <p>Modifying them inside a function creates a new object.</p>
+        <h3>Multi Value Objects (Mutable)</h3>
+        <p>Examples:</p>
+        <ul>
+        <li>list</li>
+        <li>dictionary</li>
+        <li>set</li>
+        </ul>
+        <p>Changes made inside the function affect the original object.</p>
+        <h3>6. Memory Representation</h3>
+        <p>Python variables store references to objects in memory.</p>
+        <p>Understanding memory representation helps explain why immutable objects create new references while mutable objects can be modified directly.</p>
+        <h3>7. Function Redefinition</h3>
+        <p>A function can be redefined by declaring it again with the same name.</p>
+        <p>The latest definition replaces the previous one.</p>
+        <p>Example</p>
+        <pre><code class="language-python">def display():
+    print(&quot;Version 1&quot;)
+
+def display():
+    print(&quot;Version 2&quot;)
+
+display()</code></pre>
+        <p>Output</p>
+        <pre><code>Version 2</code></pre>
+        <h3>8. Variable Arguments (*args)</h3>
+        <p><code>*args</code> allows multiple positional arguments.</p>
+        <h3>Syntax</h3>
+        <pre><code class="language-python">def add(*args):
+    print(args)</code></pre>
+        <p>Example</p>
+        <pre><code class="language-python">add(10,20,30)</code></pre>
+        <h3>9. Keyword Arguments (**kwargs)</h3>
+        <p><code>**kwargs</code> allows multiple keyword arguments.</p>
+        <h3>Syntax</h3>
+        <pre><code class="language-python">def details(**kwargs):
+    print(kwargs)</code></pre>
+        <p>Example</p>
+        <pre><code class="language-python">details(name=&quot;Mannat&quot;, age=20)</code></pre>
+        <h3>10. Deep Copy</h3>
+        <p>Deep copy creates a completely independent copy of an object by creating a new list and copying each element from the original list.</p>
+        <p>This ensures that changes made to the new list do not affect the original list.</p>
+        <p>Example</p>
+        <pre><code class="language-python">list1 = [10, 20, 30, 40]
+
+list2 = []
+
+for value in list1:
+    list2.append(value)
+
+list2.append(50)
+
+print(list1)
+print(list2)</code></pre>
+        <p>Output</p>
+        <pre><code>[10, 20, 30, 40]
+[10, 20, 30, 40, 50]</code></pre>
+        <p>Here, <code>list2</code> is a separate copy of <code>list1</code>. Modifying <code>list2</code> does not change <code>list1</code>.</p>
+        <h3>11. Return Statement</h3>
+        <p>The <code>return</code> statement sends a value back to the caller.</p>
+        <h3>Syntax</h3>
+        <pre><code class="language-python">def function():
+    return value</code></pre>
+        <p>Example</p>
+        <pre><code class="language-python">def square(n):
+    return n*n
+
+result = square(5)
+print(result)</code></pre>
+        <h3>Key Learnings</h3>
+        <ul>
+        <li>Debugging helps identify and fix errors efficiently.</li>
+        <li>Functions improve code reusability.</li>
+        <li>Parameters make functions flexible.</li>
+        <li>Python uses reference copying while passing objects.</li>
+        <li>Mutable and immutable objects behave differently.</li>
+        <li><code>*args</code> and <code>**kwargs</code> allow flexible function arguments.</li>
+        <li>Deep copy prevents unintended modifications.</li>
+        <li>Return statements enable functions to produce results.</li>
+        </ul>
+
+        <h2>Assignment</h2>
+        <h3>Objective</h3>
+        <p>Practice writing reusable functions and understand how Python handles objects in memory.</p>
+        <h3>Topics Practiced</h3>
+        <ul>
+        <li>Creating Functions</li>
+        <li>Parameters</li>
+        <li>Default Parameters</li>
+        <li>Reference Copy</li>
+        <li>Mutable vs Immutable Objects</li>
+        <li>Memory Representation</li>
+        <li>Function Redefinition</li>
+        <li>Variable Arguments (<code>*args</code>)</li>
+        <li>Keyword Arguments (<code>**kwargs</code>)</li>
+        <li>Deep Copy</li>
+        <li>Return Statement</li>
+        <li>Debugging using Breakpoints and Logs</li>
+        </ul>
+        <h3>Practice Programs</h3>
+        <ul>
+        <li>Function to calculate the square of a number.</li>
+        <li>Function with default parameter values.</li>
+        <li>Program demonstrating mutable and immutable objects.</li>
+        <li>Program using <code>*args</code>.</li>
+        <li>Program using <code>**kwargs</code>.</li>
+        <li>Demonstration of deep copy.</li>
+        <li>Function returning multiple values.</li>
+        <li>Debugging programs using breakpoints and logs.</li>
+        </ul>
+        <h3>Expected Learning</h3>
+        <ul>
+        <li>Write modular and reusable programs.</li>
+        <li>Understand Python's memory model.</li>
+        <li>Pass flexible arguments to functions.</li>
+        <li>Prevent unintended side effects using deep copy.</li>
+        <li>Debug programs effectively using breakpoints and logs.</li>
+        </ul>
+        <h3>Outcome</h3>
+        <p>Successfully implemented various function-based programs while understanding debugging techniques, memory representation, and Python's object reference behavior.</p>
+
+    </main>
+
+    <nav class="entry-pager" aria-label="Previous and next entry">
+        <a class="prev" href="day5.html">← Day 5</a>
+        <a class="next" href="day7.html">Day 7 →</a>
+    </nav>
+
+</body>
+
+</html>
