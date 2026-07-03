@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day 7 - Recursion, Searching, Sorting and Filtering</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="shortcut icon" href="../assets/images/favicon.png" type="image/x-icon">
+    <link rel="stylesheet" href="../style.css?v=5">
+</head>
+
+<body>
+
+    <header class="entry-head ch1">
+            <nav class="entry-nav" aria-label="Diary">
+                <a href="../index.html#chapters">← All entries</a>
+                <a href="../index.html#ch1-title">Python, properly</a>
+            </nav>
+            <h1>Day 7: Recursion, Searching, Sorting and Filtering</h1>
+            <div class="entry-facts">
+                <p><strong>Date:</strong> 3 July 2026</p>
+                <p><strong>Training:</strong> Agentic AI Training</p>
+                <p><strong>Organisation:</strong> Auribises Technologies</p>
+            </div>
+        </header>
+
+    <main class="day-page">
+
+        <h2>Session Overview</h2>
+        <p>Day 07 focused on understanding <strong>Recursion</strong> and how recursive function calls are stored and executed in memory using <strong>Stack Frames</strong>.</p>
+        <p>We also explored:</p>
+        <ul>
+        <li>Recursive functions (<code>get_max</code>, <code>product</code>)</li>
+        <li>Function call stack and memory representation</li>
+        <li>Bubble Sort visualization using VisualGo</li>
+        <li>Searching, Sorting and Filtering concepts</li>
+        <li>Practical implementation on Flight Data</li>
+        </ul>
+        <h2>Topics Covered</h2>
+        <h2>1. Recursion</h2>
+        <ul>
+        <li>What is recursion?</li>
+        <li>Base condition</li>
+        <li>Recursive call</li>
+        <li>Stack frame creation</li>
+        <li>Function execution flow in memory</li>
+        </ul>
+        <h2>2. Recursive Programs</h2>
+        <ul>
+        <li><code>get_max()</code></li>
+        <li><code>product()</code></li>
+        </ul>
+        <h2>3. Searching</h2>
+        <ul>
+        <li>Linear Search</li>
+        <li>Search implementation on Data</li>
+        </ul>
+        <h2>4. Sorting</h2>
+        <ul>
+        <li>Bubble Sort</li>
+        <li>Bubble Sort visualization using VisualGo</li>
+        <li>Sorting flight data</li>
+        </ul>
+        <h2>5. Filtering</h2>
+        <ul>
+        <li>Filtering records based on conditions</li>
+        <li>Filtering flight data</li>
+        </ul>
+        <h2>Key Learning Outcomes</h2>
+        <p>Understanding how recursion works internally.</p>
+        <p>Understanding Stack and Heap memory during recursive calls.</p>
+        <p>Visualizing Bubble Sort.</p>
+        <p>Implementing Search, Sort and Filter operations on real-world data.</p>
+        <p>Applying programming concepts on Flight Management System.</p>
+        <h2>Files Included</h2>
+        <table><thead><tr><th>File</th><th>Description</th></tr></thead><tbody><tr><td>get_max.py</td><td>Find maximum element recursively</td></tr><tr><td>product.py</td><td>Recursive multiplication implementation</td></tr><tr><td>sort_flights.py</td><td>Sort flights</td></tr><tr><td>filter_flights.py</td><td>Filter flights</td></tr></tbody></table>
+        <h2>Concepts Learned</h2>
+        <ul>
+        <li>Recursion</li>
+        <li>Stack Frames</li>
+        <li>Heap Memory</li>
+        <li>Bubble Sort</li>
+        <li>Linear Search</li>
+        <li>Filtering</li>
+        <li>Real-world Data Processing</li>
+        </ul>
+        <h2>Output</h2>
+        <p>The code implementation can be found in the <code>Code</code> folder.</p>
+
+        <h2>Detailed notes</h2>
+        <h3>Recursion, Searching, Sorting and Filtering</h3>
+        <h3>Session Objectives</h3>
+        <p>The objective of this session was to:</p>
+        <ul>
+        <li>Understand the concept of Recursion.</li>
+        <li>Visualize how recursive functions execute in memory.</li>
+        <li>Learn Stack and Heap memory representation.</li>
+        <li>Understand Bubble Sort using VisualGo.</li>
+        <li>Study Searching and Filtering techniques.</li>
+        <li>Apply Search, Sort, and Filter operations on Flight Data.</li>
+        </ul>
+        <h3>1. Recursion</h3>
+        <h3>Definition</h3>
+        <p>Recursion is a programming technique in which a function calls itself to solve a smaller version of the same problem.</p>
+        <p>A recursive solution breaks a problem into smaller subproblems until a condition is reached where no further recursive calls are needed.</p>
+        <h3>Components of Recursion</h3>
+        <p>Every recursive function consists of two essential parts:</p>
+        <h3>1. Base Condition</h3>
+        <p>The condition that stops the recursive calls.</p>
+        <h3>2. Recursive Call</h3>
+        <p>The statement where the function calls itself with a smaller or modified input.</p>
+        <h3>Why Do We Need a Base Condition?</h3>
+        <p>Without a base condition:</p>
+        <ul>
+        <li>The function keeps calling itself indefinitely.</li>
+        <li>New stack frames continue to be created.</li>
+        <li>The stack memory eventually becomes full.</li>
+        <li>Python raises:</li>
+        </ul>
+        <pre><code class="language-text">RecursionError: Maximum recursion depth exceeded</code></pre>
+        <h3>How Recursion Executes in Memory</h3>
+        <p>Whenever a function is called:</p>
+        <ol>
+        <li>A new stack frame is created.</li>
+        <li>Function parameters are stored.</li>
+        <li>Local variables are stored.</li>
+        <li>Execution pauses when another recursive call is made.</li>
+        <li>Control moves to the new function call.</li>
+        </ol>
+        <p>This process continues until the base condition is reached.</p>
+        <p>After reaching the base condition:</p>
+        <ul>
+        <li>The most recent function call completes first.</li>
+        <li>The stack starts unwinding.</li>
+        <li>Results are returned back to previous function calls.</li>
+        </ul>
+        <p>This behavior follows:</p>
+        <h3>LIFO (Last In First Out)</h3>
+        <h3>Stack Memory</h3>
+        <p>The Stack stores:</p>
+        <ul>
+        <li>Function calls</li>
+        <li>Function parameters</li>
+        <li>Local variables</li>
+        <li>Return addresses</li>
+        <li>Execution state of functions</li>
+        </ul>
+        <p>Characteristics:</p>
+        <ul>
+        <li>Memory is allocated automatically.</li>
+        <li>Data is removed automatically when the function finishes.</li>
+        <li>Works on the LIFO principle.</li>
+        </ul>
+        <h3>Heap Memory</h3>
+        <p>The Heap stores:</p>
+        <ul>
+        <li>Lists</li>
+        <li>Dictionaries</li>
+        <li>Sets</li>
+        <li>Objects</li>
+        <li>Dynamically created data</li>
+        </ul>
+        <p>Characteristics:</p>
+        <ul>
+        <li>Objects remain in memory until no references exist.</li>
+        <li>Multiple variables can refer to the same object.</li>
+        </ul>
+        <h3>Memory Representation of Recursion</h3>
+        <p>During recursive execution:</p>
+        <ul>
+        <li>Multiple stack frames can point to the same object in the heap.</li>
+        <li>Only the function parameters and local variables are duplicated.</li>
+        <li>The actual data object is not copied unless explicitly created.</li>
+        </ul>
+        <p>This helps reduce memory usage.</p>
+        <img src="../assets/images/m-day07-recrusion.jpg" alt="Recrusion in Memory" class="activity-image" loading="lazy">
+        <h3>Recursive Problems Covered</h3>
+        <h3>1. get_max()</h3>
+        <p>Purpose:</p>
+        <ul>
+        <li>Find the maximum element from a collection using recursion.</li>
+        </ul>
+        <p>Concepts Practiced:</p>
+        <ul>
+        <li>Base condition</li>
+        <li>Recursive reduction</li>
+        <li>Returning values</li>
+        <li>Stack frame creation</li>
+        </ul>
+        <h3>2. product()</h3>
+        <p>Purpose:</p>
+        <ul>
+        <li>Compute multiplication recursively.</li>
+        </ul>
+        <p>Concepts Practiced:</p>
+        <ul>
+        <li>Recursive calls</li>
+        <li>Return statements</li>
+        <li>Problem reduction</li>
+        </ul>
+        <h3>Advantages of Recursion</h3>
+        <ul>
+        <li>Produces clean and readable code.</li>
+        <li>Suitable for divide-and-conquer problems.</li>
+        <li>Useful for tree and graph traversal.</li>
+        <li>Helps solve complex problems elegantly.</li>
+        </ul>
+        <h3>Disadvantages of Recursion</h3>
+        <ul>
+        <li>Consumes extra stack memory.</li>
+        <li>Function calls introduce overhead.</li>
+        <li>Can be slower than iterative solutions.</li>
+        <li>Incorrect base conditions may cause infinite recursion.</li>
+        </ul>
+        <h3>Real-World Applications of Recursion</h3>
+        <ul>
+        <li>File and folder traversal.</li>
+        <li>Tree traversal.</li>
+        <li>Binary Search.</li>
+        <li>Merge Sort.</li>
+        <li>Quick Sort.</li>
+        <li>Backtracking problems.</li>
+        <li>Dynamic Programming.</li>
+        <li>Parsing expressions.</li>
+        </ul>
+        <h3>Searching</h3>
+        <h3>Definition</h3>
+        <p>Searching is the process of finding a particular element from a collection of data.</p>
+        <p>The result of searching may be:</p>
+        <ul>
+        <li>Element found</li>
+        <li>Element not found</li>
+        </ul>
+        <h3>Linear Search</h3>
+        <p>Linear Search examines each element one by one until the desired element is found.</p>
+        <h3>Characteristics of Linear Search</h3>
+        <ul>
+        <li>Simple to implement.</li>
+        <li>Does not require sorted data.</li>
+        <li>Suitable for small datasets.</li>
+        <li>Sequential in nature.</li>
+        </ul>
+        <h3>Time Complexity</h3>
+        <h3>Best Case</h3>
+        <p>O(1)</p>
+        <h3>Average Case</h3>
+        <p>O(n)</p>
+        <h3>Worst Case</h3>
+        <p>O(n)</p>
+        <h3>Real-World Use Cases of Linear Search</h3>
+        <ul>
+        <li>Searching contacts in a small phone book.</li>
+        <li>Searching a student record.</li>
+        <li>Searching products in a small inventory.</li>
+        <li>Searching flights by destination.</li>
+        <li>Searching by airline name.</li>
+        </ul>
+        <h3>Sorting</h3>
+        <h3>Definition</h3>
+        <p>Sorting is the process of arranging data in a specific order.</p>
+        <p>Common orders:</p>
+        <ul>
+        <li>Ascending Order</li>
+        <li>Descending Order</li>
+        </ul>
+        <h3>Why Sorting is Important</h3>
+        <p>Sorting:</p>
+        <ul>
+        <li>Improves searching efficiency.</li>
+        <li>Organizes data.</li>
+        <li>Makes analysis easier.</li>
+        <li>Improves user experience.</li>
+        </ul>
+        <h3>Bubble Sort</h3>
+        <p>Bubble Sort repeatedly compares adjacent elements and swaps them if they are in the wrong order.</p>
+        <p>The largest element gradually moves toward the end of the collection after every pass.</p>
+        <h3>Characteristics of Bubble Sort</h3>
+        <ul>
+        <li>Comparison-based algorithm.</li>
+        <li>Stable sorting algorithm.</li>
+        <li>Easy to understand.</li>
+        <li>Inefficient for large datasets.</li>
+        </ul>
+        <h3>Time Complexity</h3>
+        <h3>Best Case</h3>
+        <p>O(n)</p>
+        <h3>Average Case</h3>
+        <p>O(n²)</p>
+        <h3>Worst Case</h3>
+        <p>O(n²)</p>
+        <h3>Space Complexity</h3>
+        <p>O(1)</p>
+        <h3>Bubble Sort Visualization</h3>
+        <p>Bubble Sort was visualized using:</p>
+        <h3>VisualGo</h3>
+        <p>VisualGo helped in understanding:</p>
+        <ul>
+        <li>Comparisons</li>
+        <li>Swapping</li>
+        <li>Number of passes</li>
+        <li>Movement of elements</li>
+        </ul>
+        <h3>Filtering</h3>
+        <h3>Definition</h3>
+        <p>Filtering is the process of selecting only those records that satisfy certain conditions.</p>
+        <p>Filtering does not modify the original data.</p>
+        <p>Instead, it creates a subset of the data.</p>
+        <h3>Examples of Filtering</h3>
+        <ul>
+        <li>Price less than ₹5000</li>
+        <li>Destination equals Delhi</li>
+        <li>Non-stop flights only</li>
+        <li>Airline equals Indigo</li>
+        </ul>
+        <h3>Importance of Filtering</h3>
+        <p>Filtering is widely used in:</p>
+        <ul>
+        <li>E-commerce websites</li>
+        <li>Flight booking systems</li>
+        <li>Hotel booking systems</li>
+        <li>Banking applications</li>
+        <li>Data analytics platforms</li>
+        </ul>
+        <h3>Flight Management System Implementation</h3>
+        <p>During the session, Search, Sort, and Filter operations were implemented on flight data.</p>
+        <h3>Search Operations</h3>
+        <p>Examples:</p>
+        <ul>
+        <li>Search by Flight Number</li>
+        <li>Search by Source</li>
+        <li>Search by Destination</li>
+        </ul>
+        <h3>Sort Operations</h3>
+        <p>Examples:</p>
+        <ul>
+        <li>Sort by Price</li>
+        <li>Sort by Duration</li>
+        <li>Sort by Departure Time</li>
+        </ul>
+        <h3>Filter Operations</h3>
+        <p>Examples:</p>
+        <ul>
+        <li>Flights under a certain price</li>
+        <li>Flights to a specific destination</li>
+        <li>Non-stop flights</li>
+        <li>Flights of a particular airline</li>
+        </ul>
+        <h3>Learning Outcomes</h3>
+        <p>By the end of this session, we were able to:</p>
+        <p>Understand recursion and stack frames.</p>
+        <p>Visualize function execution in memory.</p>
+        <p>Differentiate between Stack and Heap memory.</p>
+        <p>Implement recursive solutions.</p>
+        <p>Understand searching techniques.</p>
+        <p>Visualize Bubble Sort.</p>
+        <p>Apply searching, sorting, and filtering on real-world flight data.</p>
+        <p>Develop problem-solving skills using practical examples.</p>
+        <h3>Key Terms Learned</h3>
+        <ul>
+        <li>Recursion</li>
+        <li>Base Condition</li>
+        <li>Recursive Call</li>
+        <li>Stack Frame</li>
+        <li>Stack Memory</li>
+        <li>Heap Memory</li>
+        <li>Linear Search</li>
+        <li>Bubble Sort</li>
+        <li>Filtering</li>
+        <li>Flight Data Processing</li>
+        <li>Search Operation</li>
+        <li>Sort Operation</li>
+        <li>Filter Operation</li>
+        </ul>
+
+        <h2>Assignment: Flight Management System Assignment</h2>
+        <h3>Objective</h3>
+        <p>The objective of this assignment is to implement real-world data processing operations on flight data using Python.</p>
+        <p>The assignment focuses on three fundamental operations:</p>
+        <ul>
+        <li>Searching</li>
+        <li>Sorting</li>
+        <li>Filtering</li>
+        </ul>
+        <p>These operations are commonly used in applications like:</p>
+        <ul>
+        <li>MakeMyTrip</li>
+        <li>Goibibo</li>
+        <li>EaseMyTrip</li>
+        <li>Booking.com</li>
+        </ul>
+        <h3>Problem Statement</h3>
+        <p>Given a collection of flight records, implement functionalities that allow users to:</p>
+        <ol>
+        <li>Search for flights.</li>
+        <li>Sort flights based on different criteria.</li>
+        <li>Filter flights according to user requirements.</li>
+        </ol>
+        <h3>Concepts Practiced</h3>
+        <ul>
+        <li>Lists</li>
+        <li>Dictionaries</li>
+        <li>Functions</li>
+        <li>Loops</li>
+        <li>Conditional Statements</li>
+        <li>Searching Algorithms</li>
+        <li>Sorting Algorithms</li>
+        <li>Data Filtering</li>
+        <li>Real-world Data Processing</li>
+        </ul>
+        <h3>Assignment Structure</h3>
+        <pre><code class="language-text">Assignment/
+│
+├── README.md
+├── flight.py
+├── sort_flight.py
+└── filter_flights.py</code></pre>
+        <h3>1. Search Flights</h3>
+        <h3>Objective</h3>
+        <p>Find a particular flight from the available records.</p>
+        <h3>Search Criteria</h3>
+        <ul>
+        <li>Flight Code</li>
+        </ul>
+        <h3>Learning Outcomes</h3>
+        <ul>
+        <li>Data traversal</li>
+        <li>Conditional searching</li>
+        <li>Linear Search implementation</li>
+        </ul>
+        <h3>2. Sort Flights</h3>
+        <h3>Objective</h3>
+        <p>Arrange flights according to a specific property.</p>
+        <h3>Sorting Criteria</h3>
+        <ul>
+        <li>Price</li>
+        <li>Duration</li>
+        </ul>
+        <h3>Learning Outcomes</h3>
+        <ul>
+        <li>Comparison-based sorting</li>
+        <li>Bubble Sort implementation</li>
+        <li>Data organization</li>
+        </ul>
+        <h3>3. Filter Flights</h3>
+        <h3>Objective</h3>
+        <p>Display only those flights that satisfy certain conditions.</p>
+        <h3>Filter Criteria</h3>
+        <ul>
+        <li>Flights below a certain price</li>
+        <li>Flight Fare</li>
+        <li>Flight Duration</li>
+        <li>Flights of a particular airline</li>
+        </ul>
+        <h3>Learning Outcomes</h3>
+        <ul>
+        <li>Applying conditions on collections</li>
+        <li>Extracting subsets of data</li>
+        <li>Real-world filtering implementation</li>
+        </ul>
+        <h3>Features Implemented</h3>
+        <p>Search flights by Flight Code.</p>
+        <p>Sort flights using custom criteria.</p>
+        <p>Filter flights based on user requirements.</p>
+        <p>Process real-world data similar to flight booking platforms.</p>
+        <h3>Real-World Applications</h3>
+        <p>The concepts implemented in this assignment are widely used in:</p>
+        <ul>
+        <li>Flight Booking Systems</li>
+        <li>E-Commerce Websites</li>
+        <li>Banking Applications</li>
+        <li>Hotel Booking Platforms</li>
+        <li>Data Analytics Systems</li>
+        <li>Inventory Management Systems</li>
+        </ul>
+        <h3>Skills Gained</h3>
+        <p>By completing this assignment, I learned:</p>
+        <ul>
+        <li>How to process structured data.</li>
+        <li>How searching algorithms work.</li>
+        <li>How sorting algorithms organize data.</li>
+        <li>How filtering is implemented in real-world applications.</li>
+        <li>How multiple operations can be performed on the same dataset.</li>
+        </ul>
+        <h3>Conclusion</h3>
+        <p>This assignment provided practical exposure to implementing Search, Sort, and Filter operations on flight data and helped in understanding how real-world applications process and manage large collections of information.</p>
+
+    </main>
+
+    <nav class="entry-pager" aria-label="Previous and next entry">
+        <a class="prev" href="day6.html">← Day 6</a>
+        <a class="next" href="day8.html">Day 8 →</a>
+    </nav>
+
+</body>
+
+</html>
