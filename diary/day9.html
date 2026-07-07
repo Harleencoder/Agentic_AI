@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day 9 - Functions in Classes &amp; Circular Doubly Linked List</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="shortcut icon" href="../assets/images/favicon.png" type="image/x-icon">
+    <link rel="stylesheet" href="../style.css?v=5">
+</head>
+
+<body>
+
+    <header class="entry-head ch1">
+            <nav class="entry-nav" aria-label="Diary">
+                <a href="../index.html#chapters">← All entries</a>
+                <a href="../index.html#ch1-title">Python, properly</a>
+            </nav>
+            <h1>Day 9: Functions in Classes &amp; Circular Doubly Linked List</h1>
+            <div class="entry-facts">
+                <p><strong>Date:</strong> 5 July 2026</p>
+                <p><strong>Training:</strong> Agentic AI Training</p>
+                <p><strong>Organisation:</strong> Auribises Technologies</p>
+            </div>
+        </header>
+
+    <main class="day-page">
+
+        <h2>Topics Covered</h2>
+        <ul>
+        <li>Functions inside a Class</li>
+        <li>Returning data using Dictionary format</li>
+        <li>Song Management System</li>
+        <li>Circular Doubly Linked List</li>
+        <li>Hard-Coded Object Creation</li>
+        <li>Dynamic Object Creation</li>
+        <li>Node Linking using next and previous references</li>
+        <li>Circular Traversal</li>
+        <li>Flight Management System Assignment</li>
+        <li>Insertion and Deletion Operations in Circular Doubly Linked List</li>
+        </ul>
+        <h2>Concepts Learned</h2>
+        <h3>Function in Class</h3>
+        <p>Methods are functions defined inside a class that operate on the object's data.</p>
+        <h3>Returning Data using Dictionary</h3>
+        <p>Objects can return their information in dictionary format, making the data easier to display, process, or convert to JSON.</p>
+        <h3>Circular Doubly Linked List (CDLL)</h3>
+        <p>A linked list where:</p>
+        <ul>
+        <li>Every node has a <code>next</code> reference.</li>
+        <li>Every node has a <code>previous</code> reference.</li>
+        <li>Last node points to the first node.</li>
+        <li>First node points to the last node.</li>
+        </ul>
+        <h2>Implementations</h2>
+        <h3>Song Management System</h3>
+        <p>Created a <code>Song</code> class with:</p>
+        <ul>
+        <li>title</li>
+        <li>artist</li>
+        <li>duration</li>
+        <li>next_song</li>
+        <li>previous_song</li>
+        </ul>
+        <p>Implemented:</p>
+        <ul>
+        <li>Hard-coded Circular Doubly Linked List</li>
+        <li>Dynamic Circular Doubly Linked List</li>
+        </ul>
+        <h3>Flight Management System (Assignment)</h3>
+        <p>Implemented:</p>
+        <ul>
+        <li>Add flight at beginning</li>
+        <li>Add flight at end</li>
+        <li>Add flight in between</li>
+        <li>Delete flight from beginning</li>
+        <li>Delete flight from end</li>
+        <li>Delete flight from between</li>
+        <li>Circular traversal of flights</li>
+        </ul>
+        <h2>Learning Outcomes</h2>
+        <ul>
+        <li>Understand functions inside classes.</li>
+        <li>Understand node linking using references.</li>
+        <li>Implement Circular Doubly Linked List.</li>
+        <li>Perform insertion and deletion operations.</li>
+        <li>Design real-world systems using linked lists.</li>
+        </ul>
+
+        <h2>Detailed notes</h2>
+        <h3>Day-09 Notes</h3>
+        <h3>Functions in Class and Circular Doubly Linked List</h3>
+        <h3>1. Functions in Class</h3>
+        <p>Functions defined inside a class are called methods.</p>
+        <p>Methods operate on the data stored inside the object.</p>
+        <p>Example purposes of methods:</p>
+        <ul>
+        <li>Display data</li>
+        <li>Modify data</li>
+        <li>Delete data</li>
+        <li>Return data</li>
+        </ul>
+        <h3>2. Returning Data in Dictionary Format</h3>
+        <p>Objects can return their data as a dictionary.</p>
+        <p>Benefits:</p>
+        <ul>
+        <li>Easy to read</li>
+        <li>Easy to convert into JSON</li>
+        <li>Easy to send through APIs</li>
+        <li>Easy to store and manipulate</li>
+        </ul>
+        <p>Example structure:</p>
+        <p>{ "title": "Song Name", "artist": "Artist Name", "duration": "4:30" }</p>
+        <h3>3. Song Management System</h3>
+        <h3>Class: Song</h3>
+        <p>Attributes:</p>
+        <ul>
+        <li>title</li>
+        <li>artist</li>
+        <li>duration</li>
+        <li>next_song</li>
+        <li>previous_song</li>
+        </ul>
+        <p>Methods:</p>
+        <ul>
+        <li>__init__()</li>
+        <li>show_song()</li>
+        </ul>
+        <h3>4. Doubly Linked List</h3>
+        <p>Each node contains:</p>
+        <ol>
+        <li>Data</li>
+        <li>Next reference</li>
+        <li>Previous reference</li>
+        </ol>
+        <p>Structure:</p>
+        <p>Previous ← Node → Next</p>
+        <h3>5. Circular Doubly Linked List (CDLL)</h3>
+        <p>A Circular Doubly Linked List is a doubly linked list where:</p>
+        <ul>
+        <li>Last node points to first node.</li>
+        <li>First node points to last node.</li>
+        </ul>
+        <p>Structure:</p>
+        <p>Song1 ⇄ Song2 ⇄ Song3    ↓</p>
+        <p>↑ └─────────────────┘</p>
+        <h3>Advantages of CDLL</h3>
+        <ul>
+        <li>Traversal in both directions.</li>
+        <li>No NULL reference.</li>
+        <li>Easy implementation of playlists.</li>
+        <li>Efficient insertion and deletion.</li>
+        </ul>
+        <h3>6. Hard-Coded Circular Doubly Linked List</h3>
+        <p>Objects are manually created.</p>
+        <p>Links are manually established.</p>
+        <p>Example:</p>
+        <p>Song1 ⇄ Song2 ⇄ Song3</p>
+        <h3>7. Dynamic Circular Doubly Linked List</h3>
+        <p>Objects are created during program execution.</p>
+        <p>Nodes are linked dynamically.</p>
+        <p>Advantages:</p>
+        <ul>
+        <li>Flexible</li>
+        <li>Scalable</li>
+        <li>User-driven</li>
+        </ul>
+        <h3>8. Flight Management System</h3>
+        <h3>Class: Flight</h3>
+        <p>Possible Attributes:</p>
+        <ul>
+        <li>flight_number</li>
+        <li>airline_name</li>
+        <li>source</li>
+        <li>destination</li>
+        <li>departure_time</li>
+        <li>arrival_time</li>
+        <li>message</li>
+        <li>next_flight</li>
+        <li>previous_flight</li>
+        <li>duration</li>
+        </ul>
+        <h3>9. Operations on Circular Doubly Linked List</h3>
+        <h3>Insertion Operations</h3>
+        <h3>Add at Front</h3>
+        <p>New node becomes the head.</p>
+        <h3>Add at End</h3>
+        <p>New node becomes the last node.</p>
+        <h3>Add in Between</h3>
+        <p>Node is inserted between two existing nodes.</p>
+        <h3>Deletion Operations</h3>
+        <h3>Delete from Front</h3>
+        <p>Remove the head node.</p>
+        <h3>Delete from End</h3>
+        <p>Remove the tail node.</p>
+        <h3>Delete from Between</h3>
+        <p>Remove a node from the middle.</p>
+        <h3>10. Applications of Circular Doubly Linked List</h3>
+        <ul>
+        <li>Music Player Playlist</li>
+        <li>Browser Navigation</li>
+        <li>Image Slideshow</li>
+        <li>Flight Navigation System</li>
+        <li>Undo and Redo Operations</li>
+        <li>Round Robin Scheduling</li>
+        </ul>
+
+        <h2>Assignment - Flight Management System using Circular Doubly Linked List</h2>
+        <h3>Objective</h3>
+        <p>To implement a Flight Management System using Circular Doubly Linked List and perform insertion and deletion operations.</p>
+        <h3>Class: Flight</h3>
+        <h3>Attributes</h3>
+        <ul>
+        <li>flight_id</li>
+        <li>airline_name</li>
+        <li>source</li>
+        <li>destination</li>
+        <li>departure_time</li>
+        <li>arrival_time</li>
+        <li>fare</li>
+        <li>next_flight</li>
+        <li>previous_flight</li>
+        </ul>
+        <h3>Relationship</h3>
+        <p>Flight1 ⇄ Flight2 ⇄ Flight3 ⇄ Flight4 ↓ ↑└──────────────────────┘</p>
+        <h3>Operations Implemented</h3>
+        <h3>Insertion</h3>
+        <h3>Add Flight at Front</h3>
+        <p>Insert a new flight before the current head.</p>
+        <h3>Add Flight at End</h3>
+        <p>Insert a new flight after the current tail.</p>
+        <h3>Add Flight in Between</h3>
+        <p>Insert a flight between two existing flights.</p>
+        <h3>Deletion</h3>
+        <h3>Delete Flight from Front</h3>
+        <p>Remove the first flight from the list.</p>
+        <h3>Delete Flight from End</h3>
+        <p>Remove the last flight from the list.</p>
+        <h3>Delete Flight from Between</h3>
+        <p>Remove a flight from the middle of the list.</p>
+        <h3>Advantages of Using CDLL in Flight System</h3>
+        <ul>
+        <li>Bidirectional traversal.</li>
+        <li>Easy navigation between flights.</li>
+        <li>Efficient insertion and deletion.</li>
+        <li>Continuous circular navigation.</li>
+        <li>Suitable for booking and scheduling systems.</li>
+        </ul>
+        <h3>Learning Outcomes</h3>
+        <ul>
+        <li>Understanding of Circular Doubly Linked List.</li>
+        <li>Dynamic object creation.</li>
+        <li>Node manipulation using references.</li>
+        <li>Real-world implementation of linked lists.</li>
+        <li>Implementation of insertion and deletion operations.</li>
+        </ul>
+
+    </main>
+
+    <nav class="entry-pager" aria-label="Previous and next entry">
+        <a class="prev" href="day8.html">← Day 8</a>
+        <a class="next" href="day10.html">Day 10 →</a>
+    </nav>
+
+</body>
+
+</html>
