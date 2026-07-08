@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day 10 - Strings, String Formatting, and Toll Plaza Queue</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="shortcut icon" href="../assets/images/favicon.png" type="image/x-icon">
+    <link rel="stylesheet" href="../style.css?v=5">
+</head>
+
+<body>
+
+    <header class="entry-head ch1">
+            <nav class="entry-nav" aria-label="Diary">
+                <a href="../index.html#chapters">← All entries</a>
+                <a href="../index.html#ch1-title">Python, properly</a>
+            </nav>
+            <h1>Day 10: Strings, String Formatting, and Toll Plaza Queue</h1>
+            <div class="entry-facts">
+                <p><strong>Training:</strong> Agentic AI Training</p>
+                <p><strong>Organisation:</strong> Auribises Technologies</p>
+            </div>
+        </header>
+
+    <main class="day-page">
+
+        <h2>Session Overview</h2>
+        <p>The tenth day focused on working with text data in Python.</p>
+        <p>The session covered how strings are created and stored, why they are immutable, and how to extract and manipulate parts of a string using indexing and slicing. Different ways of formatting strings were also explored.</p>
+        <p>The practical part of the day was the Toll Plaza application, which combined classes, object composition, and a circular queue to model vehicles with FastTags passing through a toll booth.</p>
+        <h2>Topics Covered</h2>
+        <h2>Strings</h2>
+        <ul>
+        <li>Creating Strings (single, double and triple quotes)</li>
+        <li>Escape Characters</li>
+        <li>Immutability of Strings</li>
+        <li>String Methods (<code>upper()</code>, <code>split()</code>, <code>strip()</code> family)</li>
+        <li>Membership Check using <code>in</code></li>
+        </ul>
+        <h2>Indexing and Slicing</h2>
+        <ul>
+        <li>Positive Indexing</li>
+        <li>Negative Indexing</li>
+        <li>Slicing</li>
+        <li>Reversing a String using <code>[::-1]</code></li>
+        </ul>
+        <h2>String Operations</h2>
+        <ul>
+        <li>Concatenation</li>
+        <li>Repetition using <code>*</code></li>
+        <li>Removing unwanted characters using <code>rstrip()</code></li>
+        </ul>
+        <h2>String Formatting</h2>
+        <ul>
+        <li>f-strings</li>
+        <li><code>format()</code> with Positional Indexes</li>
+        <li><code>format_map()</code> with a Dictionary</li>
+        </ul>
+        <h2>Toll Plaza Application</h2>
+        <ul>
+        <li><code>FastTag</code> and <code>Vehicle</code> Classes</li>
+        <li>Composition (1 Vehicle has 1 FastTag)</li>
+        <li>Circular Queue (<code>TollPlazaQueue</code>)</li>
+        <li>Adding Vehicles to the Queue</li>
+        <li>Deducting Toll Tax from FastTag Balance</li>
+        <li>Forward and Backward Traversal</li>
+        </ul>
+        <h2>Learning Outcomes</h2>
+        <p>By the end of this session, I learned:</p>
+        <ul>
+        <li>How to create and manipulate strings in Python.</li>
+        <li>Why strings are immutable and what that means in memory.</li>
+        <li>Extracting data from strings using indexing and slicing.</li>
+        <li>Splitting text into keywords for simple decision making.</li>
+        <li>Formatting output using f-strings, <code>format()</code> and <code>format_map()</code>.</li>
+        <li>Modelling a real-world scenario using multiple classes.</li>
+        <li>Implementing a circular queue using <code>next</code> and <code>previous</code> references.</li>
+        </ul>
+        <h2>Folder Structure</h2>
+        <pre><code>Day-10
+│
+├── README.md
+├── Notes.md
+├── code/
+│   ├── string.py
+│   ├── string_formatting.py
+│   └── tollPlaza/
+│       ├── Vehicle_FastTag.py
+│       ├── using_queue.py
+│       └── tollPlaza.py
+├── assignment/
+│   └── README.md
+└── images/</code></pre>
+        <h2>Technologies Used</h2>
+        <ul>
+        <li>Python 3</li>
+        <li>Visual Studio Code</li>
+        <li>Git</li>
+        <li>GitHub</li>
+        </ul>
+        <h2>Key Takeaways</h2>
+        <ul>
+        <li>Strings never change in place; every operation creates a new string.</li>
+        <li>Slicing is a powerful tool for extracting parts of structured text such as vehicle registration numbers.</li>
+        <li><code>format_map()</code> makes it easy to fill a template from a dictionary.</li>
+        <li>Composition lets one object hold another (a Vehicle holds a FastTag).</li>
+        <li>A circular queue keeps the last element linked back to the first.</li>
+        </ul>
+
+        <h2>Detailed notes</h2>
+        <h3>Strings</h3>
+        <p>A string is a sequence of characters used to store text.</p>
+        <h3>Creating Strings</h3>
+        <pre><code class="language-python">cafe_name = &#x27;Johns Cafe&#x27;          # single quotes
+cafe_name = &quot;John&#x27;s Cafe&quot;         # double quotes (allows an apostrophe)
+cafe_name = &#x27;John\&#x27;s Cafe&#x27;        # escape character \</code></pre>
+        <p>Triple quotes are used for <strong>multi-line</strong> strings.</p>
+        <pre><code class="language-python">cafe_name = &quot;&quot;&quot;Johns Cafe
+Redwood Shores
++91 98765 12345
+&quot;&quot;&quot;</code></pre>
+        <table><thead><tr><th>Quote Style</th><th>Use</th></tr></thead><tbody><tr><td><code>&#x27;...&#x27;</code></td><td>Normal text</td></tr><tr><td><code>&quot;...&quot;</code></td><td>Text that contains a single quote</td></tr><tr><td><code>&quot;&quot;&quot;...&quot;&quot;&quot;</code></td><td>Multi-line text</td></tr><tr><td><code>\&#x27;</code></td><td>Escape a quote inside the same quote type</td></tr></tbody></table>
+        <h3>Strings are Immutable</h3>
+        <ul>
+        <li>A string <strong>cannot be changed</strong> after it is created.</li>
+        <li>Every manipulation creates a <strong>new string in memory</strong>.</li>
+        </ul>
+        <pre><code class="language-python">names = &#x27;john, jennie, jim, jack, joe&#x27;
+upper_case_names = names.upper()
+
+print(id(names))
+print(id(upper_case_names))</code></pre>
+        <p>The two <code>id()</code> values are different, which proves that <code>upper()</code> returned a new object instead of modifying <code>names</code>.</p>
+        <p>(Add Screenshot)</p>
+        <p>Other methods of the same kind: <code>lower()</code>, <code>capitalize()</code>.</p>
+        <h3>split()</h3>
+        <p><code>split()</code> breaks a string into a <strong>list</strong> using a separator.</p>
+        <pre><code class="language-python">names = &#x27;john, jennie, jim, jack, joe&#x27;
+print(names.split(&#x27;, &#x27;))</code></pre>
+        <p><strong>Output</strong></p>
+        <pre><code>[&#x27;john&#x27;, &#x27;jennie&#x27;, &#x27;jim&#x27;, &#x27;jack&#x27;, &#x27;joe&#x27;]</code></pre>
+        <h3>Use Case - Finding Keywords in an Order</h3>
+        <pre><code class="language-python">order = &#x27;i want to order chai samosa with pakora&#x27;
+keywords = order.split(&#x27; &#x27;)
+
+if &#x27;chai&#x27; in keywords:
+    print(&#x27;What kind of Tea you want ?&#x27;)</code></pre>
+        <ul>
+        <li>The sentence is split into words.</li>
+        <li>The <code>in</code> operator checks whether a keyword is present in the list.</li>
+        </ul>
+        <h3>Indexing</h3>
+        <p>Every character in a string has an index starting from <strong>0</strong>.</p>
+        <pre><code class="language-python">vehicle_reg_number = &#x27;PB10AL2937&#x27;</code></pre>
+        <table><thead><tr><th>P</th><th>B</th><th>1</th><th>0</th><th>A</th><th>L</th><th>2</th><th>9</th><th>3</th><th>7</th></tr></thead><tbody><tr><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td></tr><tr><td>-10</td><td>-9</td><td>-8</td><td>-7</td><td>-6</td><td>-5</td><td>-4</td><td>-3</td><td>-2</td><td>-1</td></tr></tbody></table>
+        <pre><code class="language-python">print(vehicle_reg_number[0])                          # P
+print(vehicle_reg_number[len(vehicle_reg_number)-1])  # 7
+print(vehicle_reg_number[-1])                         # 7
+print(vehicle_reg_number[-2])                         # 3</code></pre>
+        <ul>
+        <li><strong>Positive indexing</strong> counts from the start.</li>
+        <li><strong>Negative indexing</strong> counts from the end, so <code>-1</code> is always the last character.</li>
+        </ul>
+        <h3>Slicing</h3>
+        <p>Syntax</p>
+        <pre><code class="language-python">string[start:stop:step]</code></pre>
+        <ul>
+        <li><code>start</code> is included.</li>
+        <li><code>stop</code> is <strong>excluded</strong>.</li>
+        </ul>
+        <pre><code class="language-python">print(vehicle_reg_number[0:2])   # PB       -&gt; state code
+print(vehicle_reg_number[2:4])   # 10       -&gt; district code
+print(vehicle_reg_number[4:])    # AL2937   -&gt; from index 4 to the end
+print(vehicle_reg_number[:5])    # PB10A    -&gt; from the start to index 4</code></pre>
+        <h3>Reversing a String</h3>
+        <pre><code class="language-python">print(vehicle_reg_number[::-1])  # 7392LA01BP</code></pre>
+        <p>A step of <code>-1</code> walks through the string backwards. This is the <strong>Pythonic</strong> way to reverse a string.</p>
+        <h3>Concatenation and Repetition</h3>
+        <pre><code class="language-python">full_name = &#x27;John&#x27; + &#x27; &#x27; + &#x27;Watson&#x27;
+print(f&#x27;Full Name is: {full_name}&#x27;)
+
+line = &#x27;=&#x27; * 60
+print(line)</code></pre>
+        <ul>
+        <li><code>+</code> joins strings.</li>
+        <li><code>*</code> repeats a string and is handy for drawing separator lines.</li>
+        </ul>
+        <h3>strip(), lstrip() and rstrip()</h3>
+        <table><thead><tr><th>Method</th><th>Removes</th></tr></thead><tbody><tr><td><code>strip()</code></td><td>Characters from both ends</td></tr><tr><td><code>lstrip()</code></td><td>Characters from the left end</td></tr><tr><td><code>rstrip()</code></td><td>Characters from the right end</td></tr></tbody></table>
+        <p>By default whitespace is removed, but a specific character can also be given.</p>
+        <pre><code class="language-python">bill_amount = &#x27;23.45000&#x27;.rstrip(&#x27;0&#x27;)
+print(bill_amount)</code></pre>
+        <p><strong>Output</strong></p>
+        <pre><code>23.45</code></pre>
+        <h3>Simple Validation Idea</h3>
+        <p>A basic check on an email and password can be written with string operations.</p>
+        <pre><code class="language-python">if &#x27;@&#x27; in email and &#x27;.&#x27; in email and len(password) &gt; 8:
+    print(&#x27;Valid email and Valid Password&#x27;)
+else:
+    print(&#x27;InValid email or Password&#x27;)</code></pre>
+        <p>For real validation, <strong>regular expressions (regex)</strong> are used, for example to validate a vehicle registration number.</p>
+        <h3>String Formatting</h3>
+        <p>Three ways to put values into a string.</p>
+        <pre><code class="language-python">customer_name = &#x27;John&#x27;
+customer_phone = &#x27;+91 98765 12345&#x27;
+
+customer = {
+    &#x27;customer_name&#x27;: &#x27;John&#x27;,
+    &#x27;customer_phone&#x27;: &#x27;+91 98765 12345&#x27;
+}</code></pre>
+        <h3>1. f-string</h3>
+        <pre><code class="language-python">print(f&#x27;Customer Details: {customer_name} | {customer_phone}&#x27;)</code></pre>
+        <h3>2. format() with positions</h3>
+        <pre><code class="language-python">print(&#x27;Customer Details: {1} | {0}&#x27;.format(customer_name, customer_phone))</code></pre>
+        <ul>
+        <li><code>{0}</code> is the first argument and <code>{1}</code> is the second.</li>
+        <li>Changing the numbers changes the order, so this prints the phone number first.</li>
+        </ul>
+        <h3>3. format_map() with a dictionary</h3>
+        <pre><code class="language-python">print(&#x27;Customer Details: {customer_name} | {customer_phone}&#x27;.format_map(customer))</code></pre>
+        <ul>
+        <li>Placeholders use the <strong>dictionary keys</strong>.</li>
+        <li>Very useful when the data already comes as a dictionary (for example from a database).</li>
+        </ul>
+        <table><thead><tr><th>Method</th><th>Best For</th></tr></thead><tbody><tr><td>f-string</td><td>Simple, readable formatting</td></tr><tr><td><code>format()</code></td><td>Reordering values by position</td></tr><tr><td><code>format_map()</code></td><td>Filling a template from a dictionary</td></tr></tbody></table>
+        <h3>Toll Plaza Application</h3>
+        <p>Scenario: vehicles with a FastTag arrive at a toll plaza and wait in a queue. Toll is deducted from the FastTag balance.</p>
+        <h3>Classes</h3>
+        <pre><code>FastTag                 Vehicle
+-------                 -------
+fastTag_id              registration_number
+Bank                    type  (2W / 4W)
+Balance                 fastTag  ---&gt; 1 FastTag
+show()                  show()</code></pre>
+        <p><strong>1 Vehicle has 1 FastTag.</strong> This is called <strong>composition</strong>, because the <code>Vehicle</code> object stores a <code>FastTag</code> object inside it.</p>
+        <pre><code class="language-python">vehicle1 = vehicle(
+    registration_number=&#x27;PB10AL2937&#x27;,
+    type=&#x27;4W&#x27;,
+    fastTag=fastTag(fastTag_id=4019, Bank=&#x27;SBI&#x27;, Balance=500)
+)</code></pre>
+        <h3>TollPlazaQueue (Circular Queue)</h3>
+        <p>The queue keeps references to the <code>front</code> and the <code>end</code> vehicle, and every vehicle points to the <code>next</code> and <code>previous</code> vehicle.</p>
+        <pre><code>   +-------------------------------------------+
+   v                                           |
+[ v1 ] &lt;-&gt; [ v2 ] &lt;-&gt; [ v3 ] &lt;-&gt; [ v4 ] &lt;-&gt; [ v5 ]
+ front                                       end
+   |                                           ^
+   +-------------------------------------------+</code></pre>
+        <ul>
+        <li><code>end.next</code> points back to <code>front</code>.</li>
+        <li><code>front.previous</code> points to <code>end</code>.</li>
+        </ul>
+        <p>(Add Queue Diagram)</p>
+        <h3>Methods</h3>
+        <table><thead><tr><th>Method</th><th>Purpose</th></tr></thead><tbody><tr><td><code>add(vehicle)</code></td><td>Adds a vehicle at the end and links it to the front</td></tr><tr><td><code>deduct_toll_tax(vehicle)</code></td><td>Deducts toll if the balance is enough</td></tr><tr><td><code>delete()</code></td><td>Removes the front vehicle from the queue</td></tr><tr><td><code>show(traverse=True)</code></td><td>Prints all vehicles, forward or backward</td></tr></tbody></table>
+        <h3>Toll Rules in the Code</h3>
+        <table><thead><tr><th>Vehicle Type</th><th>Toll</th><th>Condition</th></tr></thead><tbody><tr><td>4W</td><td>₹100</td><td>Balance must be more than 100</td></tr><tr><td>Others (2W)</td><td>₹50</td><td>Balance must be more than 50</td></tr></tbody></table>
+        <p>If the balance is not enough, a <strong>low balance</strong> message is printed and the vehicle stays in the queue.</p>
+        <h3>Traversal</h3>
+        <pre><code class="language-python">vehicle = self.front
+while True:
+    vehicle.show()
+    vehicle = vehicle.next
+    if vehicle == self.front:
+        break</code></pre>
+        <p>Because the queue is circular, the loop stops when it reaches the <code>front</code> again.</p>
+        <h3>Things to Revisit</h3>
+        <ul>
+        <li>In <code>deduct_toll_tax()</code> the check is <code>vehicle.type == &#x27;4w&#x27;</code> (small w), but the data uses <code>&#x27;4W&#x27;</code> (capital W). The condition is never true, so every vehicle currently goes through the second branch and pays ₹50.</li>
+        <li><code>delete()</code> always removes the <strong>front</strong> vehicle, even if a different vehicle was the one charged.</li>
+        <li><code>next</code> and <code>previous</code> are added to the vehicle object only when it joins the queue; they are not declared in the <code>vehicle</code> class.</li>
+        </ul>
+        <p>(Add Output Screenshot)</p>
+        <h3>Summary</h3>
+        <p>Today's session focused on string handling (creation, immutability, indexing, slicing, formatting) and on applying classes, composition and a circular queue to build the Toll Plaza application.</p>
+
+        <h2>Assignment - Toll Plaza FastTag Queue</h2>
+        <h3>Objective</h3>
+        <p>The objective of this assignment was to model a real-world toll plaza using classes and a circular queue, and to deduct toll tax from a vehicle's FastTag balance.</p>
+        <h3>Problem Statement</h3>
+        <p>Design a Toll Plaza system in Python.</p>
+        <ul>
+        <li>A <strong>Vehicle</strong> has a registration number, a type (2W / 4W) and exactly one <strong>FastTag</strong>.</li>
+        <li>A <strong>FastTag</strong> has an id, a bank and a balance.</li>
+        <li>Vehicles wait in a <strong>Toll Plaza Queue</strong>.</li>
+        <li>When a vehicle reaches the booth, the toll is deducted from its FastTag balance.</li>
+        <li>If the balance is too low, the toll is not deducted.</li>
+        </ul>
+        <h3>Approach</h3>
+        <ul>
+        <li><code>fastTag</code> and <code>vehicle</code> classes are written in <code>Vehicle_FastTag.py</code>.</li>
+        <li>The <code>vehicle</code> class receives a <code>fastTag</code> object in its constructor (composition).</li>
+        <li><code>TollPlazaQueue</code> in <code>using_queue.py</code> stores <code>front</code>, <code>end</code> and <code>size</code>, and links vehicles with <code>next</code> and <code>previous</code>.</li>
+        <li><code>tollPlaza.py</code> creates five vehicles, adds them to the queue, shows the queue and deducts the toll for each one.</li>
+        </ul>
+        <h3>Concepts Applied</h3>
+        <ul>
+        <li>Classes and Constructors</li>
+        <li>Composition (Vehicle has a FastTag)</li>
+        <li>Circular Queue</li>
+        <li>Referencing Objects using <code>next</code> and <code>previous</code></li>
+        <li>Conditional Statements</li>
+        <li>Importing Classes from Other Files</li>
+        <li><code>main()</code> Function</li>
+        </ul>
+        <h3>Logic</h3>
+        <pre><code>Create FastTag and Vehicle objects
+
+Add every vehicle to the queue
+
+Show the queue
+
+For each vehicle
+
+    If 4W  -&gt; toll 100 (balance must be &gt; 100)
+    Else   -&gt; toll 50  (balance must be &gt; 50)
+
+    If balance is enough
+
+        Deduct toll
+        Remove vehicle from the front of the queue
+
+    Else
+
+        Print low balance message
+
+Print the size of the queue</code></pre>
+        <h3>Sample Data Used</h3>
+        <table><thead><tr><th>Registration No.</th><th>Type</th><th>FastTag Id</th><th>Bank</th><th>Balance</th></tr></thead><tbody><tr><td>PB10AL2937</td><td>4W</td><td>4019</td><td>SBI</td><td>500</td></tr><tr><td>KA12KC1212</td><td>4W</td><td>7890</td><td>ICICI</td><td>600</td></tr><tr><td>HR20AB1122</td><td>4W</td><td>6609</td><td>ICICI</td><td>50</td></tr><tr><td>PB10KC1220</td><td>4W</td><td>5152</td><td>SBI</td><td>1000</td></tr><tr><td>PB10BD3027</td><td>2W</td><td>2234</td><td>SBI</td><td>20</td></tr></tbody></table>
+        <h3>Output</h3>
+        <p>(Add Toll Plaza Output Screenshot)</p>
+        <h3>Learning Outcome</h3>
+        <p>Through this assignment, I learned:</p>
+        <ul>
+        <li>How to connect two classes using composition.</li>
+        <li>How a circular queue is built using <code>next</code> and <code>previous</code> references.</li>
+        <li>Splitting a program across multiple files and importing from them.</li>
+        <li>Writing business rules (minimum balance) with conditions.</li>
+        </ul>
+        <h3>Skills Practiced</h3>
+        <ul>
+        <li>Object-Oriented Programming</li>
+        <li>Data Structures (Queue)</li>
+        <li>Modular Programming</li>
+        <li>Problem Solving</li>
+        <li>Python Fundamentals</li>
+        </ul>
+        <h3>Conclusion</h3>
+        <p>This assignment applied object-oriented concepts and a circular queue to a practical toll plaza scenario. It showed how real-world entities such as vehicles and FastTags can be represented as objects that work together.</p>
+
+    </main>
+
+    <nav class="entry-pager" aria-label="Previous and next entry">
+        <a class="prev" href="day9.html">← Day 9</a>
+        <a class="next" href="day11.html">Day 11 →</a>
+    </nav>
+
+</body>
+
+</html>
