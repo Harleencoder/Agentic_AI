@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day 11 - File Handling, JSON, and Working with APIs</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="shortcut icon" href="../assets/images/favicon.png" type="image/x-icon">
+    <link rel="stylesheet" href="../style.css?v=5">
+</head>
+
+<body>
+
+    <header class="entry-head ch1">
+            <nav class="entry-nav" aria-label="Diary">
+                <a href="../index.html#chapters">← All entries</a>
+                <a href="../index.html#ch1-title">Python, properly</a>
+            </nav>
+            <h1>Day 11: File Handling, JSON, and Working with APIs</h1>
+            <div class="entry-facts">
+                <p><strong>Training:</strong> Agentic AI Training</p>
+                <p><strong>Organisation:</strong> Auribises Technologies</p>
+            </div>
+        </header>
+
+    <main class="day-page">
+
+        <h2>Session Overview</h2>
+        <p>The eleventh day focused on how Python programs read and write data outside the program itself.</p>
+        <p>The session covered reading and writing text files, converting between Python dictionaries and JSON, and fetching live data from a web API using the <code>requests</code> module. The Toll Plaza application from Day 10 was carried forward and used as input for a small file-analysis program.</p>
+        <h2>Topics Covered</h2>
+        <h2>File Handling</h2>
+        <ul>
+        <li>Opening Files using <code>open()</code></li>
+        <li>Reading a File (<code>read()</code> and <code>readlines()</code>)</li>
+        <li>Writing to a File (<code>&#x27;w&#x27;</code> mode)</li>
+        <li>Appending to a File (<code>&#x27;a&#x27;</code> mode)</li>
+        <li>Closing Files</li>
+        <li><code>with</code> Statement</li>
+        </ul>
+        <h2>JSON</h2>
+        <ul>
+        <li>What is JSON</li>
+        <li>Dictionary to JSON using <code>json.dumps()</code></li>
+        <li>JSON to Dictionary using <code>json.loads()</code></li>
+        </ul>
+        <h2>Working with APIs</h2>
+        <ul>
+        <li>Calling a REST API using <code>requests.get()</code></li>
+        <li>Reading the Response</li>
+        <li>Converting the Response to a Dictionary</li>
+        <li>Looping through a List of Articles</li>
+        <li>Building a News Reader (similar to the Inshorts app)</li>
+        </ul>
+        <h2>Object Analysis Program</h2>
+        <ul>
+        <li>Reading a Source File Line by Line</li>
+        <li>Counting Mentions of Each Class Name</li>
+        <li>Saving the Result in a CSV File</li>
+        </ul>
+        <h2>Toll Plaza (Continued)</h2>
+        <ul>
+        <li><code>TollPlaza</code> Folder Carried Forward from Day 10</li>
+        </ul>
+        <h2>Learning Outcomes</h2>
+        <p>By the end of this session, I learned:</p>
+        <ul>
+        <li>How to read a file line by line and display its content.</li>
+        <li>The difference between write mode and append mode.</li>
+        <li>Why files must be closed, and how <code>with</code> does it automatically.</li>
+        <li>Converting data between Python dictionaries and JSON strings.</li>
+        <li>Fetching data from an online API and extracting the required fields.</li>
+        <li>Combining file reading and writing in one small program.</li>
+        </ul>
+        <h2>Folder Structure</h2>
+        <pre><code>Day-11
+│
+├── README.md
+├── Notes.md
+├── code/
+│   ├── file_read.py
+│   ├── file_write.py
+│   ├── file_json.py
+│   ├── like_inshot_API.py
+│   ├── program.py
+│   ├── objectanalysis.csv
+│   ├── quotes.txt
+│   └── TollPlaza/
+│       ├── Vehicle_FastTag.py
+│       ├── using_queue.py
+│       └── tollPlaza.py
+├── assignment/
+│   └── README.md
+└── images/</code></pre>
+        <h2>Technologies Used</h2>
+        <ul>
+        <li>Python 3</li>
+        <li><code>json</code> module</li>
+        <li><code>requests</code> library</li>
+        <li>NewsAPI</li>
+        <li>Visual Studio Code</li>
+        <li>Git</li>
+        <li>GitHub</li>
+        </ul>
+        <h2>Key Takeaways</h2>
+        <ul>
+        <li>Files let a program store data permanently.</li>
+        <li>Append mode (<code>&#x27;a&#x27;</code>) keeps old data, while write mode (<code>&#x27;w&#x27;</code>) erases it.</li>
+        <li>JSON is the common text format for exchanging data between programs.</li>
+        <li>APIs return JSON that can be converted into a dictionary and used directly.</li>
+        <li>API keys are secrets and should not be written inside source code.</li>
+        </ul>
+
+        <h2>Detailed notes</h2>
+        <h3>File Handling</h3>
+        <p>A file allows a program to store data permanently, even after the program ends.</p>
+        <h3>Steps to Work with a File</h3>
+        <pre><code>Open  -&gt;  Read / Write  -&gt;  Close</code></pre>
+        <pre><code class="language-python">file = open(&#x27;file_name&#x27;, &#x27;mode&#x27;)</code></pre>
+        <h3>File Modes</h3>
+        <table><thead><tr><th>Mode</th><th>Meaning</th><th>If the file already exists</th></tr></thead><tbody><tr><td><code>&#x27;r&#x27;</code></td><td>Read</td><td>Reads it (error if missing)</td></tr><tr><td><code>&#x27;w&#x27;</code></td><td>Write</td><td><strong>Erases</strong> the old content</td></tr><tr><td><code>&#x27;a&#x27;</code></td><td>Append</td><td>Keeps old content and adds at the end</td></tr></tbody></table>
+        <h3>Reading a File</h3>
+        <pre><code class="language-python">with open(&#x27;tollPlaza.py&#x27;) as file:
+    lines = file.readlines()
+    for line in lines:
+        print(line)</code></pre>
+        <ul>
+        <li><code>read()</code> returns the <strong>whole content as one string</strong>.</li>
+        <li><code>readlines()</code> returns a <strong>list of lines</strong>.</li>
+        <li>Each line already ends with <code>\n</code>, and <code>print()</code> adds another one, so blank lines appear between lines in the output.</li>
+        </ul>
+        <pre><code class="language-python">data = file.read()
+print(type(data), len(data))       # str
+
+lines = file.readlines()
+print(type(lines), len(lines))     # list</code></pre>
+        <h3>with Statement</h3>
+        <pre><code class="language-python">with open(&#x27;tollPlaza.py&#x27;) as file:
+    ...</code></pre>
+        <ul>
+        <li>The file is <strong>closed automatically</strong> when the block ends.</li>
+        <li>Safer than calling <code>close()</code> manually, because the file closes even if an error occurs.</li>
+        </ul>
+        <h3>Writing a File</h3>
+        <pre><code class="language-python">file = open(&#x27;quotes.txt&#x27;, &#x27;a&#x27;)     # append mode
+quotes = input(&#x27;enter a quote:&#x27;)
+file.write(f&#x27;{quotes} \n&#x27;)
+file.close()
+print(&#x27;Quote added..&#x27;)</code></pre>
+        <ul>
+        <li><code>&#x27;a&#x27;</code> is used so earlier quotes are <strong>not erased</strong>.</li>
+        <li>Using <code>&#x27;w&#x27;</code> instead would replace the entire file every time the program runs.</li>
+        <li><code>\n</code> moves the next quote to a new line.</li>
+        <li><code>close()</code> saves and releases the file.</li>
+        </ul>
+        <p>(Add quotes.txt Screenshot)</p>
+        <h3>JSON</h3>
+        <p><strong>JSON (JavaScript Object Notation)</strong> is a text format used to exchange data between programs. It looks like a Python dictionary but it is actually a <strong>string</strong>.</p>
+        <p>Python provides the built-in <code>json</code> module.</p>
+        <pre><code class="language-python">import json
+
+order = {
+    &#x27;oid&#x27;: 1,
+    &#x27;customer&#x27;: &#x27;John&#x27;,
+    &#x27;dishes&#x27;: &#x27;dal, paneer, roti&#x27;,
+    &#x27;amount&#x27;: 500
+}</code></pre>
+        <h3>Dictionary to JSON - <code>dumps()</code></h3>
+        <pre><code class="language-python">json_order = json.dumps(order)
+
+print(type(json_order))   # &lt;class &#x27;str&#x27;&gt;
+print(json_order)</code></pre>
+        <h3>JSON to Dictionary - <code>loads()</code></h3>
+        <pre><code class="language-python">order_dictionary = json.loads(json_order)
+
+print(type(order_dictionary))   # &lt;class &#x27;dict&#x27;&gt;
+print(order_dictionary)</code></pre>
+        <table><thead><tr><th>Function</th><th>Direction</th><th>Result Type</th></tr></thead><tbody><tr><td><code>json.dumps()</code></td><td>Dictionary -&gt; JSON</td><td><code>str</code></td></tr><tr><td><code>json.loads()</code></td><td>JSON -&gt; Dictionary</td><td><code>dict</code></td></tr></tbody></table>
+        <p>Easy way to remember: <code>s</code> stands for <strong>string</strong>, so <code>dumps</code> = dump <strong>to string</strong> and <code>loads</code> = load <strong>from string</strong>.</p>
+        <h3>Working with an API</h3>
+        <p>An <strong>API</strong> lets one program request data from another over the internet. Many APIs reply in JSON.</p>
+        <h3>Flow</h3>
+        <pre><code>Python program  --request--&gt;  News API server
+Python program  &lt;--JSON-----  News API server
+        |
+   json.loads()
+        |
+   Python dictionary  -&gt;  read the fields we need</code></pre>
+        <h3>Code (News Reader)</h3>
+        <pre><code class="language-python">import requests
+import json
+
+newsapi_url = f&#x27;https://newsapi.org/v2/top-headlines?country=us&amp;apiKey={api_key}&#x27;
+response = requests.get(newsapi_url)
+
+news_json = response.text
+news_dictionary = json.loads(news_json)
+
+articles = news_dictionary[&#x27;articles&#x27;]
+for article in articles:
+    print(article[&#x27;title&#x27;])
+    print(article[&#x27;description&#x27;])
+    print(&#x27;~&#x27; * 30)</code></pre>
+        <h3>Explanation</h3>
+        <ul>
+        <li><code>requests.get(url)</code> sends the request and returns a response.</li>
+        <li><code>response.text</code> is the JSON as a <strong>string</strong>.</li>
+        <li><code>json.loads()</code> turns the string into a dictionary.</li>
+        <li><code>news_dictionary[&#x27;articles&#x27;]</code> is a <strong>list of articles</strong>, and each article is a dictionary with keys like <code>title</code> and <code>description</code>.</li>
+        <li>The loop prints a headline and its summary, which is the idea behind news apps like Inshorts.</li>
+        </ul>
+        <p>(Add API Output Screenshot)</p>
+        <h3>Note on API Keys</h3>
+        <p>An API key identifies and authorizes the user. It should <strong>not be typed directly in the code or pushed to GitHub</strong>. A safer way is to keep it in an environment variable.</p>
+        <pre><code class="language-python">import os
+api_key = os.getenv(&#x27;NEWS_API_KEY&#x27;)</code></pre>
+        <h3>Object Analysis Program</h3>
+        <p>A small program that combines <strong>reading</strong> and <strong>writing</strong> files.</p>
+        <h3>Goal</h3>
+        <p>Find how often each class name is used in <code>tollPlaza.py</code> and store the counts in a CSV file.</p>
+        <pre><code class="language-python">object = {
+    &#x27;vehicle&#x27;: 0,
+    &#x27;fastTag&#x27;: 0,
+    &#x27;TollPlazaQueue&#x27;: 0
+}
+
+file = open(&#x27;tollPlaza.py&#x27;, &#x27;r&#x27;)
+lines = file.readlines()
+for line in lines:
+    for i in object:
+        if i in line:
+            object[i] += 1
+
+with open(&#x27;objectanalysis.csv&#x27;, &#x27;a&#x27;) as files:
+    for i in object:
+        data = f&#x27;{i},{object[i]}\n&#x27;
+        files.write(data)</code></pre>
+        <h3>How it works</h3>
+        <ol>
+        <li>A dictionary stores each name with a counter starting at 0.</li>
+        <li>The source file is read line by line.</li>
+        <li>For every line, each name is checked with <code>in</code>, and its counter is increased if it appears.</li>
+        <li>The results are appended to <code>objectanalysis.csv</code>, one <code>name,count</code> pair per line.</li>
+        </ol>
+        <h3>Output (objectanalysis.csv)</h3>
+        <pre><code>vehicle,17
+fastTag,11
+TollPlazaQueue,2</code></pre>
+        <p>The count is the <strong>number of lines</strong> that mention the name, not the total number of times it appears, because a line is counted once even if the name occurs twice in it.</p>
+        <p>(Add CSV Screenshot)</p>
+        <h3>Toll Plaza (Continued)</h3>
+        <p>The <code>TollPlaza</code> folder (<code>Vehicle_FastTag.py</code>, <code>using_queue.py</code>, <code>tollPlaza.py</code>) is the same application built on Day 10. Here it is used as the <strong>input file</strong> for the object analysis program.</p>
+        <h3>Summary</h3>
+        <p>Today's session focused on reading and writing files, converting data between dictionaries and JSON, fetching live data from an API, and using these together in a small analysis program.</p>
+
+        <h2>Assignment - Object Analysis and News Reader</h2>
+        <h3>Objective</h3>
+        <p>The objective of this assignment was to practise file handling by analysing a Python source file and saving the result, and to practise JSON and API handling by building a simple news reader.</p>
+        <h3>Problem Statement</h3>
+        <h3>Part 1 - Object Analysis</h3>
+        <p>Read the <code>tollPlaza.py</code> file and find how many lines mention each of these names:</p>
+        <ul>
+        <li><code>vehicle</code></li>
+        <li><code>fastTag</code></li>
+        <li><code>TollPlazaQueue</code></li>
+        </ul>
+        <p>Store the result in a CSV file named <code>objectanalysis.csv</code>.</p>
+        <h3>Part 2 - News Reader</h3>
+        <p>Fetch the top headlines from an online news API and print the title and description of every article, similar to the Inshorts app.</p>
+        <h3>Approach</h3>
+        <h3>Part 1</h3>
+        <ul>
+        <li>Keep the names in a dictionary with a counter for each.</li>
+        <li>Read the file with <code>readlines()</code> and loop through every line.</li>
+        <li>Check each name inside every line using <code>in</code>.</li>
+        <li>Open <code>objectanalysis.csv</code> in append mode and write one <code>name,count</code> row per name.</li>
+        </ul>
+        <h3>Part 2</h3>
+        <ul>
+        <li>Send a request using <code>requests.get()</code>.</li>
+        <li>Convert the response text into a dictionary using <code>json.loads()</code>.</li>
+        <li>Loop through the <code>articles</code> list and print <code>title</code> and <code>description</code>.</li>
+        </ul>
+        <h3>Concepts Applied</h3>
+        <ul>
+        <li>File Reading (<code>open</code>, <code>readlines</code>)</li>
+        <li>File Writing and Appending</li>
+        <li><code>with</code> Statement</li>
+        <li>Dictionaries and Nested Loops</li>
+        <li>CSV Format</li>
+        <li>JSON (<code>dumps</code> and <code>loads</code>)</li>
+        <li>REST API Request using <code>requests</code></li>
+        </ul>
+        <h3>Logic</h3>
+        <pre><code>Create dictionary  {name: 0}
+
+Read tollPlaza.py line by line
+
+    For each name
+
+        If name is in the line
+
+            Increase its counter
+
+Open objectanalysis.csv in append mode
+
+    Write  name,count  for every name</code></pre>
+        <h3>Output</h3>
+        <p>(Add objectanalysis.csv Screenshot)</p>
+        <p>(Add News Reader Output Screenshot)</p>
+        <h3>Learning Outcome</h3>
+        <p>Through this assignment, I learned:</p>
+        <ul>
+        <li>Reading a file and processing its content line by line.</li>
+        <li>Producing a simple CSV file using plain file writing.</li>
+        <li>Converting an API response into a dictionary and extracting fields.</li>
+        <li>Why API keys should be protected.</li>
+        </ul>
+        <h3>Skills Practiced</h3>
+        <ul>
+        <li>File Handling</li>
+        <li>Data Processing</li>
+        <li>JSON Handling</li>
+        <li>API Integration</li>
+        <li>Python Fundamentals</li>
+        </ul>
+        <h3>Conclusion</h3>
+        <p>This assignment showed how Python can analyse its own source files, store results permanently, and fetch live data from the internet. These skills form the base for storing and exchanging data in larger applications.</p>
+
+    </main>
+
+    <nav class="entry-pager" aria-label="Previous and next entry">
+        <a class="prev" href="day10.html">← Day 10</a>
+        <a class="next" href="day12.html">Day 12 →</a>
+    </nav>
+
+</body>
+
+</html>
