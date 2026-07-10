@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day 12 - User Class, Password Hashing, and Introduction to MongoDB</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="shortcut icon" href="../assets/images/favicon.png" type="image/x-icon">
+    <link rel="stylesheet" href="../style.css?v=5">
+</head>
+
+<body>
+
+    <header class="entry-head ch2">
+            <nav class="entry-nav" aria-label="Diary">
+                <a href="../index.html#chapters">← All entries</a>
+                <a href="../index.html#ch2-title">Data meets AI</a>
+            </nav>
+            <h1>Day 12: User Class, Password Hashing, and Introduction to MongoDB</h1>
+            <div class="entry-facts">
+                <p><strong>Training:</strong> Agentic AI Training</p>
+                <p><strong>Organisation:</strong> Auribises Technologies</p>
+            </div>
+        </header>
+
+    <main class="day-page">
+
+        <h2>Session Overview</h2>
+        <p>The twelfth day focused on storing application data permanently, first in a file and then in a database.</p>
+        <p>A <code>User</code> class was designed to collect registration details, protect the password using hashing, and convert the data into CSV and dictionary formats. The session then introduced MongoDB Atlas and the <code>pymongo</code> library, and a <code>DBHelper</code> class was created to connect to the database and save documents.</p>
+        <h2>Topics Covered</h2>
+        <h2>User Class</h2>
+        <ul>
+        <li>Constructor with Default Values</li>
+        <li>Taking Input from the User</li>
+        <li>Displaying Details</li>
+        <li>Converting Object to CSV String</li>
+        <li>Converting Object to Dictionary using <code>vars()</code></li>
+        </ul>
+        <h2>Password Security</h2>
+        <ul>
+        <li>Hashing using <code>hashlib</code></li>
+        <li>SHA-256</li>
+        <li>One-Way Hashing</li>
+        </ul>
+        <h2>File Helper</h2>
+        <ul>
+        <li>Writing Records to a CSV File</li>
+        <li>Reusable <code>fileHelper</code> Class</li>
+        </ul>
+        <h2>MongoDB</h2>
+        <ul>
+        <li>What is MongoDB (NoSQL Document Database)</li>
+        <li>MongoDB Atlas (Cloud Database)</li>
+        <li>Connection URI</li>
+        <li><code>pymongo</code> and <code>MongoClient</code></li>
+        <li>Checking the Connection using <code>ping</code></li>
+        <li>Database, Collection and Document</li>
+        <li><code>insert_one()</code></li>
+        </ul>
+        <h2>DBHelper Class</h2>
+        <ul>
+        <li>Creating a Connection</li>
+        <li>Selecting a Collection</li>
+        <li>Saving a Document</li>
+        </ul>
+        <h2>Learning Outcomes</h2>
+        <p>By the end of this session, I learned:</p>
+        <ul>
+        <li>Designing a class that represents a real entity (a user).</li>
+        <li>Why passwords must never be stored as plain text.</li>
+        <li>Converting one object into different formats (CSV and dictionary).</li>
+        <li>Separating storage logic into helper classes.</li>
+        <li>Connecting a Python program to a cloud MongoDB database.</li>
+        <li>How data is organised in MongoDB as databases, collections and documents.</li>
+        </ul>
+        <h2>Folder Structure</h2>
+        <pre><code>Day-12
+│
+├── README.md
+├── Notes.md
+├── code/
+│   ├── user.py
+│   ├── fileHelper.py
+│   ├── dbHelper.py
+│   ├── implement.py
+│   ├── mongo.py
+│   ├── db.py
+│   └── users.csv
+├── assignment/
+│   └── README.md
+└── images/</code></pre>
+        <h2>Technologies Used</h2>
+        <ul>
+        <li>Python 3</li>
+        <li><code>hashlib</code></li>
+        <li>MongoDB Atlas</li>
+        <li><code>pymongo</code></li>
+        <li>Visual Studio Code</li>
+        <li>Git</li>
+        <li>GitHub</li>
+        </ul>
+        <h2>Key Takeaways</h2>
+        <ul>
+        <li>A helper class keeps storage code separate from the main program.</li>
+        <li>A hash cannot be converted back to the original password.</li>
+        <li>A Python dictionary maps directly to a MongoDB document.</li>
+        <li>Database credentials must never be committed to GitHub.</li>
+        </ul>
+
+        <h2>Detailed notes</h2>
+        <h3>User Class</h3>
+        <p>The <code>user</code> class represents a person registering in an application.</p>
+        <pre><code class="language-python">import hashlib
+
+class user:
+    def __init__(self, name=None, phone=None, email=None, password=None):
+        self.name = name
+        self.phone = phone
+        self.email = email
+        self.password = password</code></pre>
+        <ul>
+        <li>Default values of <code>None</code> allow an empty object to be created and filled in later.</li>
+        </ul>
+        <h3>input_details()</h3>
+        <pre><code class="language-python">def input_details(self):
+    self.name = input(&#x27;Enter Name: &#x27;)
+    self.phone = input(&#x27;Enter phone: &#x27;)
+    self.email = input(&#x27;Enter email: &#x27;)
+    self.password = input(&#x27;Enter password: &#x27;)
+    self.password = self.encrypt(self.password)</code></pre>
+        <ul>
+        <li>Details are read from the keyboard.</li>
+        <li>The password is converted to a hash <strong>before</strong> it is stored in the object.</li>
+        </ul>
+        <h3>show()</h3>
+        <p>Prints the user in one line between two separator lines.</p>
+        <pre><code>~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+name | phone | email | hashed password
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~</code></pre>
+        <h3>Password Hashing</h3>
+        <p>Passwords should never be saved as plain text. If the data leaks, every password would be visible.</p>
+        <pre><code class="language-python">def encrypt(self, data):
+    encrypted_data = hashlib.sha256(data.encode()).hexdigest()
+    return encrypted_data</code></pre>
+        <h3>Step by step</h3>
+        <ol>
+        <li><code>data.encode()</code> converts the string into bytes, because the hash function works on bytes.</li>
+        <li><code>hashlib.sha256(...)</code> calculates the SHA-256 hash.</li>
+        <li><code>.hexdigest()</code> returns the hash as a readable hexadecimal string.</li>
+        </ol>
+        <h3>Characteristics of SHA-256</h3>
+        <ul>
+        <li><strong>One-way</strong>: the original password cannot be recovered from the hash.</li>
+        <li>Same input always gives the same output.</li>
+        <li>Output is always 64 hexadecimal characters.</li>
+        <li>To log in, the entered password is hashed again and compared with the stored hash.</li>
+        </ul>
+        <p>Other algorithms in the same family: SHA-512.</p>
+        <p>(Add Hash Output Screenshot)</p>
+        <h3>Converting an Object into Other Formats</h3>
+        <h3>to_csv()</h3>
+        <pre><code class="language-python">def to_csv(self):
+    return f&#x27;{self.name},{self.phone},{self.email},{self.password}&#x27;</code></pre>
+        <p>Used for saving a record as one line in a CSV file.</p>
+        <h3>to_dictionary()</h3>
+        <pre><code class="language-python">def to_dictionary(self):
+    return vars(self)</code></pre>
+        <ul>
+        <li><code>vars(object)</code> returns all the attributes of an object as a <strong>dictionary</strong>.</li>
+        <li>This dictionary can be stored directly in MongoDB as a document.</li>
+        </ul>
+        <table><thead><tr><th>Method</th><th>Output</th><th>Used For</th></tr></thead><tbody><tr><td><code>to_csv()</code></td><td><code>&#x27;john,+91...,john@gmail.com,hash&#x27;</code></td><td>CSV file</td></tr><tr><td><code>to_dictionary()</code></td><td><code>{&#x27;name&#x27;: ..., &#x27;phone&#x27;: ..., ...}</code></td><td>MongoDB</td></tr></tbody></table>
+        <h3>File Helper</h3>
+        <p>A small reusable class that appends records to a file.</p>
+        <pre><code class="language-python">class fileHelper:
+    def __init__(self, file_name=&#x27;users.csv&#x27;):
+        self.file = open(file_name, &#x27;a&#x27;)
+
+    def write_in_file(self, data):
+        self.file.write(f&#x27;{data}\n&#x27;)
+
+    def close_file(self):
+        self.file.close()</code></pre>
+        <ul>
+        <li>The file is opened in <strong>append mode</strong> in the constructor, so earlier records stay.</li>
+        <li><code>write_in_file()</code> writes one record per line.</li>
+        <li><code>close_file()</code> must be called at the end.</li>
+        </ul>
+        <p>Example usage</p>
+        <pre><code class="language-python">filehelper1 = fileHelper()
+filehelper1.write_in_file(csv_data)
+filehelper1.close_file()</code></pre>
+        <h3>MongoDB</h3>
+        <p>MongoDB is a <strong>NoSQL document database</strong>. Data is stored as JSON-like documents instead of rows and columns.</p>
+        <table><thead><tr><th>SQL Term</th><th>MongoDB Term</th></tr></thead><tbody><tr><td>Database</td><td>Database</td></tr><tr><td>Table</td><td>Collection</td></tr><tr><td>Row</td><td>Document</td></tr><tr><td>Column</td><td>Field</td></tr></tbody></table>
+        <p>A document looks like a Python dictionary.</p>
+        <pre><code>{
+  &quot;name&quot;: &quot;john&quot;,
+  &quot;phone&quot;: &quot;+91 3422427896&quot;,
+  &quot;email&quot;: &quot;john@gmail.com&quot;,
+  &quot;password&quot;: &quot;&lt;hashed password&gt;&quot;
+}</code></pre>
+        <h3>MongoDB Atlas</h3>
+        <p>Atlas is the <strong>cloud-hosted</strong> MongoDB service. A free cluster was created and a database user was added. Atlas provides a <strong>connection URI</strong> of the form:</p>
+        <pre><code>mongodb+srv://&lt;username&gt;:&lt;password&gt;@&lt;cluster-address&gt;/?appName=Cluster0</code></pre>
+        <blockquote><p>The password must never be written in code that is pushed to GitHub. Keep it in an environment variable or a separate file that is ignored by Git.</p></blockquote>
+        <h3>Connecting using PyMongo</h3>
+        <pre><code class="language-python">from pymongo import MongoClient
+from pymongo.server_api import ServerApi</code></pre>
+        <ul>
+        <li><code>MongoClient</code> starts with a capital <strong>M</strong> and <strong>C</strong>, which shows it is a <strong>class</strong>.</li>
+        <li><code>ServerApi(&#x27;1&#x27;)</code> selects the stable server API version.</li>
+        </ul>
+        <h3>Testing the Connection (mongo.py)</h3>
+        <pre><code class="language-python">client = MongoClient(uri, server_api=ServerApi(&#x27;1&#x27;))
+
+try:
+    client.admin.command(&#x27;ping&#x27;)
+    print(&quot;Pinged your deployment. You successfully connected to MongoDB!&quot;)
+except Exception as e:
+    print(e)</code></pre>
+        <ul>
+        <li><code>ping</code> is a lightweight command that checks that the server is reachable.</li>
+        </ul>
+        <p>(Add Connection Success Screenshot)</p>
+        <h3>Selecting a Database (db.py)</h3>
+        <pre><code class="language-python">db = client[&#x27;Agentic_AI&#x27;]
+names = db.list_collection_names()
+print(names)</code></pre>
+        <ul>
+        <li><code>client[&#x27;Agentic_AI&#x27;]</code> selects the database. MongoDB creates it when data is first stored.</li>
+        <li><code>list_collection_names()</code> returns the names of all collections in it. It is a <strong>method</strong>, so it must be called with <code>()</code>; without the brackets Python prints the method object instead of the list.</li>
+        </ul>
+        <h3>DBHelper Class</h3>
+        <p>Wraps the database code inside a class so the main program stays short.</p>
+        <pre><code class="language-python">class DBHelper:
+    def __init__(self, db_name=&#x27;Agentic_AI&#x27;):
+        self.client = MongoClient(uri, server_api=ServerApi(&#x27;1&#x27;))
+        self.db = self.client[db_name]
+        print(&#x27;[DBHelper] Connection Created&#x27;)
+
+    def select_collection(self, collection=&#x27;users&#x27;):
+        self.collection = self.db[collection]
+        print(&#x27;[DBHelper] Collection Selected:&quot;&#x27;, collection)
+
+    def save_document(self, document):
+        inserted_id = self.collection.insert_one(document)
+        print(&#x27;[DBHelper] Document Saved. Id is:&#x27;, inserted_id)</code></pre>
+        <table><thead><tr><th>Method</th><th>Purpose</th></tr></thead><tbody><tr><td><code>__init__</code></td><td>Connects to MongoDB and selects the database</td></tr><tr><td><code>select_collection()</code></td><td>Chooses the collection (default <code>users</code>)</td></tr><tr><td><code>save_document()</code></td><td>Inserts one document using <code>insert_one()</code></td></tr></tbody></table>
+        <h3>Putting It Together (implement.py)</h3>
+        <pre><code class="language-python">user1 = user()
+user1.input_details()
+user1.show()
+
+csv_data = user1.to_csv()
+dict_data = user1.to_dictionary()
+
+dbhelper = DBHelper()
+dbhelper.select_collection()
+dbhelper.save_document(dict_data)</code></pre>
+        <h3>Flow</h3>
+        <pre><code>Keyboard input -&gt; user object -&gt; password hashed
+                      |
+          +-----------+-----------+
+          v                       v
+      to_csv()             to_dictionary()
+          |                       |
+     fileHelper               DBHelper
+     (users.csv)            (MongoDB users)</code></pre>
+        <p>In the final version the CSV part is commented out and the data is stored in MongoDB.</p>
+        <p>(Add MongoDB Atlas Screenshot)</p>
+        <h3>Things to Revisit</h3>
+        <ul>
+        <li>In the <code>user</code> constructor, a trailing comma after <code>self.name = name,</code> makes the value a <strong>tuple</strong>. This is harmless in the current flow because <code>input_details()</code> replaces the value, but the commas should be removed.</li>
+        <li><code>users.csv</code> contains sample passwords in plain text. Only hashed passwords should be stored.</li>
+        <li><code>save_document()</code> prints the result object; the actual id is available as <code>inserted_id.inserted_id</code>.</li>
+        </ul>
+        <h3>Summary</h3>
+        <p>Today's session focused on designing a <code>user</code> class, hashing passwords, saving data to a file, and storing the same data in a MongoDB Atlas database using a reusable <code>DBHelper</code> class.</p>
+
+        <h2>Assignment - User Registration with File and MongoDB Storage</h2>
+        <h3>Objective</h3>
+        <p>The objective of this assignment was to build a user registration flow that takes user details, protects the password, and stores the record in a file and in a MongoDB database.</p>
+        <h3>Problem Statement</h3>
+        <p>Create a Python program that:</p>
+        <ul>
+        <li>Takes the name, phone, email and password of a user.</li>
+        <li>Does not store the password as plain text.</li>
+        <li>Can save the user as a line in a CSV file.</li>
+        <li>Can save the user as a document in a MongoDB collection.</li>
+        </ul>
+        <h3>Approach</h3>
+        <ul>
+        <li>The <code>user</code> class in <code>user.py</code> collects the input and hashes the password using SHA-256.</li>
+        <li><code>to_csv()</code> returns the user as a comma-separated string.</li>
+        <li><code>to_dictionary()</code> returns the user as a dictionary using <code>vars()</code>.</li>
+        <li><code>fileHelper</code> appends the CSV string to <code>users.csv</code>.</li>
+        <li><code>DBHelper</code> connects to MongoDB Atlas and inserts the dictionary into the <code>users</code> collection of the <code>Agentic_AI</code> database.</li>
+        <li><code>implement.py</code> runs the whole flow.</li>
+        </ul>
+        <h3>Concepts Applied</h3>
+        <ul>
+        <li>Classes and Constructors with Default Arguments</li>
+        <li>Password Hashing (<code>hashlib</code>, SHA-256)</li>
+        <li>Object to CSV and Dictionary Conversion</li>
+        <li>File Handling (Append Mode)</li>
+        <li>MongoDB Atlas and <code>pymongo</code></li>
+        <li>Helper Classes (Separation of Concerns)</li>
+        </ul>
+        <h3>Logic</h3>
+        <pre><code>Create user object
+
+Take input from keyboard
+
+Hash the password
+
+Convert user to CSV string     -&gt; append to users.csv
+Convert user to dictionary     -&gt; insert into MongoDB
+
+Show confirmation</code></pre>
+        <h3>Output</h3>
+        <p>(Add Program Output Screenshot)</p>
+        <p>(Add MongoDB Atlas Collection Screenshot)</p>
+        <h3>Learning Outcome</h3>
+        <p>Through this assignment, I learned:</p>
+        <ul>
+        <li>How user data moves from the keyboard to a file and a database.</li>
+        <li>Why passwords are hashed before storage.</li>
+        <li>How a Python dictionary becomes a MongoDB document.</li>
+        <li>How helper classes keep the main program clean and reusable.</li>
+        </ul>
+        <h3>Skills Practiced</h3>
+        <ul>
+        <li>Object-Oriented Programming</li>
+        <li>Database Connectivity</li>
+        <li>Data Security Basics</li>
+        <li>File Handling</li>
+        <li>Problem Solving</li>
+        </ul>
+        <h3>Conclusion</h3>
+        <p>This assignment connected object-oriented programming with persistent storage. By saving the same user object to a file and to a cloud database, it showed the difference between simple file storage and a real database, and why sensitive data such as passwords must be protected.</p>
+
+    </main>
+
+    <nav class="entry-pager" aria-label="Previous and next entry">
+        <a class="prev" href="day11.html">← Day 11</a>
+        <a class="next" href="day13.html">Day 13 →</a>
+    </nav>
+
+</body>
+
+</html>
