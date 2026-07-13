@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day 13 - MongoDB Retrieve and Update, and Introduction to Streamlit</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="shortcut icon" href="../assets/images/favicon.png" type="image/x-icon">
+    <link rel="stylesheet" href="../style.css?v=5">
+</head>
+
+<body>
+
+    <header class="entry-head ch2">
+            <nav class="entry-nav" aria-label="Diary">
+                <a href="../index.html#chapters">← All entries</a>
+                <a href="../index.html#ch2-title">Data meets AI</a>
+            </nav>
+            <h1>Day 13: MongoDB Retrieve and Update, and Introduction to Streamlit</h1>
+            <div class="entry-facts">
+                <p><strong>Training:</strong> Agentic AI Training</p>
+                <p><strong>Organisation:</strong> Auribises Technologies</p>
+            </div>
+        </header>
+
+    <main class="day-page">
+
+        <h2>Session Overview</h2>
+        <p>The thirteenth day extended the <code>DBHelper</code> class with the ability to read and modify data in MongoDB, and introduced Streamlit for building a web interface in pure Python.</p>
+        <p>The session covered retrieving documents with a condition, updating a document using the <code>$set</code> operator, and creating the first Streamlit page, a User Registration form.</p>
+        <h2>Topics Covered</h2>
+        <h2>MongoDB Operations</h2>
+        <ul>
+        <li>Retrieving Documents using <code>find()</code></li>
+        <li>Filtering using a Condition (Query Document)</li>
+        <li>Updating a Document using <code>update_one()</code></li>
+        <li><code>$set</code> Operator</li>
+        </ul>
+        <h2>DBHelper Class (Extended)</h2>
+        <ul>
+        <li><code>retrieve()</code> Method</li>
+        <li><code>update()</code> Method</li>
+        <li>Reusing the Same Helper across Programs</li>
+        </ul>
+        <h2>Streamlit</h2>
+        <ul>
+        <li>What is Streamlit</li>
+        <li>Page Title using <code>st.title()</code></li>
+        <li>Input Fields using <code>st.text_input()</code></li>
+        <li>Password Field using <code>type=&#x27;password&#x27;</code></li>
+        <li>Buttons using <code>st.button()</code></li>
+        <li>Building a User Registration Form</li>
+        </ul>
+        <h2>Learning Outcomes</h2>
+        <p>By the end of this session, I learned:</p>
+        <ul>
+        <li>How to search documents in MongoDB using a condition.</li>
+        <li>How to change one field of an existing document without touching the others.</li>
+        <li>Passing a condition and new data as dictionaries.</li>
+        <li>Creating a simple web form in Python without writing HTML.</li>
+        <li>How a button click is used to trigger an action in Streamlit.</li>
+        </ul>
+        <h2>Folder Structure</h2>
+        <pre><code>Day-13
+│
+├── README.md
+├── Notes.md
+├── code/
+│   ├── dbHelper.py
+│   ├── session13.py
+│   └── stream.py
+├── assignment/
+│   └── README.md
+└── images/</code></pre>
+        <h2>Technologies Used</h2>
+        <ul>
+        <li>Python 3</li>
+        <li>MongoDB Atlas</li>
+        <li><code>pymongo</code></li>
+        <li>Streamlit</li>
+        <li>Visual Studio Code</li>
+        <li>Git</li>
+        <li>GitHub</li>
+        </ul>
+        <h2>Key Takeaways</h2>
+        <ul>
+        <li>A condition is just a dictionary describing which documents to match.</li>
+        <li><code>$set</code> changes only the given fields and keeps the rest of the document.</li>
+        <li>Streamlit turns a Python script into a web page.</li>
+        <li>A web form should reuse the same helper classes as a console program.</li>
+        </ul>
+
+        <h2>Detailed notes</h2>
+        <h3>Recap - DBHelper</h3>
+        <p><code>DBHelper</code> (from Day 12) already supports</p>
+        <ul>
+        <li>Connecting to the database</li>
+        <li>Selecting a collection</li>
+        <li>Saving a document with <code>insert_one()</code></li>
+        </ul>
+        <p>Today two more operations were added to the same class: <strong>retrieve</strong> and <strong>update</strong>.</p>
+        <h3>Retrieve Documents</h3>
+        <pre><code class="language-python">def retrieve(self, condition=None):
+    result = self.collection.find(condition)
+    for document in result:
+        print(document)</code></pre>
+        <ul>
+        <li><code>find(condition)</code> returns a <strong>cursor</strong> over all documents that match the condition.</li>
+        <li>If no condition is given, <code>find(None)</code> matches <strong>all</strong> documents in the collection.</li>
+        <li>The loop prints every matching document.</li>
+        </ul>
+        <h3>Condition (Query Document)</h3>
+        <p>A condition is a dictionary of field and value pairs.</p>
+        <pre><code class="language-python">condition = {
+    &#x27;email&#x27;: &#x27;mannat@gmail.com&#x27;
+}</code></pre>
+        <table><thead><tr><th>Call</th><th>Returns</th></tr></thead><tbody><tr><td><code>retrieve()</code></td><td>All documents</td></tr><tr><td><code>retrieve({&#x27;email&#x27;: &#x27;mannat@gmail.com&#x27;})</code></td><td>Only documents with that email</td></tr></tbody></table>
+        <p>(Add Retrieve Output Screenshot)</p>
+        <h3>Update a Document</h3>
+        <pre><code class="language-python">def update(self, condition=None, update_data=None):
+    result = self.collection.update_one(
+        condition,
+        {&#x27;$set&#x27;: update_data}
+    )
+    print(&#x27;[DBHelper] updated&#x27;, result)</code></pre>
+        <h3>Parameters</h3>
+        <ul>
+        <li><code>condition</code> selects <strong>which document</strong> to update.</li>
+        <li><code>update_data</code> holds the <strong>new values</strong>.</li>
+        </ul>
+        <h3><code>update_one()</code></h3>
+        <ul>
+        <li>Updates only the <strong>first</strong> document that matches the condition.</li>
+        </ul>
+        <h3><code>$set</code> Operator</h3>
+        <ul>
+        <li>Changes only the fields given in <code>update_data</code>.</li>
+        <li>All other fields of the document stay as they are.</li>
+        </ul>
+        <p>Without <code>$set</code>, the new data would be treated as a replacement, so <code>$set</code> is what makes it a partial update.</p>
+        <h3>Using the Update (session13.py)</h3>
+        <pre><code class="language-python">from dbHelper import DBHelper
+
+def main():
+    db = DBHelper()
+    db.select_collection()
+
+    condition = {
+        &#x27;email&#x27;: &#x27;mannat@gmail.com&#x27;
+    }
+    update_data = {
+        &#x27;email&#x27;: &#x27;mannat43@gmail.com&#x27;
+    }
+
+    db.update(condition, update_data)
+    db.retrieve()
+
+if __name__ == &#x27;__main__&#x27;:
+    main()</code></pre>
+        <h3>Flow</h3>
+        <pre><code>Find document where email = mannat@gmail.com
+        |
+Set email = mannat43@gmail.com
+        |
+Retrieve and print all documents to verify</code></pre>
+        <ul>
+        <li>The <code>users</code> collection is selected by default.</li>
+        <li><code>retrieve()</code> at the end shows the updated data.</li>
+        </ul>
+        <p>(Add Before and After Screenshot)</p>
+        <h3>Streamlit</h3>
+        <p><strong>Streamlit</strong> is a Python library for building web apps without writing HTML, CSS or JavaScript.</p>
+        <h3>Installation</h3>
+        <pre><code>pip install streamlit</code></pre>
+        <h3>Running an App</h3>
+        <pre><code>streamlit run stream.py</code></pre>
+        <p>The app opens in the browser. Streamlit <strong>re-runs the whole script from top to bottom</strong> every time the user interacts with a widget.</p>
+        <h3>User Registration Form (stream.py)</h3>
+        <pre><code class="language-python">import streamlit as st
+from dbHelper import DBHelper
+
+st.title(&#x27;User Registration&#x27;)
+
+name = st.text_input(&#x27;Enter Name&#x27;)
+phone = st.text_input(&#x27;Enter phone&#x27;)
+email = st.text_input(&#x27;Enter email&#x27;)
+password = st.text_input(&#x27;Enter Password&#x27;, type=&#x27;password&#x27;)
+
+if st.button(&#x27;resgistered&#x27;):
+    user = User(name, phone, email, password)
+    document_to_save = user.to_dictionary()</code></pre>
+        <table><thead><tr><th>Streamlit Function</th><th>Purpose</th></tr></thead><tbody><tr><td><code>st.title()</code></td><td>Shows a large page heading</td></tr><tr><td><code>st.text_input()</code></td><td>Creates a text box and returns what the user typed</td></tr><tr><td><code>type=&#x27;password&#x27;</code></td><td>Hides the typed characters</td></tr><tr><td><code>st.button()</code></td><td>Shows a button and returns <code>True</code> when it is clicked</td></tr></tbody></table>
+        <h3>Idea</h3>
+        <ol>
+        <li>The form fields return the values typed by the user.</li>
+        <li>When the button is clicked, the values are put into a <code>User</code> object.</li>
+        <li><code>to_dictionary()</code> converts the object into a document.</li>
+        <li>The document is then saved using <code>DBHelper</code>.</li>
+        </ol>
+        <p>This is the same flow as the console program from Day 12, but with a web form instead of <code>input()</code>.</p>
+        <p>(Add Streamlit Form Screenshot)</p>
+        <h3>Things to Revisit</h3>
+        <ul>
+        <li><code>stream.py</code> uses <code>User</code> but never imports it. <code>from user import user</code> is needed, and the class is written in lowercase as <code>user</code>.</li>
+        <li><code>document_to_save</code> is created but not yet passed to <code>DBHelper.save_document()</code>, so nothing is stored when the button is clicked.</li>
+        <li><code>dbHelper.py</code> in this folder contains the database password written directly in the file. It should be moved to an environment variable before the code is pushed to GitHub.</li>
+        <li><code>retrieve()</code> only prints the documents and does not return them; to use the results elsewhere (for example in a web page) the method needs to return the data.</li>
+        </ul>
+        <h3>Summary</h3>
+        <p>Today's session focused on reading and updating MongoDB documents using conditions and <code>$set</code>, and on creating the first Streamlit web page, a user registration form.</p>
+
+        <h2>Assignment - Update User Data and Registration Form</h2>
+        <h3>Objective</h3>
+        <p>The objective of this assignment was to practise reading and updating MongoDB documents, and to build the first web form with Streamlit.</p>
+        <h3>Problem Statement</h3>
+        <h3>Part 1 - Update a User</h3>
+        <p>Using the <code>DBHelper</code> class,</p>
+        <ul>
+        <li>Find a user by email.</li>
+        <li>Change the email to a new value.</li>
+        <li>Retrieve all users to confirm the change.</li>
+        </ul>
+        <h3>Part 2 - User Registration Form</h3>
+        <p>Create a Streamlit page that takes the name, phone, email and password of a user, with the password hidden while typing.</p>
+        <h3>Approach</h3>
+        <h3>Part 1</h3>
+        <ul>
+        <li>Add <code>retrieve()</code> and <code>update()</code> methods to <code>DBHelper</code>.</li>
+        <li>In <code>session13.py</code>, create a condition dictionary and an update dictionary.</li>
+        <li>Call <code>update()</code> and then <code>retrieve()</code> to show the result.</li>
+        </ul>
+        <h3>Part 2</h3>
+        <ul>
+        <li>Use <code>st.title()</code> for the heading and <code>st.text_input()</code> for every field.</li>
+        <li>Use <code>type=&#x27;password&#x27;</code> for the password field.</li>
+        <li>Use <code>st.button()</code> to trigger the registration action.</li>
+        </ul>
+        <h3>Concepts Applied</h3>
+        <ul>
+        <li>MongoDB Queries (<code>find</code>)</li>
+        <li>MongoDB Update (<code>update_one</code>, <code>$set</code>)</li>
+        <li>Dictionaries as Conditions</li>
+        <li>Reusable Helper Classes</li>
+        <li>Streamlit Widgets</li>
+        <li>Event Handling using Buttons</li>
+        </ul>
+        <h3>Logic</h3>
+        <pre><code>Part 1
+
+    Select collection
+
+    Condition   -&gt; email to search
+    Update data -&gt; new email
+
+    Update the matching document
+    Retrieve all documents
+
+
+Part 2
+
+    Show title
+
+    Take name, phone, email, password
+
+    If button clicked
+
+        Create user object
+        Convert it to dictionary</code></pre>
+        <h3>Output</h3>
+        <p>(Add Update Output Screenshot)</p>
+        <p>(Add Streamlit Registration Form Screenshot)</p>
+        <h3>Learning Outcome</h3>
+        <p>Through this assignment, I learned:</p>
+        <ul>
+        <li>Updating a single field of a stored document.</li>
+        <li>Writing database operations once and reusing them.</li>
+        <li>Creating an interactive web page using only Python.</li>
+        <li>How a button click triggers code in Streamlit.</li>
+        </ul>
+        <h3>Skills Practiced</h3>
+        <ul>
+        <li>Database Operations</li>
+        <li>Web Interface Basics</li>
+        <li>Modular Programming</li>
+        <li>Debugging</li>
+        <li>Python Fundamentals</li>
+        </ul>
+        <h3>Conclusion</h3>
+        <p>This assignment extended the database helper with retrieve and update operations and introduced Streamlit for building a user-facing form. Together they prepare the ground for a complete application where users interact with data through a web page.</p>
+
+    </main>
+
+    <nav class="entry-pager" aria-label="Previous and next entry">
+        <a class="prev" href="day12.html">← Day 12</a>
+        <a class="next" href="day14.html">Day 14 →</a>
+    </nav>
+
+</body>
+
+</html>
