@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day 14 - Chat-Based Task Manager using Streamlit and MongoDB</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="shortcut icon" href="../assets/images/favicon.png" type="image/x-icon">
+    <link rel="stylesheet" href="../style.css?v=5">
+</head>
+
+<body>
+
+    <header class="entry-head ch2">
+            <nav class="entry-nav" aria-label="Diary">
+                <a href="../index.html#chapters">← All entries</a>
+                <a href="../index.html#ch2-title">Data meets AI</a>
+            </nav>
+            <h1>Day 14: Chat-Based Task Manager using Streamlit and MongoDB</h1>
+            <div class="entry-facts">
+                <p><strong>Training:</strong> Agentic AI Training</p>
+                <p><strong>Organisation:</strong> Auribises Technologies</p>
+            </div>
+        </header>
+
+    <main class="day-page">
+
+        <h2>Session Overview</h2>
+        <p>The fourteenth day combined everything from the previous sessions into one application: a chat interface where tasks can be created, listed, updated and deleted by typing commands.</p>
+        <p>The session introduced Streamlit's chat components and session state, added a delete operation to <code>DBHelper</code>, and used simple text parsing to turn a typed message into a database action. This is the first step towards an agent that understands a request and acts on it.</p>
+        <h2>Topics Covered</h2>
+        <h2>Streamlit Chat Interface</h2>
+        <ul>
+        <li>Page Setup using <code>st.set_page_config()</code></li>
+        <li><code>st.chat_input()</code> for User Messages</li>
+        <li><code>st.chat_message()</code> for Chat Bubbles</li>
+        <li><code>st.markdown()</code> for Displaying Text</li>
+        <li>Typing Effect using <code>st.empty()</code> and <code>time.sleep()</code></li>
+        </ul>
+        <h2>Session State</h2>
+        <ul>
+        <li>Why Streamlit Needs <code>st.session_state</code></li>
+        <li>Storing the Chat History</li>
+        <li>Re-displaying Previous Messages</li>
+        </ul>
+        <h2>Command Parsing</h2>
+        <ul>
+        <li>Splitting a Command using <code>split(&#x27;:&#x27;)</code> and <code>split(&#x27;,&#x27;)</code></li>
+        <li>Matching Keywords inside a Message</li>
+        <li>Help Messages using a Dictionary of Clues</li>
+        </ul>
+        <h2>CRUD with MongoDB</h2>
+        <ul>
+        <li><strong>Create</strong> using <code>insert_one()</code></li>
+        <li><strong>Read</strong> using <code>find()</code></li>
+        <li><strong>Update</strong> using <code>update_one()</code> with <code>$set</code></li>
+        <li><strong>Delete</strong> using <code>delete_one()</code></li>
+        <li>Using <code>deleted_count</code> to Check the Result</li>
+        </ul>
+        <h2>Other</h2>
+        <ul>
+        <li>Adding a Timestamp using <code>datetime</code></li>
+        <li>Task Status Field</li>
+        <li>Formatting a Document using <code>format_map()</code></li>
+        </ul>
+        <h2>Learning Outcomes</h2>
+        <p>By the end of this session, I learned:</p>
+        <ul>
+        <li>Building a chat-style user interface in Python.</li>
+        <li>Keeping chat history alive across Streamlit re-runs.</li>
+        <li>Turning a typed sentence into structured data.</li>
+        <li>Implementing all four CRUD operations on a MongoDB collection.</li>
+        <li>Giving the user clear feedback after every action.</li>
+        <li>Structuring a larger program using a helper class.</li>
+        </ul>
+        <h2>Folder Structure</h2>
+        <pre><code>Day-14
+│
+├── README.md
+├── Notes.md
+├── code/
+│   ├── chat_bot.py
+│   └── db_Helper.py
+├── assignment/
+│   └── README.md
+└── images/</code></pre>
+        <h2>Technologies Used</h2>
+        <ul>
+        <li>Python 3</li>
+        <li>Streamlit</li>
+        <li>MongoDB Atlas</li>
+        <li><code>pymongo</code></li>
+        <li>Visual Studio Code</li>
+        <li>Git</li>
+        <li>GitHub</li>
+        </ul>
+        <h2>Key Takeaways</h2>
+        <ul>
+        <li>Streamlit re-runs the script on every interaction, so chat history must be saved in session state.</li>
+        <li>CRUD (Create, Read, Update, Delete) is the base of almost every application.</li>
+        <li>Helper classes keep the database code out of the user interface code.</li>
+        <li>Text-command parsing is a simple beginning for an AI agent that acts on user requests.</li>
+        </ul>
+
+        <h2>Detailed notes</h2>
+        <h3>Project Idea - Delegate a Task through Chat</h3>
+        <p>The user types a task in a chat box. The program understands the command, saves or changes the task in MongoDB, and replies in the chat.</p>
+        <pre><code>User types command
+        |
+Chat bot checks the message
+        |
+   +----+--------+---------+---------+
+   v             v         v         v
+ create         list     update    delete
+   |             |         |         |
+        MongoDB  (collection: task)
+        |
+Reply shown in chat</code></pre>
+        <h3>Commands Supported</h3>
+        <table><thead><tr><th>Command</th><th>Format</th></tr></thead><tbody><tr><td>Create</td><td><code>create task: title, description, action, contact_name, contact_phone</code></td></tr><tr><td>List</td><td>any message containing <code>list</code>, e.g. <code>list all tasks</code></td></tr><tr><td>Update</td><td><code>update task: title, description, action, contact_name, contact_phone</code></td></tr><tr><td>Delete</td><td><code>delete task: title</code></td></tr></tbody></table>
+        <p>Example</p>
+        <pre><code>create task: Call Plumber, fix the kitchen tap, call, Ramesh, 9876543210</code></pre>
+        <h3>Streamlit Chat Components</h3>
+        <pre><code class="language-python">import streamlit as st
+
+st.set_page_config(&#x27;Agentic Chat UI&#x27;)
+st.subheader(&#x27;Write a Task to Delegate&#x27;)</code></pre>
+        <table><thead><tr><th>Function</th><th>Purpose</th></tr></thead><tbody><tr><td><code>st.set_page_config()</code></td><td>Sets the browser tab title</td></tr><tr><td><code>st.subheader()</code></td><td>Shows a heading</td></tr><tr><td><code>st.chat_input()</code></td><td>Chat box at the bottom of the page; returns the typed text</td></tr><tr><td><code>st.chat_message(role)</code></td><td>Creates a chat bubble for <code>&#x27;user&#x27;</code> or <code>&#x27;assistant&#x27;</code></td></tr><tr><td><code>st.markdown()</code></td><td>Writes text inside the bubble</td></tr></tbody></table>
+        <h3>Session State</h3>
+        <p>Streamlit <strong>re-runs the whole script</strong> every time the user sends a message, so normal variables are reset. To keep the chat history, it is stored in <code>st.session_state</code>, which survives re-runs.</p>
+        <pre><code class="language-python">if &#x27;messages&#x27; not in st.session_state:
+    st.session_state.messages = []</code></pre>
+        <h3>Showing Previous Chat</h3>
+        <pre><code class="language-python">for message in st.session_state.messages:
+    with st.chat_message(message[&#x27;role&#x27;]):
+        st.markdown(message[&#x27;content&#x27;])</code></pre>
+        <ul>
+        <li>Every message is a dictionary: <code>{&#x27;role&#x27;: ..., &#x27;content&#x27;: ...}</code>.</li>
+        <li>The loop redraws the old messages on every re-run.</li>
+        </ul>
+        <h3>Saving a New Message</h3>
+        <pre><code class="language-python">message = {&#x27;role&#x27;: &#x27;user&#x27;, &#x27;content&#x27;: user_input}
+st.session_state.messages.append(message)</code></pre>
+        <p>(Add Chat UI Screenshot)</p>
+        <h3>Typing Effect</h3>
+        <p>The reply appears character by character, like a person typing.</p>
+        <pre><code class="language-python">with st.chat_message(&#x27;assistant&#x27;):
+    typing_placeholder = st.empty()
+    typing_text = &#x27;&#x27;
+    for character in message[&#x27;content&#x27;]:
+        typing_text += character
+        typing_placeholder.markdown(typing_text)
+        time.sleep(0.02)</code></pre>
+        <ul>
+        <li><code>st.empty()</code> reserves a placeholder that can be overwritten.</li>
+        <li>Each loop adds one character and redraws the placeholder.</li>
+        <li><code>time.sleep(0.02)</code> gives a short pause between characters.</li>
+        </ul>
+        <p>The same block is repeated for every reply, so it is a good candidate for a function.</p>
+        <h3>Help Messages (task_clues)</h3>
+        <p>A dictionary maps a question to the command format.</p>
+        <pre><code class="language-python">task_clues = {
+    &#x27;how to create a task&#x27;: &#x27;create task: title, description, action(call etc), contact_name, contact_phone&#x27;,
+    &#x27;how to view tasks&#x27;: &#x27;list all tasks&#x27;,
+    &#x27;how to update task&#x27;: &#x27;update task: title, description, action(call etc), contact_name, contact_phone&#x27;,
+    &#x27;how to delete task&#x27;: &#x27;delete task: title&#x27;,
+}
+
+if user_input in task_clues:
+    clue = task_clues[user_input]</code></pre>
+        <ul>
+        <li>If the message exactly matches a key, the bot replies with the matching clue.</li>
+        </ul>
+        <h3>Parsing a Command</h3>
+        <pre><code class="language-python">data1 = user_input.split(&#x27;:&#x27;)
+data2 = data1[1].split(&#x27;,&#x27;)</code></pre>
+        <p>For <code>create task: Call Plumber, fix tap, call, Ramesh, 9876543210</code></p>
+        <table><thead><tr><th>Step</th><th>Result</th></tr></thead><tbody><tr><td><code>split(&#x27;:&#x27;)</code></td><td><code>[&#x27;create task&#x27;, &#x27; Call Plumber, fix tap, call, Ramesh, 9876543210&#x27;]</code></td></tr><tr><td><code>data1[1].split(&#x27;,&#x27;)</code></td><td><code>[&#x27; Call Plumber&#x27;, &#x27; fix tap&#x27;, &#x27; call&#x27;, &#x27; Ramesh&#x27;, &#x27; 9876543210&#x27;]</code></td></tr><tr><td><code>.strip()</code> on each</td><td>Removes the extra spaces</td></tr></tbody></table>
+        <h3>CRUD Operations</h3>
+        <h3>Create</h3>
+        <pre><code class="language-python">task = {
+    &#x27;title&#x27;: data2[0].strip(),
+    &#x27;description&#x27;: data2[1].strip(),
+    &#x27;action&#x27;: data2[2].strip(),
+    &#x27;contact_name&#x27;: data2[3].strip(),
+    &#x27;contact_phone&#x27;: data2[4].strip(),
+    &#x27;status&#x27;: &#x27;pending&#x27;,
+    &#x27;time&#x27;: datetime.datetime.now()
+}
+db_helper.save_document(task)</code></pre>
+        <ul>
+        <li><code>status</code> starts as <code>&#x27;pending&#x27;</code>.</li>
+        <li><code>time</code> stores when the task was created.</li>
+        </ul>
+        <h3>Read</h3>
+        <pre><code class="language-python">document = db_helper.retrieve()
+
+tasks = &#x27;&#x27;
+for doc in document:
+    tasks += dict_to_string(doc)</code></pre>
+        <p><code>dict_to_string()</code> uses <code>format_map()</code> (from Day 10) to turn a document into a readable line.</p>
+        <pre><code class="language-python">def dict_to_string(task):
+    return (&#x27;Title: {title},description: {description},action: {action},&#x27;
+            &#x27;contact_name: {contact_name},contact_phone: {contact_phone}&#x27;).format_map(task)</code></pre>
+        <h3>Update</h3>
+        <pre><code class="language-python">title = data2[0].strip()
+condition = {&#x27;title&#x27;: title}
+updated_data = { ...new values... }
+db_helper.update(condition, updated_data)</code></pre>
+        <ul>
+        <li>The task is found by its <strong>title</strong>.</li>
+        <li><code>$set</code> (inside <code>DBHelper.update</code>) changes only the given fields.</li>
+        </ul>
+        <h3>Delete</h3>
+        <pre><code class="language-python">title = data1[1].strip()
+condition = {&#x27;title&#x27;: title}
+deleted_count = db_helper.delete_document(condition)
+
+if deleted_count and deleted_count &gt; 0:
+    content = &#x27;Deleted Successfully.&#x27;
+else:
+    content = &#x27;Document was not found.&#x27;</code></pre>
+        <ul>
+        <li><code>delete_one()</code> removes the first matching document.</li>
+        <li><code>deleted_count</code> tells whether anything was actually deleted, so the bot can give the correct reply.</li>
+        </ul>
+        <h3>Anything Else</h3>
+        <pre><code class="language-python">&#x27;Sorry, request not served.&#x27;</code></pre>
+        <h3>DBHelper (Updated)</h3>
+        <table><thead><tr><th>Method</th><th>MongoDB Call</th><th>Added On</th></tr></thead><tbody><tr><td><code>select_collection()</code></td><td><code>db[collection]</code></td><td>Day 12</td></tr><tr><td><code>save_document()</code></td><td><code>insert_one()</code></td><td>Day 12</td></tr><tr><td><code>retrieve()</code></td><td><code>find()</code></td><td>Day 13</td></tr><tr><td><code>update()</code></td><td><code>update_one()</code> with <code>$set</code></td><td>Day 13</td></tr><tr><td><code>delete_document()</code></td><td><code>delete_one()</code></td><td><strong>Day 14</strong></td></tr></tbody></table>
+        <p>New in <code>delete_document()</code></p>
+        <pre><code class="language-python">def delete_document(self, condition):
+    id = self.collection.delete_one(condition)
+    print(&#x27;[DBHelper] Delete_count.&#x27;, id.deleted_count)
+    return id.deleted_count</code></pre>
+        <p><code>retrieve()</code> now also <strong>returns</strong> the cursor, so the chat bot can use the documents.</p>
+        <p>The chat bot selects the collection named <code>task</code>:</p>
+        <pre><code class="language-python">db_helper = DBHelper()
+db_helper.select_collection(&#x27;task&#x27;)</code></pre>
+        <h3>CRUD Summary</h3>
+        <table><thead><tr><th>Operation</th><th>Chat Command</th><th>MongoDB Method</th></tr></thead><tbody><tr><td>Create</td><td><code>create task: ...</code></td><td><code>insert_one()</code></td></tr><tr><td>Read</td><td><code>list all tasks</code></td><td><code>find()</code></td></tr><tr><td>Update</td><td><code>update task: ...</code></td><td><code>update_one()</code></td></tr><tr><td>Delete</td><td><code>delete task: title</code></td><td><code>delete_one()</code></td></tr></tbody></table>
+        <p>(Add Create / List / Update / Delete Screenshots)</p>
+        <h3>Things to Revisit</h3>
+        <ul>
+        <li><strong>Listing shows nothing.</strong> <code>retrieve()</code> loops over the cursor to print the documents, and then returns the same cursor. A MongoDB cursor can be read only once, so by the time <code>chat_bot.py</code> loops over it, it is already used up. Converting the result to a list inside <code>retrieve()</code> (<code>list(result)</code>) avoids this.</li>
+        <li>Messages are matched by keywords such as <code>&#x27;list&#x27;</code>, <code>&#x27;update&#x27;</code> and <code>&#x27;delete&#x27;</code> anywhere in the text, so an unrelated sentence containing one of these words triggers that command.</li>
+        <li>The reply for <strong>create</strong> is displayed but not added to <code>st.session_state.messages</code>, so it disappears on the next re-run.</li>
+        <li>The commands break if the user types fewer than five comma-separated values, because the code indexes <code>data2[4]</code> directly.</li>
+        <li>The database password is written directly in <code>db_Helper.py</code>; it should be moved out of the code.</li>
+        </ul>
+        <h3>Summary</h3>
+        <p>Today's session focused on building a chat-based task manager that connects a Streamlit interface to MongoDB and supports create, list, update and delete operations through typed commands.</p>
+
+        <h2>Assignment - Chat-Based Task Manager</h2>
+        <h3>Objective</h3>
+        <p>The objective of this assignment was to build a chat interface that lets a user manage tasks using typed commands, storing every task in MongoDB.</p>
+        <h3>Problem Statement</h3>
+        <p>Create a Streamlit chat application, "Write a Task to Delegate", that supports:</p>
+        <ul>
+        <li><strong>Create</strong> a task with a title, description, action, contact name and contact phone.</li>
+        <li><strong>List</strong> all saved tasks.</li>
+        <li><strong>Update</strong> an existing task using its title.</li>
+        <li><strong>Delete</strong> a task using its title.</li>
+        <li>Help messages that explain the command format.</li>
+        <li>A polite reply when the request is not understood.</li>
+        </ul>
+        <h3>Approach</h3>
+        <ul>
+        <li><code>chat_bot.py</code> builds the chat interface using <code>st.chat_input()</code> and <code>st.chat_message()</code>.</li>
+        <li>The chat history is stored in <code>st.session_state.messages</code> so it stays visible after every re-run.</li>
+        <li>Each message is checked: first against the help questions, then for the words <code>create task</code>, <code>list</code>, <code>update</code> and <code>delete</code>.</li>
+        <li>For create and update, the text after <code>:</code> is split by <code>,</code> to get the fields.</li>
+        <li><code>db_Helper.py</code> contains the <code>DBHelper</code> class with save, retrieve, update and delete methods.</li>
+        <li>Replies are shown with a typing effect.</li>
+        </ul>
+        <h3>Concepts Applied</h3>
+        <ul>
+        <li>Streamlit Chat Components</li>
+        <li>Session State</li>
+        <li>String Parsing (<code>split</code>, <code>strip</code>)</li>
+        <li>Dictionaries</li>
+        <li>MongoDB CRUD (<code>insert_one</code>, <code>find</code>, <code>update_one</code>, <code>delete_one</code>)</li>
+        <li><code>datetime</code> Timestamps</li>
+        <li><code>format_map()</code></li>
+        <li>Helper Classes</li>
+        </ul>
+        <h3>Logic</h3>
+        <pre><code>Show previous chat messages
+
+Wait for user input
+
+    If input is a help question   -&gt; show the command format
+
+    Else if &quot;create task&quot;         -&gt; split input, save task as pending
+    Else if &quot;list&quot;                -&gt; read all tasks and show them
+    Else if &quot;update&quot;              -&gt; find task by title, update its fields
+    Else if &quot;delete&quot;              -&gt; delete task by title,
+                                     reply based on deleted_count
+    Else                          -&gt; &quot;Sorry, request not served.&quot;</code></pre>
+        <h3>Task Document</h3>
+        <table><thead><tr><th>Field</th><th>Description</th></tr></thead><tbody><tr><td><code>title</code></td><td>Name of the task (used to find it)</td></tr><tr><td><code>description</code></td><td>What needs to be done</td></tr><tr><td><code>action</code></td><td>Type of action, e.g. call</td></tr><tr><td><code>contact_name</code></td><td>Person to contact</td></tr><tr><td><code>contact_phone</code></td><td>Phone number of the contact</td></tr><tr><td><code>status</code></td><td>Starts as <code>pending</code></td></tr><tr><td><code>time</code></td><td>Date and time of creation or update</td></tr></tbody></table>
+        <h3>Output</h3>
+        <p>(Add Chat UI Screenshot)</p>
+        <p>(Add Task Created Screenshot)</p>
+        <p>(Add MongoDB Atlas <code>task</code> Collection Screenshot)</p>
+        <h3>Learning Outcome</h3>
+        <p>Through this assignment, I learned:</p>
+        <ul>
+        <li>Creating a chat-style interface in Python.</li>
+        <li>Keeping state between interactions in a Streamlit app.</li>
+        <li>Turning a typed command into a structured database record.</li>
+        <li>Implementing the complete CRUD cycle on a MongoDB collection.</li>
+        <li>Giving clear feedback for success and failure.</li>
+        </ul>
+        <h3>Skills Practiced</h3>
+        <ul>
+        <li>Application Design</li>
+        <li>Database Integration</li>
+        <li>Input Parsing</li>
+        <li>User Interface Development</li>
+        <li>Problem Solving</li>
+        </ul>
+        <h3>Conclusion</h3>
+        <p>This assignment brought together classes, file and database handling, and Streamlit into a working task manager. Although the commands are matched by simple keywords, the same structure of understanding a request and acting on it is the foundation for building AI agents that delegate real tasks.</p>
+
+    </main>
+
+    <nav class="entry-pager" aria-label="Previous and next entry">
+        <a class="prev" href="day13.html">← Day 13</a>
+        <a class="next" href="day15.html">Day 15 →</a>
+    </nav>
+
+</body>
+
+</html>
