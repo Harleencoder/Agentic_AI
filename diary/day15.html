@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day 15 - OpenAI Function Calling and the AI-Powered Agentic Task Assistant</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="shortcut icon" href="../assets/images/favicon.png" type="image/x-icon">
+    <link rel="stylesheet" href="../style.css?v=5">
+</head>
+
+<body>
+
+    <header class="entry-head ch2">
+            <nav class="entry-nav" aria-label="Diary">
+                <a href="../index.html#chapters">← All entries</a>
+                <a href="../index.html#ch2-title">Data meets AI</a>
+            </nav>
+            <h1>Day 15: OpenAI Function Calling and the AI-Powered Agentic Task Assistant</h1>
+            <div class="entry-facts">
+                <p><strong>Training:</strong> Agentic AI Training</p>
+                <p><strong>Organisation:</strong> Auribises Technologies</p>
+            </div>
+        </header>
+
+    <main class="day-page">
+
+        <h2>Session Overview</h2>
+        <p>The fifteenth day was a major milestone: the rule-based chat application from Day 14 was turned into an AI-powered assistant.</p>
+        <p>Instead of checking typed commands with <code>if</code> conditions and splitting text, the user's message is now sent to a Large Language Model. The model understands the request in natural language, chooses which Python function should run, and produces the arguments for it. This is called <strong>Function Calling</strong> (also called Tools), and it is the core idea behind agentic AI.</p>
+        <h2>Topics Covered</h2>
+        <h2>OpenAI Responses API</h2>
+        <ul>
+        <li>Installing and Using the OpenAI Python SDK</li>
+        <li>Loading the API Key Safely</li>
+        <li>Creating a Client</li>
+        <li><code>client.responses.create()</code></li>
+        <li>Model <code>gpt-4o-mini</code></li>
+        <li>Reading <code>response.output_text</code></li>
+        </ul>
+        <h2>Function Calling (Tools)</h2>
+        <ul>
+        <li>Describing a Python Function to the Model</li>
+        <li>Tool Schema in JSON (name, description, parameters, required)</li>
+        <li>The Model Choosing the Function and Arguments</li>
+        <li>Reading <code>function_call</code> from the Response</li>
+        <li>Converting JSON Arguments into a Python Dictionary</li>
+        </ul>
+        <h2>Agentic Task Assistant</h2>
+        <ul>
+        <li><code>save_task()</code>, <code>list_tasks()</code>, <code>update_task()</code>, <code>delete_task()</code> as Tools</li>
+        <li>Optional Fields in <code>update_task()</code></li>
+        <li>Complete CRUD through Natural Language</li>
+        <li>Streamlit Chat UI with Session State and Typing Effect</li>
+        <li><code>@st.cache_resource</code> for the Database Connection</li>
+        </ul>
+        <h2>Inspecting the Response</h2>
+        <ul>
+        <li><code>type</code> of Each Output Item (<code>function_call</code> or <code>message</code>)</li>
+        <li>Function Name and Arguments</li>
+        <li>Normal Text Reply when No Function is Needed</li>
+        </ul>
+        <h2>Learning Outcomes</h2>
+        <p>By the end of this session, I learned:</p>
+        <ul>
+        <li>How to call an LLM from Python using the Responses API.</li>
+        <li>How to describe backend functions as tools using JSON schemas.</li>
+        <li>How the model decides which function to call and fills in the arguments.</li>
+        <li>How to execute the chosen function and show the result in a chat.</li>
+        <li>Why separating the AI's decision from the business logic keeps code clean.</li>
+        <li>How natural language replaced manual command parsing.</li>
+        </ul>
+        <h2>Folder Structure</h2>
+        <pre><code>Day-15
+│
+├── README.md
+├── Notes.md
+├── code/                      # add your Day-15 code files here
+├── assignment/
+│   └── README.md
+└── images/
+    ├── day15-openai-api.png
+    ├── day15-function-calling.png
+    ├── day15-tools-schema.png
+    ├── day15-agentic-chat.png
+    ├── day15-function-execution.png
+    ├── day15-crud-tools.png
+    └── day15-response-structure.png</code></pre>
+        <h2>Technologies Used</h2>
+        <ul>
+        <li>Python 3</li>
+        <li>OpenAI API (<code>openai</code> SDK, Responses API)</li>
+        <li>Streamlit</li>
+        <li>MongoDB Atlas and <code>pymongo</code></li>
+        <li>Visual Studio Code</li>
+        <li>Git</li>
+        <li>GitHub</li>
+        </ul>
+        <h2>Key Takeaways</h2>
+        <ul>
+        <li>The LLM decides <strong>what</strong> to do; your Python functions do the actual work.</li>
+        <li>A clear tool description and parameter descriptions help the model pick the right tool.</li>
+        <li>Arguments come back as a JSON string and must be parsed with <code>json.loads()</code>.</li>
+        <li>API keys must stay out of source code and out of GitHub.</li>
+        <li>This is the foundation of a true agentic application.</li>
+        </ul>
+
+        <h2>Detailed notes</h2>
+        <h3>From Commands to an AI Assistant</h3>
+        <p>On Day 14 the chat bot understood only fixed commands such as <code>create task: ...</code>. It split the text and matched keywords.</p>
+        <p>Today the user can simply write:</p>
+        <pre><code>Call gourav on 9872898728 and assign a task to create 3 licenses
+for finlo for bus ticketing module for Jujhar group</code></pre>
+        <p>and the program works out the rest.</p>
+        <pre><code>User message
+     |
+     v
+  LLM (OpenAI)  --- knows the list of tools ---
+     |
+     |  &quot;call save_task with these arguments&quot;
+     v
+Python function  -&gt;  MongoDB
+     |
+     v
+Reply shown in chat</code></pre>
+        <h3>OpenAI Responses API</h3>
+        <pre><code class="language-python">from openai import OpenAI
+
+openai_api_key = open(&#x27;api_key.txt&#x27;, &#x27;r&#x27;).read().strip()
+client = OpenAI(api_key=openai_api_key)
+
+response = client.responses.create(
+    model=&quot;gpt-4o-mini&quot;,
+    input=&quot;Write a one-sentence about agentic ai.&quot;
+)
+
+print(response.output_text)</code></pre>
+        <ul>
+        <li>The API key is read from a separate file and <code>strip()</code> removes the extra newline.</li>
+        <li><code>OpenAI(api_key=...)</code> creates the client.</li>
+        <li><code>client.responses.create()</code> sends the prompt to the model.</li>
+        <li><code>response.output_text</code> is the text answer.</li>
+        </ul>
+        <blockquote><p>Keep <code>api_key.txt</code> out of GitHub by adding it to <code>.gitignore</code>.</p></blockquote>
+        <img src="../assets/images/m-day15-day15-openai-api.png" alt="Basic OpenAI API call" class="activity-image" loading="lazy">
+        <h3>Function Calling</h3>
+        <p>Normally an LLM only produces text. With function calling we <strong>describe our Python functions</strong> to the model, and it replies with <em>which function to call and with what arguments</em>.</p>
+        <img src="../assets/images/m-day15-day15-function-calling.png" alt="Function calling flow" class="activity-image" loading="lazy">
+        <h3>Steps</h3>
+        <ol>
+        <li>Write the Python function.</li>
+        <li>Describe it in a <strong>tool schema</strong>.</li>
+        <li>Send the user message together with the <code>tools</code> list.</li>
+        <li>Read the function name and arguments from the response.</li>
+        <li>Run the function yourself.</li>
+        </ol>
+        <p>The model never runs the function. It only <strong>decides</strong>. Our code executes it.</p>
+        <h3>Tool Schema</h3>
+        <pre><code class="language-python">tools = [
+    {
+        &quot;type&quot;: &quot;function&quot;,
+        &quot;name&quot;: &quot;save_task&quot;,
+        &quot;description&quot;: &quot;Save the task in MongoDB Atlas&quot;,
+        &quot;parameters&quot;: {
+            &quot;type&quot;: &quot;object&quot;,
+            &quot;properties&quot;: {
+                &quot;title&quot;:         {&quot;type&quot;: &quot;string&quot;, &quot;description&quot;: &quot;Title of the Task&quot;},
+                &quot;description&quot;:   {&quot;type&quot;: &quot;string&quot;, &quot;description&quot;: &quot;Description of the Task&quot;},
+                &quot;action&quot;:        {&quot;type&quot;: &quot;string&quot;, &quot;description&quot;: &quot;Action of the Task can be call, message or email&quot;},
+                &quot;contact_name&quot;:  {&quot;type&quot;: &quot;string&quot;, &quot;description&quot;: &quot;Name of the contact person who will perform this task&quot;},
+                &quot;contact_phone&quot;: {&quot;type&quot;: &quot;string&quot;, &quot;description&quot;: &quot;Phone of the contact person who will perform this task&quot;}
+            },
+            &quot;required&quot;: [&quot;title&quot;, &quot;description&quot;, &quot;action&quot;, &quot;contact_name&quot;, &quot;contact_phone&quot;],
+        },
+    },
+]</code></pre>
+        <table><thead><tr><th>Part</th><th>Meaning</th></tr></thead><tbody><tr><td><code>type</code></td><td>Always <code>&quot;function&quot;</code></td></tr><tr><td><code>name</code></td><td>Must match the Python function name</td></tr><tr><td><code>description</code></td><td>Tells the model <strong>when</strong> to use this tool</td></tr><tr><td><code>properties</code></td><td>The arguments, each with a type and description</td></tr><tr><td><code>required</code></td><td>Arguments the model must always provide</td></tr></tbody></table>
+        <img src="../assets/images/m-day15-day15-tools-schema.png" alt="Tool schema" class="activity-image" loading="lazy">
+        <h3>Reading the Model's Decision</h3>
+        <pre><code class="language-python">response = client.responses.create(
+    model=&quot;gpt-4o-mini&quot;,
+    tools=tools,
+    input=input_list,
+)
+
+llm_output = json.loads(response.model_dump_json(indent=2))
+
+arguments     = json.loads(llm_output[&#x27;output&#x27;][0][&#x27;arguments&#x27;])
+function_name = llm_output[&#x27;output&#x27;][0][&#x27;name&#x27;]
+type          = llm_output[&#x27;output&#x27;][0][&#x27;type&#x27;]
+
+if type == &#x27;function_call&#x27;:
+    if function_name == &#x27;save_task&#x27;:
+        save_task(arguments)</code></pre>
+        <table><thead><tr><th>Field</th><th>Example</th></tr></thead><tbody><tr><td><code>type</code></td><td><code>function_call</code></td></tr><tr><td><code>name</code></td><td><code>save_task</code></td></tr><tr><td><code>arguments</code></td><td><code>&#x27;{&quot;title&quot;: &quot;...&quot;, &quot;contact_name&quot;: &quot;gourav&quot;, ...}&#x27;</code> (a <strong>string</strong>)</td></tr></tbody></table>
+        <p><code>arguments</code> is JSON text, so <code>json.loads()</code> is needed to turn it into a dictionary (same idea as Day 11).</p>
+        <img src="../assets/images/m-day15-day15-response-structure.png" alt="Response structure" class="activity-image" loading="lazy">
+        <h3>Two kinds of output items</h3>
+        <table><thead><tr><th><code>item.type</code></th><th>Meaning</th></tr></thead><tbody><tr><td><code>function_call</code></td><td>The model wants a function to run</td></tr><tr><td><code>message</code></td><td>The model replied with normal text; read <code>content[].text</code></td></tr></tbody></table>
+        <h3>Four Tools for CRUD</h3>
+        <table><thead><tr><th>Tool</th><th>Does</th><th>Required Arguments</th></tr></thead><tbody><tr><td><code>save_task</code></td><td>Create a task</td><td>title, description, action, contact_name, contact_phone</td></tr><tr><td><code>list_tasks</code></td><td>Show all tasks</td><td>none</td></tr><tr><td><code>update_task</code></td><td>Change fields of a task</td><td>title (others optional)</td></tr><tr><td><code>delete_task</code></td><td>Delete a task</td><td>title</td></tr></tbody></table>
+        <img src="../assets/images/m-day15-day15-crud-tools.png" alt="CRUD tools" class="activity-image" loading="lazy">
+        <h3>Backend functions</h3>
+        <pre><code class="language-python">def save_task(task):
+    task[&#x27;status&#x27;] = &#x27;PENDING&#x27;
+    task[&#x27;created_at&#x27;] = datetime.datetime.now()
+    db_helper.save(task)
+    return &#x27;Task saved successfully&#x27;</code></pre>
+        <ul>
+        <li>Two extra keys, <code>status</code> and <code>created_at</code>, are added <strong>by the program</strong>, not by the model.</li>
+        </ul>
+        <pre><code class="language-python">def update_task(title, description=None, action=None,
+                contact_name=None, contact_phone=None):
+    condition = {&quot;title&quot;: title}
+    updated_document = {}
+    if description:   updated_document[&quot;description&quot;] = description
+    if action:        updated_document[&quot;action&quot;] = action
+    ...
+    result = db_helper.update(condition, updated_document)
+    if result.matched_count == 0:
+        return &quot;Task not found.&quot;
+    return &quot;Task updated successfully.&quot;</code></pre>
+        <ul>
+        <li>Only the fields the user mentioned are sent to <code>$set</code>, so the other fields are left unchanged.</li>
+        <li><code>matched_count</code> tells whether a task with that title existed.</li>
+        </ul>
+        <pre><code class="language-python">def delete_task(title):
+    result = db_helper.delete({&quot;title&quot;: title})
+    if result.deleted_count == 0:
+        return &quot;Task not found.&quot;
+    return &quot;Task deleted successfully.&quot;</code></pre>
+        <h3>Executing the Chosen Function</h3>
+        <pre><code class="language-python">if function_call:
+    function_name = function_call.name
+    arguments = json.loads(function_call.arguments)
+
+    if function_name == &quot;save_task&quot;:
+        result = save_task(arguments)
+    elif function_name == &quot;update_task&quot;:
+        result = update_task(title=arguments[&quot;title&quot;],
+                             description=arguments.get(&quot;description&quot;), ...)
+    elif function_name == &quot;delete_task&quot;:
+        result = delete_task(arguments[&quot;title&quot;])
+    elif function_name == &quot;list_tasks&quot;:
+        result = list_tasks()
+else:
+    result = assistant_text</code></pre>
+        <ul>
+        <li><code>arguments[&quot;title&quot;]</code> is used for required values.</li>
+        <li><code>arguments.get(&quot;description&quot;)</code> is used for optional values, because <code>.get()</code> returns <code>None</code> instead of crashing when a key is missing.</li>
+        <li>If no function was chosen, the model's own text is shown.</li>
+        </ul>
+        <img src="../assets/images/m-day15-day15-function-execution.png" alt="Function execution" class="activity-image" loading="lazy">
+        <h3>Chat Interface with AI</h3>
+        <pre><code class="language-python">@st.cache_resource
+def get_db():
+    db = DBHelper()
+    db.select_collection(&quot;tasks&quot;)
+    return db
+db_helper = get_db()</code></pre>
+        <ul>
+        <li><code>@st.cache_resource</code> creates the database connection <strong>once</strong> and reuses it across Streamlit re-runs, instead of reconnecting on every message.</li>
+        <li><code>st.session_state.messages</code> keeps the chat history, and the typing effect (<code>st.empty()</code> and <code>time.sleep()</code>) shows the reply character by character, as on Day 14.</li>
+        <li><code>DBHelper</code> was updated: <code>retrieve()</code> now returns <code>list(...)</code> and <code>update()</code> / <code>delete()</code> return the result object so the app can check <code>matched_count</code> and <code>deleted_count</code>.</li>
+        </ul>
+        <img src="../assets/images/m-day15-day15-agentic-chat.png" alt="Agentic chat" class="activity-image" loading="lazy">
+        <h3>Things to Revisit</h3>
+        <ul>
+        <li>Each message is sent <strong>alone</strong> (<code>input_list</code> has only the latest message), so the model does not remember earlier messages in the conversation.</li>
+        <li>Titles are used to find tasks, so two tasks with the same title cannot be told apart.</li>
+        <li>Keep <code>api_key.txt</code> and database credentials out of the repository.</li>
+        </ul>
+        <h3>Summary</h3>
+        <p>Today's session replaced manual command parsing with OpenAI Function Calling. The model chooses the tool and arguments, Python executes the function on MongoDB, and the Streamlit chat shows the result, which gives a complete CRUD assistant that understands natural language.</p>
+
+        <h2>Assignment - Upgrade the Chat UI to an AI Agent</h2>
+        <h3>Objective</h3>
+        <p>No separate assignment was given for this session. The practical task was to upgrade the Day 14 chat application so that all CRUD operations work through natural language using OpenAI Function Calling.</p>
+        <h3>Problem Statement</h3>
+        <p>Take the Day 14 task manager and replace its manual command parsing with an AI model that:</p>
+        <ul>
+        <li>Understands the user's request in plain language.</li>
+        <li>Chooses the right backend function (create, list, update, delete).</li>
+        <li>Produces the arguments for that function.</li>
+        <li>Shows the result inside the Streamlit chat.</li>
+        </ul>
+        <h3>Approach</h3>
+        <ul>
+        <li>Create an OpenAI client with <code>client.responses.create()</code> and the <code>gpt-4o-mini</code> model.</li>
+        <li>Describe <code>save_task</code>, <code>list_tasks</code>, <code>update_task</code> and <code>delete_task</code> as tools using JSON schemas.</li>
+        <li>Send every user message to the model along with the tools.</li>
+        <li>Read the <code>function_call</code> item from the response and parse its arguments with <code>json.loads()</code>.</li>
+        <li>Run the matching Python function, which uses <code>DBHelper</code> to work on MongoDB.</li>
+        <li>Show the returned text with the typing effect.</li>
+        <li>Print and inspect the raw response to understand its structure.</li>
+        </ul>
+        <h3>Concepts Applied</h3>
+        <ul>
+        <li>OpenAI Responses API</li>
+        <li>Function Calling (Tools)</li>
+        <li>JSON Tool Schemas</li>
+        <li>Parsing JSON Arguments</li>
+        <li>MongoDB CRUD through <code>DBHelper</code></li>
+        <li>Streamlit Chat Components and Session State</li>
+        <li><code>@st.cache_resource</code></li>
+        </ul>
+        <h3>Logic</h3>
+        <pre><code>Show previous chat messages
+
+Wait for user input
+
+Send message + tools to the model
+
+If the model returns a function_call
+
+    Read function name and arguments
+
+    save_task    -&gt; add status PENDING and created_at, insert
+    list_tasks   -&gt; read all tasks and format them
+    update_task  -&gt; $set only the given fields
+    delete_task  -&gt; delete by title
+
+Else
+
+    Show the model&#x27;s normal text reply
+
+Display the reply in the chat</code></pre>
+        <h3>Output</h3>
+        <h3>Learning Outcome</h3>
+        <p>Through this assignment, I learned:</p>
+        <ul>
+        <li>How an LLM can act as the decision-making layer of an application.</li>
+        <li>How tool schemas tell the model what the application can do.</li>
+        <li>How to connect the model's decision to real database operations.</li>
+        <li>How much simpler the application becomes without manual parsing.</li>
+        </ul>
+        <h3>Skills Practiced</h3>
+        <ul>
+        <li>AI Application Development</li>
+        <li>API Integration</li>
+        <li>Database Operations</li>
+        <li>Python Fundamentals</li>
+        <li>Problem Solving</li>
+        </ul>
+        <h3>Conclusion</h3>
+        <p>This task turned a rule-based chat into an agentic assistant. The model reasons about the request while Python functions perform the work, which is the basic pattern used in real AI agents.</p>
+
+    </main>
+
+    <nav class="entry-pager" aria-label="Previous and next entry">
+        <a class="prev" href="day14.html">← Day 14</a>
+        <a class="next" href="day16.html">Day 16 →</a>
+    </nav>
+
+</body>
+
+</html>
