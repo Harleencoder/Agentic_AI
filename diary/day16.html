@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day 16 - Functional Programming, Generators, and Decorators</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="shortcut icon" href="../assets/images/favicon.png" type="image/x-icon">
+    <link rel="stylesheet" href="../style.css?v=5">
+</head>
+
+<body>
+
+    <header class="entry-head ch2">
+            <nav class="entry-nav" aria-label="Diary">
+                <a href="../index.html#chapters">← All entries</a>
+                <a href="../index.html#ch2-title">Data meets AI</a>
+            </nav>
+            <h1>Day 16: Functional Programming, Generators, and Decorators</h1>
+            <div class="entry-facts">
+                <p><strong>Training:</strong> Agentic AI Training</p>
+                <p><strong>Organisation:</strong> Auribises Technologies</p>
+            </div>
+        </header>
+
+    <main class="day-page">
+
+        <h2>Session Overview</h2>
+        <p>The sixteenth day covered advanced Python features used widely in modern backend, data and AI code.</p>
+        <p>The session started with lambda functions and the higher-order functions <code>map()</code>, <code>filter()</code> and <code>reduce()</code>. It then explained how iterators and generators produce values one at a time, and ended with two kinds of decorators: Python function decorators and the Decorator Design Pattern from object-oriented programming.</p>
+        <h2>Topics Covered</h2>
+        <h2>Lambda Functions</h2>
+        <ul>
+        <li>Anonymous Functions</li>
+        <li>Comparing <code>def</code> and <code>lambda</code></li>
+        <li>Lambda with Multiple Arguments</li>
+        <li>Functions that Return Functions (Discount Generator)</li>
+        </ul>
+        <h2>Map, Filter and Reduce</h2>
+        <ul>
+        <li><code>map()</code> to Transform Every Element</li>
+        <li><code>filter()</code> to Select Elements</li>
+        <li><code>reduce()</code> to Combine into One Value</li>
+        <li>Importing <code>reduce</code> from <code>functools</code></li>
+        </ul>
+        <h2>Iterators and Generators</h2>
+        <ul>
+        <li><code>iter()</code> and <code>next()</code></li>
+        <li><code>yield</code> Keyword</li>
+        <li>Generator Functions</li>
+        <li>Lazy Evaluation and Memory Efficiency</li>
+        </ul>
+        <h2>Decorators</h2>
+        <ul>
+        <li>Function Decorators (<code>@logger</code>)</li>
+        <li>Nested (Wrapper) Functions</li>
+        <li>Decorator Design Pattern using Classes (Burger and Meal)</li>
+        </ul>
+        <h2>Learning Outcomes</h2>
+        <p>By the end of this session, I learned:</p>
+        <ul>
+        <li>How to write small anonymous functions using <code>lambda</code>.</li>
+        <li>That functions can be passed around and returned like variables.</li>
+        <li>How to process collections without writing explicit loops.</li>
+        <li>How <code>iter()</code> / <code>next()</code> work and what raises <code>StopIteration</code>.</li>
+        <li>How generators save memory by producing values lazily.</li>
+        <li>How to add behaviour to a function without changing its code.</li>
+        <li>How the Decorator Design Pattern extends an object by wrapping it.</li>
+        </ul>
+        <h2>Folder Structure</h2>
+        <pre><code>Day-16
+│
+├── README.md
+├── Notes.md
+├── code/                      # add your Day-16 code files here
+├── assignment/
+│   └── README.md
+└── images/
+    ├── day16-lambda-functions.png
+    ├── day16-map-filter-reduce.png
+    ├── day16-generators.png
+    ├── day16-function-decorator.png
+    ├── day16-decorator-pattern.png
+    └── day16-flight-assignment.png</code></pre>
+        <h2>Technologies Used</h2>
+        <ul>
+        <li>Python 3</li>
+        <li><code>functools</code></li>
+        <li>Visual Studio Code</li>
+        <li>Git</li>
+        <li>GitHub</li>
+        </ul>
+        <h2>Key Takeaways</h2>
+        <ul>
+        <li><code>lambda</code> is best for short, one-expression functions.</li>
+        <li><code>map</code>, <code>filter</code> and <code>reduce</code> make data processing shorter and more readable.</li>
+        <li>Generators do not build the whole list in memory.</li>
+        <li>Decorators add logging, timing or checks around existing functions.</li>
+        <li>The Decorator Design Pattern changes an object's behaviour without editing its class.</li>
+        </ul>
+
+        <h2>Detailed notes</h2>
+        <h3>Lambda Functions</h3>
+        <p>A <strong>lambda</strong> is a small anonymous function written in one line.</p>
+        <pre><code class="language-python">def compute_taxes(amount):
+    return amount + 0.18 * amount + 0.05 * amount + 1
+
+taxes = lambda amount: amount + 0.18 * amount + 0.05 * amount + 1
+
+print(compute_taxes, type(compute_taxes))   # &lt;function ...&gt; &lt;class &#x27;function&#x27;&gt;
+print(taxes, type(taxes))                   # same type
+print(taxes(100))</code></pre>
+        <p>Both versions are functions of the same type. The lambda just avoids <code>def</code> and <code>return</code>.</p>
+        <h3>Syntax</h3>
+        <pre><code>lambda arguments : expression</code></pre>
+        <pre><code class="language-python">add = lambda a, b: a + b
+print(add(10, 20))        # 30
+
+square = lambda num: num * num
+print(square(10))         # 100</code></pre>
+        <ul>
+        <li>The expression's value is returned automatically.</li>
+        <li>Only a <strong>single expression</strong> is allowed, not several statements.</li>
+        </ul>
+        <h3>Functions Returning Functions</h3>
+        <pre><code class="language-python">discount_generator = lambda discount: (lambda price: price - (price * discount / 100))
+
+monthly_subscription     = discount_generator(10)
+half_yearly_subscription = discount_generator(20)
+yearly_subscription      = discount_generator(30)
+
+print(monthly_subscription(1000))        # 900.0
+print(half_yearly_subscription(1000))    # 800.0
+print(yearly_subscription(1000))         # 700.0</code></pre>
+        <ul>
+        <li>The outer lambda receives the discount and <strong>returns another lambda</strong>.</li>
+        <li>Each returned lambda remembers its own discount.</li>
+        <li>This shows that functions are values in Python.</li>
+        </ul>
+        <img src="../assets/images/m-day16-day16-lambda-functions.png" alt="Lambda functions" class="activity-image" loading="lazy">
+        <h3>map(), filter() and reduce()</h3>
+        <p>They are <strong>higher-order functions</strong>: they take another function as an argument.</p>
+        <pre><code class="language-python">from functools import reduce
+
+product_prices = [100, 300, 450, 120, 900]
+
+new_prices = list(map(lambda price: price * 0.5, product_prices))
+filtered_prices = list(filter(lambda price: price &gt; 200, product_prices))
+total = reduce(lambda x, y: x + y, product_prices)</code></pre>
+        <table><thead><tr><th>Function</th><th>Does</th><th>Result</th></tr></thead><tbody><tr><td><code>map(func, data)</code></td><td>Applies <code>func</code> to <strong>every</strong> element</td><td><code>[50.0, 150.0, 225.0, 60.0, 450.0]</code></td></tr><tr><td><code>filter(func, data)</code></td><td>Keeps elements where <code>func</code> is <code>True</code></td><td><code>[300, 450, 900]</code></td></tr><tr><td><code>reduce(func, data)</code></td><td>Combines all elements into <strong>one</strong> value</td><td><code>1870</code></td></tr></tbody></table>
+        <ul>
+        <li><code>map</code> and <code>filter</code> return iterator objects, so <code>list()</code> is used to see the values.</li>
+        <li><code>reduce</code> must be imported from <code>functools</code>.</li>
+        <li>Compared with a <code>for</code> loop and <code>append()</code>, these are shorter and easier to read.</li>
+        </ul>
+        <img src="../assets/images/m-day16-day16-map-filter-reduce.png" alt="Map, filter and reduce" class="activity-image" loading="lazy">
+        <h3>Iterators</h3>
+        <p>Any iterable (list, set, tuple, string, dictionary) can give an <strong>iterator</strong>.</p>
+        <pre><code class="language-python">orders = {&#x27;o1&#x27;: &#x27;Pizza&#x27;, &#x27;o2&#x27;: &#x27;Burger&#x27;, &#x27;o3&#x27;: &#x27;Pasta&#x27;, &#x27;o4&#x27;: &#x27;Noodles&#x27;, &#x27;o5&#x27;: &#x27;Coke&#x27;}
+
+orders_iterator = iter(orders)
+print(orders_iterator, type(orders_iterator))
+
+print(next(orders_iterator))   # o1
+print(next(orders_iterator))   # o2</code></pre>
+        <ul>
+        <li><code>iter()</code> creates the iterator.</li>
+        <li><code>next()</code> returns the next item each time it is called.</li>
+        <li>For a dictionary, iterating gives the <strong>keys</strong>.</li>
+        <li>When the items finish, <code>next()</code> raises <code>StopIteration</code>. A <code>for</code> loop uses the same mechanism internally and stops quietly.</li>
+        </ul>
+        <h3>Generators</h3>
+        <p>A <strong>generator function</strong> uses <code>yield</code> instead of <code>return</code>.</p>
+        <pre><code class="language-python">def deliver_orders():
+    yield {&#x27;o1&#x27;: &#x27;Pizza&#x27;}
+    yield (&#x27;Burger&#x27;, &#x27;Munchurian&#x27;)
+    yield [&#x27;Noodles&#x27;]
+    yield {&#x27;Coke&#x27;}
+
+orders = deliver_orders()
+print(orders, type(orders))          # &lt;generator object ...&gt;
+
+print(next(orders)[&#x27;o1&#x27;])            # Pizza
+print(next(orders)[1])               # Munchurian
+print(next(orders)[0])               # Noodles
+print(next(orders).pop())            # Coke</code></pre>
+        <table><thead><tr><th><code>return</code></th><th><code>yield</code></th></tr></thead><tbody><tr><td>Ends the function</td><td><strong>Pauses</strong> the function and remembers where it stopped</td></tr><tr><td>Gives one value</td><td>Gives one value per <code>next()</code> call</td></tr></tbody></table>
+        <ul>
+        <li>Calling the function does not run it; it returns a generator object.</li>
+        <li>Values are produced <strong>lazily</strong>, so a huge or endless stream can be processed without storing it all in memory.</li>
+        </ul>
+        <img src="../assets/images/m-day16-day16-generators.png" alt="Generators" class="activity-image" loading="lazy">
+        <h3>Function Decorators</h3>
+        <p>A <strong>decorator</strong> adds extra behaviour around a function without changing the function itself.</p>
+        <pre><code class="language-python">def logger(func):
+
+    def wrapper():
+        print(&#x27; [LOG] Order Processing Started...&#x27;)
+        func()
+        print(&#x27; [LOG] Order Processing Finished...&#x27;)
+    return wrapper
+
+@logger
+def place_order():
+    print(&#x27;Order Placed Successfully...&#x27;)
+
+place_order()</code></pre>
+        <p><strong>Output</strong></p>
+        <pre><code> [LOG] Order Processing Started...
+Order Placed Successfully...
+ [LOG] Order Processing Finished...</code></pre>
+        <h3>Rules</h3>
+        <ul>
+        <li>The decorator <strong>takes a function</strong> as its argument.</li>
+        <li>It has a <strong>nested function</strong> (<code>wrapper</code>).</li>
+        <li>It <strong>returns the nested function</strong>.</li>
+        <li><code>@logger</code> above <code>place_order</code> is the same as <code>place_order = logger(place_order)</code>.</li>
+        </ul>
+        <p>Common uses: logging, authentication, timing, error handling.</p>
+        <img src="../assets/images/m-day16-day16-function-decorator.png" alt="Function decorator" class="activity-image" loading="lazy">
+        <h3>Decorator Design Pattern</h3>
+        <p>The same idea applied to <strong>objects</strong> using classes.</p>
+        <pre><code class="language-python">class Burger:
+    def __init__(self, name, price):
+        self.name = name
+        self.price = price
+
+    def show(self):
+        print(f&#x27;{self.name} | {self.price}&#x27;)
+
+
+class MealDecorator:
+    def __init__(self, burger):
+        self.burger = burger
+        self.burger.price += 100
+
+    def show(self):
+        self.burger.show()
+        print(&#x27;Burger Upgraded to Meal with Fries and Coke&#x27;)
+
+
+burger1 = Burger(name=&#x27;McVeggie&#x27;, price=150)
+burger1.show()
+
+meal = MealDecorator(burger=burger1)
+meal.show()</code></pre>
+        <p><strong>Output</strong></p>
+        <pre><code>McVeggie | 150
+McVeggie | 250
+Burger Upgraded to Meal with Fries and Coke</code></pre>
+        <ul>
+        <li><code>MealDecorator</code> <strong>wraps</strong> a <code>Burger</code> (composition, as on Day 10).</li>
+        <li>It adds ₹100 and extra output, but the <code>Burger</code> class is not edited.</li>
+        <li>Note that the wrapped burger's own price is also changed, since it is the same object.</li>
+        </ul>
+        <img src="../assets/images/m-day16-day16-decorator-pattern.png" alt="Decorator pattern" class="activity-image" loading="lazy">
+        <h3>Assignment - Flights with Map, Filter and Reduce</h3>
+        <p>A list of flight dictionaries was processed using lambdas.</p>
+        <pre><code class="language-python">from functools import reduce
+
+flights = [
+    {&quot;flight_name&quot;: &quot;Air India&quot;, &quot;flight_no&quot;: &quot;AI 7713&quot;, &quot;source&quot;: &quot;Delhi&quot;,
+     &quot;destination&quot;: &quot;Zurich&quot;, &quot;price&quot;: 5500, &quot;duration&quot;: 6},
+    {&quot;flight_name&quot;: &quot;Swiss&quot;, &quot;flight_no&quot;: &quot;LX 2646&quot;, &quot;source&quot;: &quot;Zurich&quot;,
+     &quot;destination&quot;: &quot;Delhi&quot;, &quot;price&quot;: 6200, &quot;duration&quot;: 1.5},
+]
+
+discounted_flights = list(map(lambda flight: {**flight, &quot;price&quot;: flight[&#x27;price&#x27;] * 0.5}, flights))
+long_flights = list(filter(lambda flight: flight[&#x27;duration&#x27;] &gt; 2, flights))
+total_price = reduce(lambda total, flight: total + flight[&#x27;price&#x27;], flights, 0)</code></pre>
+        <ul>
+        <li><code>{**flight, &quot;price&quot;: ...}</code> copies all keys of the dictionary and replaces only <code>price</code>, so the original data is not changed.</li>
+        <li><code>filter</code> keeps only the flights whose duration is more than 2 hours.</li>
+        <li><code>reduce</code> with a starting value <code>0</code> adds up the prices.</li>
+        </ul>
+        <h3>Common mistake in <code>reduce</code></h3>
+        <pre><code class="language-python">reduce(lambda f1, f2: f1[&#x27;price&#x27;] + f2[&#x27;price&#x27;], flights)</code></pre>
+        <p>This works only when there are exactly <strong>two</strong> items. After the first step the running total is a number, and <code>number[&#x27;price&#x27;]</code> fails for a third item. Using <code>total + flight[&#x27;price&#x27;]</code> with an initial value of <code>0</code> works for any number of flights.</p>
+        <img src="../assets/images/m-day16-day16-flight-assignment.png" alt="Flight assignment" class="activity-image" loading="lazy">
+        <h3>Summary</h3>
+        <p>Today's session focused on lambda functions, <code>map</code> / <code>filter</code> / <code>reduce</code>, iterators and generators, and two forms of decorators, which help in writing shorter, reusable and memory-efficient Python code.</p>
+
+        <h2>Assignment - Flight Records using Map, Filter and Reduce</h2>
+        <h3>Objective</h3>
+        <p>The objective of this assignment was to apply functional programming concepts to structured data represented as a list of dictionaries.</p>
+        <h3>Problem Statement</h3>
+        <p>A list of flights is given, where every flight has a name, number, source, destination, price and duration.</p>
+        <p>Using lambda expressions:</p>
+        <ul>
+        <li>Use <code>map()</code> to give a <strong>50% discount</strong> on every flight's price.</li>
+        <li>Use <code>filter()</code> to select the flights that satisfy a <strong>duration condition</strong>.</li>
+        <li>Use <code>reduce()</code> to calculate the <strong>total price</strong> of all flights.</li>
+        </ul>
+        <h3>Approach</h3>
+        <ul>
+        <li>Import <code>reduce</code> from <code>functools</code>.</li>
+        <li>With <code>map()</code>, build a new dictionary for every flight using <code>{**flight, &quot;price&quot;: flight[&#x27;price&#x27;] * 0.5}</code>, so all other details are kept and only the price changes.</li>
+        <li>With <code>filter()</code>, keep flights where <code>duration &gt; 2</code>.</li>
+        <li>With <code>reduce()</code>, add the prices, starting from <code>0</code> so the code works for any number of flights.</li>
+        <li>Wrap <code>map()</code> and <code>filter()</code> results in <code>list()</code> and print them.</li>
+        </ul>
+        <h3>Concepts Applied</h3>
+        <ul>
+        <li>Lambda Functions</li>
+        <li><code>map()</code>, <code>filter()</code> and <code>reduce()</code></li>
+        <li>Dictionary Unpacking (<code>**</code>)</li>
+        <li>Lists of Dictionaries</li>
+        <li>Higher-Order Functions</li>
+        </ul>
+        <h3>Logic</h3>
+        <pre><code>flights = list of dictionaries
+
+discounted = map    -&gt; same flight, price * 0.5
+selected   = filter -&gt; flights with duration &gt; 2
+total      = reduce -&gt; sum of all prices
+
+Print flights, discounted, selected and total</code></pre>
+        <h3>Output</h3>
+        <h3>Learning Outcome</h3>
+        <p>Through this assignment, I learned:</p>
+        <ul>
+        <li>Transforming, filtering and combining data without writing loops.</li>
+        <li>Creating a modified copy of a dictionary without changing the original.</li>
+        <li>Why <code>reduce</code> needs a sensible running total (and an initial value).</li>
+        <li>How these tools apply to real records rather than plain numbers.</li>
+        </ul>
+        <h3>Skills Practiced</h3>
+        <ul>
+        <li>Functional Programming</li>
+        <li>Data Processing</li>
+        <li>Working with Dictionaries</li>
+        <li>Problem Solving</li>
+        <li>Python Fundamentals</li>
+        </ul>
+        <h3>Conclusion</h3>
+        <p>The assignment showed that <code>map</code>, <code>filter</code> and <code>reduce</code> can process structured data in a few readable lines, and prepared the ground for processing larger datasets in later sessions.</p>
+
+    </main>
+
+    <nav class="entry-pager" aria-label="Previous and next entry">
+        <a class="prev" href="day15.html">← Day 15</a>
+        <a class="next" href="day17.html">Day 17 →</a>
+    </nav>
+
+</body>
+
+</html>
