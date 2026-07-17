@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day 17 - Lists, Sets, Dictionaries, and Queue</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="shortcut icon" href="../assets/images/favicon.png" type="image/x-icon">
+    <link rel="stylesheet" href="../style.css?v=5">
+</head>
+
+<body>
+
+    <header class="entry-head ch2">
+            <nav class="entry-nav" aria-label="Diary">
+                <a href="../index.html#chapters">← All entries</a>
+                <a href="../index.html#ch2-title">Data meets AI</a>
+            </nav>
+            <h1>Day 17: Lists, Sets, Dictionaries, and Queue</h1>
+            <div class="entry-facts">
+                <p><strong>Training:</strong> Agentic AI Training</p>
+                <p><strong>Organisation:</strong> Auribises Technologies</p>
+            </div>
+        </header>
+
+    <main class="day-page">
+
+        <h2>Session Overview</h2>
+        <p>The seventeenth day strengthened the understanding of Python's built-in collection types.</p>
+        <p>The session covered exception handling, multi-dimensional lists, slicing, the many operations available on lists, membership operators, mathematical operations on sets, and key-value handling in dictionaries. The assignment applied a list to implement a <strong>Queue</strong> that follows the First-In, First-Out (FIFO) rule.</p>
+        <h2>Topics Covered</h2>
+        <h2>Exception Handling</h2>
+        <ul>
+        <li><code>try</code> and <code>except</code></li>
+        <li>Why a Runtime Error Stops the Program</li>
+        </ul>
+        <h2>Lists</h2>
+        <ul>
+        <li>1D, 2D and 3D Lists</li>
+        <li>Indexing and Negative Indexing</li>
+        <li>Slicing</li>
+        <li>Concatenation and Repetition</li>
+        <li><code>append()</code>, <code>insert()</code>, <code>remove()</code>, <code>pop()</code>, <code>clear()</code>, <code>del</code></li>
+        <li><code>sum()</code>, <code>min()</code>, <code>max()</code>, <code>len()</code></li>
+        <li><code>sort()</code>, <code>reversed()</code>, <code>index()</code></li>
+        </ul>
+        <h2>Membership Operators</h2>
+        <ul>
+        <li><code>in</code> and <code>not in</code></li>
+        <li>Behaviour on Lists, Sets and Dictionaries (Keys)</li>
+        </ul>
+        <h2>Sets</h2>
+        <ul>
+        <li>Unique Elements</li>
+        <li><code>add()</code>, <code>remove()</code>, <code>clear()</code></li>
+        <li><code>union()</code>, <code>intersection()</code>, <code>difference()</code>, Symmetric Difference</li>
+        <li><code>issubset()</code> and <code>issuperset()</code></li>
+        <li>Operators <code>|</code>, <code>-</code>, <code>^</code></li>
+        </ul>
+        <h2>Dictionaries</h2>
+        <ul>
+        <li>Key-Value Pairs</li>
+        <li><code>get()</code>, <code>keys()</code>, <code>items()</code></li>
+        <li>Adding, Updating and Deleting Entries</li>
+        <li>Looping through a Dictionary</li>
+        </ul>
+        <h2>Queue (Assignment)</h2>
+        <ul>
+        <li>FIFO Principle</li>
+        <li>Enqueue using <code>append()</code></li>
+        <li>Dequeue using <code>pop(0)</code></li>
+        </ul>
+        <h2>Learning Outcomes</h2>
+        <p>By the end of this session, I learned:</p>
+        <ul>
+        <li>How to stop a program from crashing on a runtime error.</li>
+        <li>How to extract parts of a list using slicing.</li>
+        <li>Which list method to use for adding, removing, sorting and searching.</li>
+        <li>How <code>in</code> behaves differently for lists, sets and dictionaries.</li>
+        <li>How sets remove duplicates and answer questions like mutual followers.</li>
+        <li>How to read, add, update and delete dictionary entries.</li>
+        <li>How a queue can be built using a list.</li>
+        </ul>
+        <h2>Folder Structure</h2>
+        <pre><code>Day-17
+│
+├── README.md
+├── Notes.md
+├── code/                      # add your Day-17 code files here
+├── assignment/
+│   └── README.md
+└── images/
+    ├── day17-slicing.png
+    ├── day17-list-operations.png
+    ├── day17-membership.png
+    ├── day17-set-operations.png
+    ├── day17-dictionary.png
+    └── day17-queue-assignment.png</code></pre>
+        <h2>Technologies Used</h2>
+        <ul>
+        <li>Python 3</li>
+        <li>Visual Studio Code</li>
+        <li>Git</li>
+        <li>GitHub</li>
+        </ul>
+        <h2>Key Takeaways</h2>
+        <ul>
+        <li>Lists keep order and allow duplicates; sets keep only unique items; dictionaries store key-value pairs.</li>
+        <li><code>in</code> on a dictionary checks the <strong>keys</strong>, not the values.</li>
+        <li>Sets make comparisons between groups very easy.</li>
+        <li><code>try</code> / <code>except</code> keeps a program running after an error.</li>
+        <li>A queue removes items from the front and adds them at the back.</li>
+        </ul>
+
+        <h2>Detailed notes</h2>
+        <h3>Exception Handling</h3>
+        <p>A <strong>runtime error</strong> happens while the program is running, for example using an index that does not exist. Without handling, the program <strong>crashes</strong> and the remaining code never runs.</p>
+        <pre><code class="language-python">my_data = [10, 20, 30, 40, 50]
+
+try:
+    print(my_data[7])        # IndexError at run time
+except:
+    print(&#x27;Something Went Wrong&#x27;)
+
+print(&#x27;Last Statement&#x27;)      # still runs</code></pre>
+        <ul>
+        <li>Code that may fail goes in <code>try</code>.</li>
+        <li>If an error occurs, Python jumps to <code>except</code>.</li>
+        <li>The program then continues with the next statement.</li>
+        </ul>
+        <h3>Multi-Dimensional Lists</h3>
+        <pre><code class="language-python">numbers = [
+    [10, 20, 30],
+    [40, 50, 60],
+    [70, 80, 90]
+]
+
+print(len(numbers))        # 3  (rows)
+print(len(numbers[0]))     # 3  (columns)
+print(numbers[0][2])       # 30
+print(numbers[-1][-2])     # 80</code></pre>
+        <ul>
+        <li>A <strong>2D list</strong> is a list of lists: the first index selects the row, the second selects the item inside it.</li>
+        <li>A <strong>3D list</strong> adds one more level, so three indexes are needed, e.g. <code>large_data[-2][-2][-2]</code>.</li>
+        </ul>
+        <h3>List Slicing</h3>
+        <pre><code class="language-python">data = list(range(10, 101, 10))     # [10, 20, ..., 100]
+
+print(data[2:5])      # [30, 40, 50]
+print(data[:5])       # [10, 20, 30, 40, 50]
+print(data[5:])       # [60, 70, 80, 90, 100]
+print(data[:-5])      # [10, 20, 30, 40, 50]
+print(data[-5:-2])    # [60, 70, 80]</code></pre>
+        <ul>
+        <li><code>start</code> is included and <code>stop</code> is <strong>excluded</strong>.</li>
+        <li>A missing <code>start</code> means from the beginning, a missing <code>stop</code> means up to the end.</li>
+        <li>Negative numbers count from the end.</li>
+        </ul>
+        <img src="../assets/images/m-day17-day17-slicing.png" alt="Slicing" class="activity-image" loading="lazy">
+        <h3>Joining and Repeating</h3>
+        <pre><code class="language-python">data1 = [10, 20, 30]
+data2 = [40, 50, 60]
+print(data1 + data2)       # [10, 20, 30, 40, 50, 60]
+print(data1 * 3)           # [10, 20, 30, 10, 20, 30, 10, 20, 30]</code></pre>
+        <h3>List Operations</h3>
+        <pre><code class="language-python">numbers = list(range(10, 101, 10))
+
+numbers.append(99)          # add at the end
+numbers.insert(3, 33)       # add 33 at index 3
+
+print(sum(numbers), min(numbers), max(numbers), len(numbers))
+print(sum(numbers) / len(numbers))      # average</code></pre>
+        <table><thead><tr><th>Operation</th><th>Method / Function</th></tr></thead><tbody><tr><td>Add at the end</td><td><code>append(x)</code></td></tr><tr><td>Add at a position</td><td><code>insert(index, x)</code></td></tr><tr><td>Total, smallest, largest, count</td><td><code>sum()</code>, <code>min()</code>, <code>max()</code>, <code>len()</code></td></tr><tr><td>Reverse (new list)</td><td><code>list(reversed(numbers))</code> or <code>numbers[::-1]</code></td></tr><tr><td>Sort ascending</td><td><code>numbers.sort()</code></td></tr><tr><td>Sort descending</td><td><code>numbers.sort(reverse=True)</code></td></tr><tr><td>Find position</td><td><code>numbers.index(101)</code></td></tr><tr><td>Remove by value</td><td><code>numbers.remove(99)</code></td></tr><tr><td>Remove by index</td><td><code>del numbers[6]</code></td></tr><tr><td>Remove last item</td><td><code>numbers.pop()</code></td></tr><tr><td>Remove everything</td><td><code>numbers.clear()</code></td></tr><tr><td>Delete the list itself</td><td><code>del numbers</code></td></tr></tbody></table>
+        <p>A list can also be converted to another type: <code>tuple(numbers)</code>, <code>set(numbers)</code>, <code>str(numbers)</code>. <code>dict(numbers)</code> gives an error because a dictionary needs key-value pairs.</p>
+        <img src="../assets/images/m-day17-day17-list-operations.png" alt="List operations" class="activity-image" loading="lazy">
+        <h3>Membership Operators</h3>
+        <pre><code class="language-python">data4 = [10, 20, 30]
+print(10 in data4)           # True
+print(100 not in data4)      # True
+
+data6 = {10, 20, 30}
+print(10 in data6)           # True
+
+product = {&#x27;code&#x27;: 101, &#x27;name&#x27;: &#x27;Adidas Ultraboost&#x27;, &#x27;price&#x27;: 8000}
+print(&#x27;price&#x27; in product)    # True   (checks the KEY)
+print(8000 in product)       # False  (values are not checked)</code></pre>
+        <table><thead><tr><th>Collection</th><th><code>in</code> checks</th></tr></thead><tbody><tr><td>List</td><td>Values</td></tr><tr><td>Set</td><td>Values</td></tr><tr><td>Dictionary</td><td><strong>Keys</strong></td></tr></tbody></table>
+        <p>To search the values of a dictionary use <code>8000 in product.values()</code>.</p>
+        <img src="../assets/images/m-day17-day17-membership.png" alt="Membership" class="activity-image" loading="lazy">
+        <h3>Sets</h3>
+        <p>A <strong>set</strong> stores only <strong>unique</strong> elements and has no index order.</p>
+        <pre><code class="language-python">numbers = list(range(10, 101, 10))
+data = set(numbers)
+
+data.add(77)
+data.add(121)
+data.remove(50)
+data.clear()</code></pre>
+        <ul>
+        <li>Adding a value that already exists changes nothing.</li>
+        <li>Converting a list to a set is a quick way to <strong>remove duplicates</strong>.</li>
+        </ul>
+        <h3>Social Media Followers Example</h3>
+        <pre><code class="language-python">john_followers   = {&#x27;fionna&#x27;, &#x27;sia&#x27;, &#x27;harry&#x27;, &#x27;kim&#x27;, &#x27;leo&#x27;}
+fionna_followers = {&#x27;jack&#x27;, &#x27;sia&#x27;, &#x27;kim&#x27;, &#x27;joe&#x27;}
+george_followers = {&#x27;harry&#x27;, &#x27;kim&#x27;}
+
+mutual_followers = john_followers.intersection(fionna_followers)   # {&#x27;sia&#x27;, &#x27;kim&#x27;}
+
+print(george_followers.issubset(john_followers))      # True
+print(john_followers.issuperset(george_followers))    # True</code></pre>
+        <h3>Mathematical Operations</h3>
+        <pre><code class="language-python">A = {1, 2, 3, 4, 5}
+B = {4, 5, 6, 7, 8}</code></pre>
+        <table><thead><tr><th>Operation</th><th>Method</th><th>Operator</th><th>Result</th></tr></thead><tbody><tr><td>Union</td><td><code>A.union(B)</code></td><td>`A \</td><td>B`</td><td><code>{1, 2, 3, 4, 5, 6, 7, 8}</code></td></tr><tr><td>Intersection</td><td><code>A.intersection(B)</code></td><td><code>A &amp; B</code></td><td><code>{4, 5}</code></td></tr><tr><td>Difference</td><td><code>A.difference(B)</code></td><td><code>A - B</code></td><td><code>{1, 2, 3}</code></td></tr><tr><td>Symmetric difference</td><td><code>A.symmetric_difference(B)</code></td><td><code>A ^ B</code></td><td><code>{1, 2, 3, 6, 7, 8}</code></td></tr></tbody></table>
+        <ul>
+        <li>Subset: every element of one set is in the other.</li>
+        <li>Superset: the opposite relation.</li>
+        </ul>
+        <img src="../assets/images/m-day17-day17-set-operations.png" alt="Set operations" class="activity-image" loading="lazy">
+        <h3>Dictionaries</h3>
+        <pre><code class="language-python">my_data = {
+    101: &#x27;John&#x27;,
+    201: &#x27;Jennie&#x27;,
+    301: &#x27;Jim&#x27;,
+    401: &#x27;Jack&#x27;,
+    251: &#x27;Joe&#x27;,
+    95: &#x27;Fionna&#x27;,
+}</code></pre>
+        <h3>Reading</h3>
+        <pre><code class="language-python">print(my_data[101])         # John
+print(my_data.get(101))     # John</code></pre>
+        <ul>
+        <li><code>my_data[key]</code> raises an error if the key is missing.</li>
+        <li><code>my_data.get(key)</code> returns <code>None</code> instead, so it is safer.</li>
+        </ul>
+        <h3>Built-in Functions work on the Keys</h3>
+        <pre><code class="language-python">print(len(my_data))     # 6
+print(min(my_data))     # 95
+print(max(my_data))     # 401
+print(sum(my_data))     # sum of the keys</code></pre>
+        <h3>Adding, Updating and Deleting</h3>
+        <pre><code class="language-python">my_data[666] = &#x27;Leo&#x27;      # new key  -&gt; adds
+my_data[123] = &#x27;Ben&#x27;
+my_data[666] = &#x27;Leon&#x27;     # existing key -&gt; updates
+
+del my_data[301]          # remove by key
+my_data.pop(401)          # remove by key and return the value</code></pre>
+        <h3>Looping</h3>
+        <pre><code class="language-python">keys = my_data.keys()
+for key in keys:
+    print(key, my_data[key])
+
+for item in my_data.items():
+    print(item[0], item[1])        # (key, value) pair as a tuple</code></pre>
+        <table><thead><tr><th>Method</th><th>Returns</th></tr></thead><tbody><tr><td><code>keys()</code></td><td>All keys</td></tr><tr><td><code>values()</code></td><td>All values</td></tr><tr><td><code>items()</code></td><td>All <code>(key, value)</code> pairs</td></tr></tbody></table>
+        <img src="../assets/images/m-day17-day17-dictionary.png" alt="Dictionary" class="activity-image" loading="lazy">
+        <h3>Assignment - Queue using a List</h3>
+        <p>A <strong>queue</strong> follows <strong>FIFO</strong> (First In, First Out), like people standing in a line.</p>
+        <pre><code class="language-python">queue = []
+
+queue.append(&quot;A&quot;)        # enqueue
+queue.append(&quot;B&quot;)
+queue.append(&quot;C&quot;)
+print(queue)             # [&#x27;A&#x27;, &#x27;B&#x27;, &#x27;C&#x27;]
+
+item = queue.pop(0)      # dequeue (removes from the front)
+print(item)              # A
+print(queue)             # [&#x27;B&#x27;, &#x27;C&#x27;]
+
+print(queue[0])          # B  -&gt; front
+print(queue[-1])         # C  -&gt; rear
+
+if len(queue) == 0:
+    print(&quot;Queue is empty&quot;)
+else:
+    print(&quot;Queue is not empty&quot;)</code></pre>
+        <table><thead><tr><th>Queue Operation</th><th>List Code</th></tr></thead><tbody><tr><td>Enqueue</td><td><code>queue.append(item)</code></td></tr><tr><td>Dequeue</td><td><code>queue.pop(0)</code></td></tr><tr><td>Front</td><td><code>queue[0]</code></td></tr><tr><td>Rear</td><td><code>queue[-1]</code></td></tr><tr><td>Is empty?</td><td><code>len(queue) == 0</code></td></tr><tr><td>Size</td><td><code>len(queue)</code></td></tr></tbody></table>
+        <ul>
+        <li><code>pop(0)</code> must shift all other elements, so it is slow for large queues. <code>collections.deque</code> with <code>popleft()</code> is the efficient choice in real programs.</li>
+        <li>Compare this with the circular queue built on Day 10.</li>
+        </ul>
+        <img src="../assets/images/m-day17-day17-queue-assignment.png" alt="Queue assignment" class="activity-image" loading="lazy">
+        <h3>Summary</h3>
+        <p>Today's session focused on exception handling, list slicing and operations, membership checks, set mathematics, dictionary handling, and implementing a FIFO queue using a list.</p>
+
+        <h2>Assignment - Queue Implementation using a List</h2>
+        <h3>Objective</h3>
+        <p>The objective of this assignment was to simulate a queue using a Python list while following the First-In, First-Out (FIFO) principle.</p>
+        <h3>Problem Statement</h3>
+        <p>Explore the implementation of a <strong>Queue</strong> using a Python list.</p>
+        <ul>
+        <li>Insert elements at one end (the rear).</li>
+        <li>Remove elements from the other end (the front).</li>
+        <li>Make sure the elements leave in the same order in which they entered.</li>
+        </ul>
+        <h3>Approach</h3>
+        <ul>
+        <li>Start with an empty list.</li>
+        <li><strong>Enqueue</strong> by adding elements with <code>append()</code>.</li>
+        <li><strong>Dequeue</strong> by removing the first element with <code>pop(0)</code>.</li>
+        <li>Read the front with <code>queue[0]</code> and the rear with <code>queue[-1]</code>.</li>
+        <li>Check emptiness and size with <code>len()</code>.</li>
+        <li>Print the queue after every operation to confirm the behaviour.</li>
+        </ul>
+        <h3>Concepts Applied</h3>
+        <ul>
+        <li>Lists</li>
+        <li><code>append()</code> and <code>pop(0)</code></li>
+        <li>Indexing and Negative Indexing</li>
+        <li>FIFO Principle</li>
+        <li>Conditional Statements</li>
+        </ul>
+        <h3>Logic</h3>
+        <pre><code>queue = []
+
+Enqueue A, B, C        -&gt; [&#x27;A&#x27;, &#x27;B&#x27;, &#x27;C&#x27;]
+
+Dequeue                -&gt; removes A, queue is [&#x27;B&#x27;, &#x27;C&#x27;]
+
+Front   = queue[0]     -&gt; B
+Rear    = queue[-1]    -&gt; C
+
+If len(queue) == 0
+    Queue is empty
+Else
+    Queue is not empty
+
+Print size</code></pre>
+        <h3>Output</h3>
+        <h3>Learning Outcome</h3>
+        <p>Through this assignment, I learned:</p>
+        <ul>
+        <li>How a queue works and why FIFO order matters.</li>
+        <li>How list methods map to queue operations.</li>
+        <li>That <code>pop(0)</code> is simple but slow on large lists, and that <code>collections.deque</code> is the better tool in production.</li>
+        <li>How this relates to the circular queue built earlier in the training.</li>
+        </ul>
+        <h3>Skills Practiced</h3>
+        <ul>
+        <li>Data Structures</li>
+        <li>Python Lists</li>
+        <li>Logical Thinking</li>
+        <li>Problem Solving</li>
+        </ul>
+        <h3>Conclusion</h3>
+        <p>This assignment connected a classical data structure with Python's built-in list. It showed how a few list methods are enough to model queue behaviour.</p>
+
+    </main>
+
+    <nav class="entry-pager" aria-label="Previous and next entry">
+        <a class="prev" href="day16.html">← Day 16</a>
+        <a class="next" href="day18.html">Day 18 →</a>
+    </nav>
+
+</body>
+
+</html>
