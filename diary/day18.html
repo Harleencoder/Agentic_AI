@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day 18 - Regular Expressions and a Multi-Page Agentic AI Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="shortcut icon" href="../assets/images/favicon.png" type="image/x-icon">
+    <link rel="stylesheet" href="../style.css?v=5">
+</head>
+
+<body>
+
+    <header class="entry-head ch2">
+            <nav class="entry-nav" aria-label="Diary">
+                <a href="../index.html#chapters">← All entries</a>
+                <a href="../index.html#ch2-title">Data meets AI</a>
+            </nav>
+            <h1>Day 18: Regular Expressions and a Multi-Page Agentic AI Dashboard</h1>
+            <div class="entry-facts">
+                <p><strong>Training:</strong> Agentic AI Training</p>
+                <p><strong>Organisation:</strong> Auribises Technologies</p>
+            </div>
+        </header>
+
+    <main class="day-page">
+
+        <h2>Session Overview</h2>
+        <p>The eighteenth day had two parts.</p>
+        <p>The first part introduced <strong>Regular Expressions (Regex)</strong> using Python's <code>re</code> module, which makes it easy to search, extract and validate patterns in text such as phone numbers, emails, PAN numbers and vehicle registration numbers.</p>
+        <p>The second part continued the Agentic AI application. A <strong>multi-page Streamlit app</strong> was created with a dashboard, an AI chat page and a patients page, and the AI task manager (OpenAI Function Calling with MongoDB) was placed inside it.</p>
+        <h2>Topics Covered</h2>
+        <h2>Regular Expressions</h2>
+        <ul>
+        <li><code>re.search()</code></li>
+        <li><code>re.findall()</code></li>
+        <li><code>re.fullmatch()</code></li>
+        <li>Raw Strings (<code>r&quot;...&quot;</code>)</li>
+        <li>Character Classes and Quantifiers (<code>\d</code>, <code>\S</code>, <code>+</code>, <code>{n}</code>, <code>[A-Z]</code>)</li>
+        <li>Alternation using <code>|</code></li>
+        </ul>
+        <h2>Extraction and Validation</h2>
+        <ul>
+        <li>Extracting Numbers, Emails, Phone Numbers and Vehicle Numbers</li>
+        <li>Validating a 10-digit Phone Number</li>
+        <li>Validating a PAN Number</li>
+        <li>Validating a Vehicle Registration Number</li>
+        <li>Combining Several Patterns in One Expression</li>
+        </ul>
+        <h2>Multi-Page Streamlit App</h2>
+        <ul>
+        <li><code>st.Page()</code> and <code>st.navigation()</code></li>
+        <li>Home Page with <code>st.metric()</code>, <code>st.columns()</code>, <code>st.line_chart()</code>, <code>st.dataframe()</code></li>
+        <li>Patients Page</li>
+        <li>AI Chat Page</li>
+        </ul>
+        <h2>AI Task Manager</h2>
+        <ul>
+        <li>OpenAI Function Calling with Four Tools</li>
+        <li>MongoDB through <code>DBHelper</code></li>
+        <li><code>@st.cache_resource</code>, Session State and Typing Effect</li>
+        </ul>
+        <h2>Learning Outcomes</h2>
+        <p>By the end of this session, I learned:</p>
+        <ul>
+        <li>How to write patterns to find and validate text.</li>
+        <li>The difference between <code>search</code>, <code>findall</code> and <code>fullmatch</code>.</li>
+        <li>How to validate real-world formats such as PAN and vehicle numbers.</li>
+        <li>How to build a Streamlit app with several pages and a navigation menu.</li>
+        <li>How to show metrics, charts and tables in a dashboard.</li>
+        <li>How the AI chat page fits into a bigger application.</li>
+        </ul>
+        <h2>Folder Structure</h2>
+        <pre><code>Day-18
+│
+├── README.md
+├── Notes.md
+├── code/                      # add your Day-18 code files here
+├── assignment/
+│   └── README.md
+└── images/
+    ├── day18-regex-basics.png
+    ├── day18-regex-validation.png
+    ├── day18-streamlit-dashboard.png
+    ├── day18-agentic-chat.png
+    ├── day18-function-calling.png
+    ├── day18-mongodb-integration.png
+    └── day18-final-application.png</code></pre>
+        <h2>Technologies Used</h2>
+        <ul>
+        <li>Python 3 (<code>re</code> module)</li>
+        <li>Streamlit</li>
+        <li>pandas</li>
+        <li>OpenAI API</li>
+        <li>MongoDB Atlas and <code>pymongo</code></li>
+        <li>Visual Studio Code</li>
+        <li>Git</li>
+        <li>GitHub</li>
+        </ul>
+        <h2>Key Takeaways</h2>
+        <ul>
+        <li><code>fullmatch</code> validates the <strong>whole</strong> input, while <code>search</code> finds a pattern anywhere.</li>
+        <li>Always write patterns as raw strings.</li>
+        <li><code>st.navigation()</code> turns separate Python files into pages of one app.</li>
+        <li>A good project separates pages, database code and AI logic.</li>
+        </ul>
+
+        <h2>Detailed notes</h2>
+        <h3>Regular Expressions (Regex)</h3>
+        <p>A <strong>regular expression</strong> is a pattern that describes a kind of text. Python's <code>re</code> module uses it to search, extract and validate strings.</p>
+        <pre><code class="language-python">import re</code></pre>
+        <h3>re.search()</h3>
+        <p>Finds the <strong>first</strong> place where the pattern occurs. Returns a match object, or <code>None</code> if not found.</p>
+        <pre><code class="language-python">text = &#x27;Python is easy to learn&#x27;
+
+result = re.search(&#x27;easy&#x27;, text)
+if result:
+    print(&#x27;easy searched and found&#x27;)
+else:
+    print(&#x27;Cannot find easy&#x27;)</code></pre>
+        <p>Plain words can be found with <code>in</code>, but <code>search</code> also works with patterns.</p>
+        <h3>re.findall()</h3>
+        <p>Returns a <strong>list of all matches</strong>.</p>
+        <pre><code class="language-python">text = &#x27;Order id 101 costs 2500 inr&#x27;
+print(re.findall(r&quot;\d+&quot;, text))        # [&#x27;101&#x27;, &#x27;2500&#x27;]</code></pre>
+        <ul>
+        <li><code>\d</code> means a digit and <code>+</code> means one or more.</li>
+        <li>The <code>r</code> before the quotes makes it a <strong>raw string</strong>, so <code>\d</code> is not treated as an escape character.</li>
+        </ul>
+        <h3>Finding emails</h3>
+        <pre><code class="language-python">text = &quot;&quot;&quot;
+this is awesome
+john@example.com
+we are learning regular expressions in python
+admin@finlo.in
+hello@gmail.com
+&quot;&quot;&quot;
+print(re.findall(r&quot;\S+@\S+&quot;, text))</code></pre>
+        <ul>
+        <li><code>\S</code> means any character that is not a space.</li>
+        <li><code>\S+@\S+</code> means some characters, then <code>@</code>, then some characters.</li>
+        </ul>
+        <h3>re.fullmatch()</h3>
+        <p>Checks whether the <strong>entire</strong> string matches the pattern. Used for <strong>validation</strong>.</p>
+        <pre><code class="language-python">phone = &#x27;9316009876&#x27;
+print(re.fullmatch(r&quot;\d{10}&quot;, phone))      # match object -&gt; valid</code></pre>
+        <ul>
+        <li><code>{10}</code> means exactly 10 times.</li>
+        </ul>
+        <h3>Common Pattern Symbols</h3>
+        <table><thead><tr><th>Symbol</th><th>Meaning</th></tr></thead><tbody><tr><td><code>\d</code></td><td>A digit (0-9)</td></tr><tr><td><code>\S</code></td><td>A non-space character</td></tr><tr><td><code>.</code></td><td>Any character (use <code>\.</code> for a real dot)</td></tr><tr><td><code>[A-Z]</code></td><td>One capital letter</td></tr><tr><td><code>[0-9]</code></td><td>One digit</td></tr><tr><td><code>+</code></td><td>One or more times</td></tr><tr><td><code>{n}</code></td><td>Exactly n times</td></tr><tr><td>`\</td><td>`</td><td>OR between patterns</td></tr></tbody></table>
+        <img src="../assets/images/m-day18-day18-regex-basics.png" alt="Regex basics" class="activity-image" loading="lazy">
+        <h3>Validation Examples</h3>
+        <h3>PAN Card (5 letters + 4 digits + 1 letter)</h3>
+        <pre><code class="language-python">pan = &#x27;BBVPK2144K&#x27;
+if re.fullmatch(r&quot;[A-Z]{5}[0-9]{4}[A-Z]&quot;, pan):
+    print(&#x27;PAN is OK!&#x27;)</code></pre>
+        <h3>Vehicle Registration Number (e.g. PB10GX3307)</h3>
+        <pre><code class="language-python">vehicle_number = &#x27;PB10GX3307&#x27;
+if re.fullmatch(r&quot;[A-Z]{2}[0-9]{2}[A-Z]{2}[0-9]{4}&quot;, vehicle_number):
+    print(&#x27;Vehicle Number is OK!&#x27;)</code></pre>
+        <table><thead><tr><th>Input</th><th>Pattern</th><th>Meaning</th></tr></thead><tbody><tr><td>Phone</td><td><code>\d{10}</code></td><td>10 digits</td></tr><tr><td>PAN</td><td><code>[A-Z]{5}[0-9]{4}[A-Z]</code></td><td>5 letters, 4 digits, 1 letter</td></tr><tr><td>Vehicle</td><td><code>[A-Z]{2}[0-9]{2}[A-Z]{2}[0-9]{4}</code></td><td>State, district, series, number</td></tr></tbody></table>
+        <p>This answers the idea from Day 10, where regex was suggested for validating a vehicle registration number.</p>
+        <img src="../assets/images/m-day18-day18-regex-validation.png" alt="Regex validation" class="activity-image" loading="lazy">
+        <h3>Extracting Several Things at Once</h3>
+        <pre><code class="language-python">text = &quot;&quot;&quot;i want to place a call to +919876512345 and send an email to john@example.com
+as my vehicle PB10GX3307 is having a flat tyre, i need help immediately&quot;&quot;&quot;
+
+Phone, Email, Vehicle = re.findall(
+    r&quot;\+[0-9]{12}|[a-z]+@[a-z]+\.[a-z]+|[A-Z]{2}[0-9]{2}[A-Z]{2}[0-9]{4}&quot;, text)
+
+print(&#x27;Phone:&#x27;, Phone)
+print(&#x27;Email:&#x27;, Email)
+print(&#x27;Vehicle Number:&#x27;, Vehicle)</code></pre>
+        <ul>
+        <li>Three patterns are joined with <code>|</code> (OR), so one <code>findall</code> collects phone, email and vehicle number.</li>
+        <li>The results come in the <strong>order they appear in the text</strong>, so unpacking into three variables works only when exactly three matches are found in that order.</li>
+        <li>This is useful for pulling details out of a natural-language request, which links to the agentic assistant.</li>
+        </ul>
+        <h3>Multi-Page Streamlit Application</h3>
+        <p>A larger app is split into pages. Each page is a separate Python file.</p>
+        <pre><code class="language-python">import streamlit as st
+st.title(&#x27;Agentic UI Demo&#x27;)
+
+home_page     = st.Page(&#x27;session18B.py&#x27;, title=&#x27;Home&#x27;, icon=&#x27;🏠&#x27;)
+chat_page     = st.Page(&#x27;session18C.py&#x27;, title=&#x27;AI chat&#x27;)
+patients_page = st.Page(&#x27;session18D.py&#x27;, title=&#x27;Patients&#x27;)
+
+pg = st.navigation([home_page, chat_page, patients_page])
+pg.run()</code></pre>
+        <table><thead><tr><th>Function</th><th>Purpose</th></tr></thead><tbody><tr><td><code>st.Page(file, title, icon)</code></td><td>Registers a page</td></tr><tr><td><code>st.navigation([...])</code></td><td>Creates the sidebar menu</td></tr><tr><td><code>pg.run()</code></td><td>Runs the page the user selected</td></tr></tbody></table>
+        <p>Run the app with the main file (<code>streamlit run session18A.py</code>). The other files are loaded as pages.</p>
+        <h3>Home Page - Dashboard</h3>
+        <pre><code class="language-python">col1, col2, col3, col4 = st.columns(4)
+col1.metric(&#x27;Patients&#x27;, 326)
+col2.metric(&#x27;Doctors&#x27;, 21)
+col3.metric(&#x27;Appointments&#x27;, 54)
+col4.metric(&#x27;Revenue&#x27;, &#x27;12.5 Lakhs&#x27;)
+
+left, right = st.columns([2, 1])
+with left:
+    st.subheader(&#x27;Monthly Patients&#x27;)
+    st.line_chart(chart.set_index(&#x27;Month&#x27;))
+with right:
+    st.subheader(&#x27;Departments&#x27;)
+    st.dataframe(departments, use_container_width=True)</code></pre>
+        <table><thead><tr><th>Component</th><th>Use</th></tr></thead><tbody><tr><td><code>st.columns()</code></td><td>Places items side by side; <code>[2, 1]</code> sets the relative widths</td></tr><tr><td><code>st.metric()</code></td><td>Shows a key number with a label</td></tr><tr><td><code>st.line_chart()</code></td><td>Draws a line chart from a DataFrame</td></tr><tr><td><code>st.dataframe()</code></td><td>Shows an interactive table</td></tr><tr><td><code>st.divider()</code></td><td>Draws a horizontal line</td></tr></tbody></table>
+        <p>The data is created with a pandas <code>DataFrame</code> from dictionaries.</p>
+        <img src="../assets/images/m-day18-day18-streamlit-dashboard.png" alt="Streamlit dashboard" class="activity-image" loading="lazy">
+        <h3>Patients Page</h3>
+        <p>A dictionary of patient details (ID, name, age, gender, disease, doctor) is shown as a table using <code>st.dataframe()</code>. It is sample data used to practise building pages.</p>
+        <h3>AI Chat Page - Agentic Task Manager</h3>
+        <p>The chat page is the Day 15 assistant placed inside the multi-page app.</p>
+        <img src="../assets/images/m-day18-day18-agentic-chat.png" alt="Agentic chat" class="activity-image" loading="lazy">
+        <h3>Function calling</h3>
+        <p>Four tools are described to the model, and its choice is executed.</p>
+        <pre><code class="language-python">response = client.responses.create(model=&quot;gpt-4o-mini&quot;, tools=tools, input=input_list)
+
+for item in response.output:
+    if item.type == &quot;function_call&quot;:
+        function_call = item
+        break</code></pre>
+        <table><thead><tr><th>Tool</th><th>Backend function</th></tr></thead><tbody><tr><td><code>save_task</code></td><td>Adds <code>status</code> and <code>created_at</code>, then inserts</td></tr><tr><td><code>list_tasks</code></td><td>Reads all tasks and formats them</td></tr><tr><td><code>update_task</code></td><td>Updates only the fields mentioned</td></tr><tr><td><code>delete_task</code></td><td>Deletes by title</td></tr></tbody></table>
+        <img src="../assets/images/m-day18-day18-function-calling.png" alt="Function calling" class="activity-image" loading="lazy">
+        <h3>Database connection</h3>
+        <pre><code class="language-python">@st.cache_resource
+def get_db():
+    db = DBHelper()
+    db.select_collection(&quot;tasks&quot;)
+    return db
+db_helper = get_db()</code></pre>
+        <img src="../assets/images/m-day18-day18-mongodb-integration.png" alt="MongoDB integration" class="activity-image" loading="lazy">
+        <h3>Streamlit features used</h3>
+        <ul>
+        <li><code>st.session_state</code> for chat history</li>
+        <li><code>st.chat_input()</code> and <code>st.chat_message()</code></li>
+        <li>Typing animation using <code>st.empty()</code> and <code>time.sleep()</code></li>
+        <li><code>@st.cache_resource</code> for the database connection</li>
+        </ul>
+        <img src="../assets/images/m-day18-day18-final-application.png" alt="Final application" class="activity-image" loading="lazy">
+        <h3>Things to Revisit</h3>
+        <ul>
+        <li>A simple pattern such as <code>\S+@\S+</code> accepts many invalid emails. For strict validation use <code>fullmatch</code> with a stricter pattern.</li>
+        <li>In a pattern, an unescaped <code>.</code> matches <strong>any</strong> character; write <code>\.</code> for a literal dot.</li>
+        <li>Keep API keys and database credentials out of the code (environment variables or ignored files).</li>
+        </ul>
+        <h3>Summary</h3>
+        <p>Today's session covered Regex for searching, extracting and validating text, and then combined Streamlit pages, a dashboard, OpenAI Function Calling and MongoDB into one multi-page AI application.</p>
+
+        <h2>Assignment - Regex Validation and Multi-Page AI Task Manager</h2>
+        <h3>Objective</h3>
+        <p>No separate assignment was given for this session. The practical work was to use regular expressions for text extraction and validation, and to build a multi-page Streamlit application that includes an AI-powered task manager.</p>
+        <h3>Problem Statement</h3>
+        <h3>Part 1 - Regex</h3>
+        <ul>
+        <li>Validate a 10-digit phone number, a PAN number and a vehicle registration number.</li>
+        <li>Extract the phone number, email and vehicle number from one sentence.</li>
+        </ul>
+        <h3>Part 2 - Multi-Page App</h3>
+        <ul>
+        <li>Create a Streamlit app with a <strong>Home</strong> dashboard, an <strong>AI chat</strong> page and a <strong>Patients</strong> page.</li>
+        <li>In the AI chat page, let the user create, list, update and delete tasks in natural language.</li>
+        </ul>
+        <h3>Approach</h3>
+        <h3>Part 1</h3>
+        <ul>
+        <li>Use <code>re.fullmatch()</code> with a pattern for each format.</li>
+        <li>Join three patterns with <code>|</code> and use <code>re.findall()</code> to extract all details together.</li>
+        </ul>
+        <h3>Part 2</h3>
+        <ul>
+        <li>Register each file with <code>st.Page()</code> and combine them with <code>st.navigation()</code>.</li>
+        <li>Build the dashboard with <code>st.metric()</code>, <code>st.columns()</code>, <code>st.line_chart()</code> and <code>st.dataframe()</code>.</li>
+        <li>Put the OpenAI Function Calling task manager in the chat page and connect it to MongoDB using <code>DBHelper</code>.</li>
+        </ul>
+        <h3>Concepts Applied</h3>
+        <ul>
+        <li>Regular Expressions (<code>search</code>, <code>findall</code>, <code>fullmatch</code>)</li>
+        <li>Streamlit Navigation and Pages</li>
+        <li>Dashboard Components</li>
+        <li>pandas DataFrames</li>
+        <li>OpenAI Function Calling</li>
+        <li>MongoDB CRUD</li>
+        <li><code>@st.cache_resource</code> and Session State</li>
+        </ul>
+        <h3>Logic</h3>
+        <pre><code>Regex
+
+    Validate phone, PAN, vehicle number using fullmatch
+    Extract phone, email, vehicle from text using findall
+
+
+App
+
+    Main file registers pages and runs navigation
+
+    Home     -&gt; metrics, line chart, department table
+    AI chat  -&gt; send message and tools to model
+                run chosen function on MongoDB
+                show reply with typing effect
+    Patients -&gt; table of patient records</code></pre>
+        <h3>Output</h3>
+        <h3>Learning Outcome</h3>
+        <p>Through this assignment, I learned:</p>
+        <ul>
+        <li>Writing patterns for real-world formats.</li>
+        <li>Structuring a Streamlit project into several pages.</li>
+        <li>Presenting data with metrics, charts and tables.</li>
+        <li>Combining the UI, the AI model and the database into one application.</li>
+        </ul>
+        <h3>Skills Practiced</h3>
+        <ul>
+        <li>Text Processing</li>
+        <li>Web Interface Development</li>
+        <li>AI Application Development</li>
+        <li>Database Integration</li>
+        <li>Problem Solving</li>
+        </ul>
+        <h3>Conclusion</h3>
+        <p>The session showed how small tools like regex and a modular page structure support a larger intelligent application. By the end, the AI task manager worked as one page of a complete dashboard.</p>
+
+    </main>
+
+    <nav class="entry-pager" aria-label="Previous and next entry">
+        <a class="prev" href="day17.html">← Day 17</a>
+        <a class="next" href="day19.html">Day 19 →</a>
+    </nav>
+
+</body>
+
+</html>
