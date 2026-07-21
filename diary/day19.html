@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day 19 - ElevenLabs Voice Agent Integration</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="shortcut icon" href="../assets/images/favicon.png" type="image/x-icon">
+    <link rel="stylesheet" href="../style.css?v=5">
+</head>
+
+<body>
+
+    <header class="entry-head ch2">
+            <nav class="entry-nav" aria-label="Diary">
+                <a href="../index.html#chapters">← All entries</a>
+                <a href="../index.html#ch2-title">Data meets AI</a>
+            </nav>
+            <h1>Day 19: ElevenLabs Voice Agent Integration</h1>
+            <div class="entry-facts">
+                <p><strong>Training:</strong> Agentic AI Training</p>
+                <p><strong>Organisation:</strong> Auribises Technologies</p>
+            </div>
+        </header>
+
+    <main class="day-page">
+
+        <h2>Session Overview</h2>
+        <p>The nineteenth day made the Agentic AI application more interactive by adding a <strong>voice assistant</strong>.</p>
+        <p>An ElevenLabs Conversational AI widget was embedded inside the Streamlit app, so a user can talk to the assistant instead of typing. The application was organized into four pages (Home, AI Chat, Patients and Voice Agent) using Streamlit navigation, and a Customer Support page was created to guide users through the Task Delegation System.</p>
+        <p>This session was also the end of the practice phase. From the next session the training moved to building a complete project.</p>
+        <h2>Topics Covered</h2>
+        <h2>Multi-Page Application</h2>
+        <ul>
+        <li><code>st.Page()</code> and <code>st.navigation()</code> with Four Pages</li>
+        <li>Home, AI Chat, Patients and Agent Pages</li>
+        </ul>
+        <h2>AI Task Management</h2>
+        <ul>
+        <li>OpenAI Function Calling with MongoDB (continued)</li>
+        <li>CRUD through Natural Language</li>
+        </ul>
+        <h2>Voice Agent using ElevenLabs</h2>
+        <ul>
+        <li>ElevenLabs Conversational AI</li>
+        <li>Agent ID</li>
+        <li>Embedding a Third-Party Widget using <code>streamlit.components.v1.html()</code></li>
+        <li>Loading the Widget Script</li>
+        </ul>
+        <h2>Customer Support Assistant</h2>
+        <ul>
+        <li>A Page that Explains the Task Delegation System</li>
+        <li>Help for Creating, Updating, Deleting and Viewing Tasks</li>
+        </ul>
+        <h2>Database Integration</h2>
+        <ul>
+        <li>Reusing <code>DBHelper</code> for All Task Operations</li>
+        </ul>
+        <h2>Learning Outcomes</h2>
+        <p>By the end of this session, I learned:</p>
+        <ul>
+        <li>How to organize a bigger Streamlit project into several pages.</li>
+        <li>How a ready-made AI widget can be embedded with HTML components.</li>
+        <li>How an ElevenLabs agent is identified and loaded using its Agent ID.</li>
+        <li>How voice can be added to an existing AI application with very little code.</li>
+        <li>How OpenAI, MongoDB, Streamlit and ElevenLabs work together.</li>
+        </ul>
+        <h2>Folder Structure</h2>
+        <pre><code>Day-19
+│
+├── README.md
+├── Notes.md
+├── code/                      # add your Day-19 code files here
+├── assignment/
+│   └── README.md
+└── images/
+    ├── day19-navigation.png
+    ├── day19-agentic-chat.png
+    ├── day19-elevenlabs-widget.png
+    └── day19-customer-support.png</code></pre>
+        <h2>Technologies Used</h2>
+        <ul>
+        <li>Python 3</li>
+        <li>Streamlit</li>
+        <li>ElevenLabs Conversational AI</li>
+        <li>OpenAI API</li>
+        <li>MongoDB Atlas and <code>pymongo</code></li>
+        <li>Visual Studio Code</li>
+        <li>Git</li>
+        <li>GitHub</li>
+        </ul>
+        <h2>Key Takeaways</h2>
+        <ul>
+        <li>A voice interface can be added without rewriting the application.</li>
+        <li><code>components.html()</code> lets Streamlit show any HTML widget.</li>
+        <li>Four technologies (LLM, database, UI and voice) combine into one product.</li>
+        <li>From here on, the sessions build a single real project.</li>
+        </ul>
+
+        <h2>Detailed notes</h2>
+        <h3>Where We Are</h3>
+        <p>Over the previous days the application gained these parts:</p>
+        <table><thead><tr><th>Day</th><th>Added</th></tr></thead><tbody><tr><td>12-13</td><td>MongoDB storage with <code>DBHelper</code></td></tr><tr><td>14</td><td>Chat UI with CRUD commands</td></tr><tr><td>15</td><td>OpenAI Function Calling</td></tr><tr><td>18</td><td>Multi-page Streamlit app and dashboard</td></tr><tr><td><strong>19</strong></td><td><strong>Voice assistant using ElevenLabs</strong></td></tr></tbody></table>
+        <pre><code>                  Streamlit (navigation)
+     +--------+---------+-----------+-------------+
+     |  Home  | AI Chat |  Patients | Voice Agent |
+     +--------+---------+-----------+-------------+
+                  |                        |
+          OpenAI + MongoDB            ElevenLabs</code></pre>
+        <h3>Multi-Page App with Four Pages</h3>
+        <pre><code class="language-python">import streamlit as st
+st.title(&#x27;Agentic UI Demo&#x27;)
+
+home_page     = st.Page(&#x27;session19A.py&#x27;, title=&#x27;Home&#x27;, icon=&#x27;🏠&#x27;)
+chat_page     = st.Page(&#x27;session19B.py&#x27;, title=&#x27;AI chat&#x27;)
+patients_page = st.Page(&#x27;session19C.py&#x27;, title=&#x27;Patients&#x27;)
+voice_page    = st.Page(&#x27;session19D.py&#x27;, title=&#x27;Agent&#x27;)
+
+pg = st.navigation([home_page, chat_page, patients_page, voice_page])
+pg.run()</code></pre>
+        <ul>
+        <li>This is the Day 18 structure with <strong>one more page</strong> (<code>voice_page</code>).</li>
+        <li>Each page is its own file, so a page can be changed without touching the others.</li>
+        </ul>
+        <img src="../assets/images/m-day19-day19-navigation.png" alt="Navigation" class="activity-image" loading="lazy">
+        <h3>AI Chat Page (Task Management)</h3>
+        <p>The AI chat page is unchanged from Day 18:</p>
+        <ul>
+        <li>The user writes a request in natural language.</li>
+        <li>The OpenAI model picks <code>save_task</code>, <code>list_tasks</code>, <code>update_task</code> or <code>delete_task</code>.</li>
+        <li>The function runs through <code>DBHelper</code> on the <code>tasks</code> collection in MongoDB.</li>
+        </ul>
+        <img src="../assets/images/m-day19-day19-agentic-chat.png" alt="Agentic chat" class="activity-image" loading="lazy">
+        <h3>ElevenLabs Conversational AI</h3>
+        <p><strong>ElevenLabs</strong> provides voice AI. In its dashboard an <strong>agent</strong> is created and configured (its voice, instructions and behaviour). The agent receives a unique <strong>Agent ID</strong>.</p>
+        <p>A ready-made <strong>widget</strong> from ElevenLabs lets users talk to that agent from a web page.</p>
+        <h3>Embedding the Widget in Streamlit</h3>
+        <pre><code class="language-python">import streamlit as st
+import streamlit.components.v1 as components
+
+components.html(&quot;&quot;&quot;
+&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;body style=&quot;margin:0;background:#111;&quot;&gt;
+&lt;elevenlabs-convai
+    agent-id=&quot;YOUR_AGENT_ID&quot;
+    variant=&quot;expanded&quot;&gt;
+&lt;/elevenlabs-convai&gt;
+
+&lt;script src=&quot;https://unpkg.com/@elevenlabs/convai-widget-embed&quot; async&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+&quot;&quot;&quot;, height=700)</code></pre>
+        <h3>How it works</h3>
+        <table><thead><tr><th>Part</th><th>Purpose</th></tr></thead><tbody><tr><td><code>components.html(html, height=...)</code></td><td>Shows raw HTML inside the Streamlit page</td></tr><tr><td><code>&lt;elevenlabs-convai&gt;</code></td><td>The custom HTML tag of the widget</td></tr><tr><td><code>agent-id</code></td><td>Selects <strong>which</strong> ElevenLabs agent to talk to</td></tr><tr><td><code>variant=&quot;expanded&quot;</code></td><td>Shows the widget in its expanded form</td></tr><tr><td><code>&lt;script src=...&gt;</code></td><td>Loads the widget code from the ElevenLabs package</td></tr><tr><td><code>height=700</code></td><td>Height of the area in pixels</td></tr></tbody></table>
+        <p>The user clicks the microphone and talks; the agent answers in voice.</p>
+        <blockquote><p>The agent ID belongs to your own ElevenLabs account. Create your own agent and use its ID here instead of copying someone else's.</p></blockquote>
+        <img src="../assets/images/m-day19-day19-elevenlabs-widget.png" alt="ElevenLabs widget" class="activity-image" loading="lazy">
+        <h3>Customer Support Page</h3>
+        <p>The voice page is presented as a <strong>Customer Support Assistant</strong>.</p>
+        <pre><code class="language-python">st.set_page_config(page_title=&quot;Customer Support&quot;, page_icon=&quot;🎧&quot;)
+st.title(&quot;🎧 Customer Support&quot;)
+
+st.write(&quot;&quot;&quot;
+Welcome to the Customer Support Assistant.
+
+I can help you learn how to use the Task Delegation System.
+
+### I can help with:
+- Creating tasks
+- Updating tasks
+- Deleting tasks
+- Viewing saved tasks
+- Explaining application features
+
+Click the microphone below to start talking.
+&quot;&quot;&quot;)</code></pre>
+        <ul>
+        <li><code>st.write()</code> accepts Markdown, so headings and bullet points can be written directly.</li>
+        <li>The assistant explains how to use the application; it does not itself change the database.</li>
+        </ul>
+        <img src="../assets/images/m-day19-day19-customer-support.png" alt="Customer support page" class="activity-image" loading="lazy">
+        <h3>Database Integration</h3>
+        <p><code>DBHelper</code> still handles all MongoDB operations:</p>
+        <table><thead><tr><th>Method</th><th>Operation</th></tr></thead><tbody><tr><td><code>save()</code></td><td><code>insert_one()</code></td></tr><tr><td><code>retrieve()</code></td><td><code>find()</code> returned as a list</td></tr><tr><td><code>update()</code></td><td><code>update_one()</code> with <code>$set</code></td></tr><tr><td><code>delete()</code></td><td><code>delete_one()</code></td></tr></tbody></table>
+        <p>Because the database code lives in one class, the Streamlit pages and the AI layer stay independent of it.</p>
+        <h3>Class Activity</h3>
+        <ul>
+        <li>Built a complete multi-page Streamlit application.</li>
+        <li>Embedded the ElevenLabs voice widget.</li>
+        <li>Connected the voice assistant with the Task Delegation application.</li>
+        <li>Tested navigation between Home, AI Chat, Patients and the Voice Agent.</li>
+        </ul>
+        <h3>Things to Revisit</h3>
+        <ul>
+        <li>A page file reads its API key from a text file in a <strong>different day's folder</strong> (<code>day18/api_key.txt</code>). Paths should be checked when files are copied from one day to another.</li>
+        <li>Keep API keys and database credentials out of the repository.</li>
+        <li>The voice agent here only explains the system. Letting it perform task operations would need tools or webhooks configured on the ElevenLabs side.</li>
+        </ul>
+        <h3>Project Milestone</h3>
+        <p>The training now moves from separate examples to one real project. Starting from the next session, <strong>Delegate AI</strong> is built: an AI task delegation system combining OpenAI, MongoDB, Streamlit, Twilio and ElevenLabs. Later sessions add contact management, scheduling, AI calling agents and voice interactions.</p>
+        <h3>Summary</h3>
+        <p>Today's session added a voice interface to the application by embedding an ElevenLabs Conversational AI widget in a four-page Streamlit app, and prepared the ground for the Delegate AI project.</p>
+
+        <h2>Assignment - Add a Voice Agent to the Task Application</h2>
+        <h3>Objective</h3>
+        <p>No separate assignment was given for this session. The class task was to integrate an ElevenLabs voice agent into the existing Agentic AI Task Management application and test the complete workflow.</p>
+        <h3>Problem Statement</h3>
+        <p>Extend the multi-page Streamlit application so that it:</p>
+        <ul>
+        <li>Has four pages: Home, AI Chat, Patients and Voice Agent.</li>
+        <li>Keeps the AI chat that manages tasks through OpenAI Function Calling and MongoDB.</li>
+        <li>Lets the user talk to a customer support assistant using an embedded ElevenLabs widget.</li>
+        </ul>
+        <h3>Approach</h3>
+        <ul>
+        <li>Create an agent in the ElevenLabs dashboard and note its Agent ID.</li>
+        <li>Add a fourth page file for the voice agent.</li>
+        <li>Register it with <code>st.Page()</code> and add it to <code>st.navigation()</code>.</li>
+        <li>Embed the widget using <code>components.html()</code> with the <code>&lt;elevenlabs-convai&gt;</code> tag and the embed script.</li>
+        <li>Add a short description of what the assistant can help with.</li>
+        <li>Test navigation and every page.</li>
+        </ul>
+        <h3>Concepts Applied</h3>
+        <ul>
+        <li>Streamlit Multi-Page Navigation</li>
+        <li>Embedding HTML Widgets using <code>components.html()</code></li>
+        <li>ElevenLabs Conversational AI</li>
+        <li>OpenAI Function Calling</li>
+        <li>MongoDB CRUD through <code>DBHelper</code></li>
+        </ul>
+        <h3>Logic</h3>
+        <pre><code>Main file
+
+    Register Home, AI Chat, Patients and Agent pages
+    Run navigation
+
+Agent page
+
+    Show title and description
+    Embed the ElevenLabs widget with the Agent ID
+
+AI Chat page
+
+    Message + tools -&gt; model -&gt; function -&gt; MongoDB -&gt; reply</code></pre>
+        <h3>Output</h3>
+        <h3>Learning Outcome</h3>
+        <p>Through this assignment, I learned:</p>
+        <ul>
+        <li>How to add a voice interface to an existing application.</li>
+        <li>How to embed a third-party widget in Streamlit.</li>
+        <li>How several services (OpenAI, MongoDB, ElevenLabs) fit into one project.</li>
+        <li>How to organize a larger project into separate page files.</li>
+        </ul>
+        <h3>Skills Practiced</h3>
+        <ul>
+        <li>AI Application Development</li>
+        <li>Third-Party Service Integration</li>
+        <li>Web Interface Development</li>
+        <li>Testing and Debugging</li>
+        </ul>
+        <h3>Conclusion</h3>
+        <p>Adding a voice agent showed how conversational interfaces can enhance an AI application with very little extra code, and completed the foundation needed to start the Delegate AI project.</p>
+
+    </main>
+
+    <nav class="entry-pager" aria-label="Previous and next entry">
+        <a class="prev" href="day18.html">← Day 18</a>
+        <a class="next" href="day20.html">Day 20 →</a>
+    </nav>
+
+</body>
+
+</html>
