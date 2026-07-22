@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day 20 - Delegate AI: Project Foundation and Contact Management</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="shortcut icon" href="../assets/images/favicon.png" type="image/x-icon">
+    <link rel="stylesheet" href="../style.css?v=5">
+</head>
+
+<body>
+
+    <header class="entry-head ch3">
+            <nav class="entry-nav" aria-label="Diary">
+                <a href="../index.html#chapters">← All entries</a>
+                <a href="../index.html#ch3-title">Delegate AI</a>
+            </nav>
+            <h1>Day 20: Delegate AI: Project Foundation and Contact Management</h1>
+            <div class="entry-facts">
+                <p><strong>Training:</strong> Agentic AI Training</p>
+                <p><strong>Organisation:</strong> Auribises Technologies</p>
+            </div>
+        </header>
+
+    <main class="day-page">
+
+        <h2>Session Overview</h2>
+        <p>The twentieth day marked the beginning of the capstone project, <strong>Delegate AI</strong>.</p>
+        <p>This session focused on building the project's foundation by organizing the application into modules, configuring external services using environment variables, creating a reusable MongoDB helper class, and importing contacts from a JSON file into MongoDB Atlas.</p>
+        <p>These contacts will be used later by the AI agent to perform calling tasks.</p>
+        <h2>Topics Covered</h2>
+        <h3>1. Project Structure</h3>
+        <ul>
+        <li>Organizing a Python application into multiple modules.</li>
+        <li>Separating configuration, database, AI, contacts, and calling functionalities.</li>
+        <li>Installing the required dependencies.</li>
+        </ul>
+        <h3>2. Configuration</h3>
+        <ul>
+        <li>Understanding environment variables.</li>
+        <li>Using <code>python-dotenv</code> and <code>load_dotenv()</code>.</li>
+        <li>Accessing environment variables using <code>os.getenv()</code>.</li>
+        <li>Configuring OpenAI, ElevenLabs, and MongoDB clients in one place.</li>
+        </ul>
+        <h3>3. Database Initialization</h3>
+        <ul>
+        <li>Creating a reusable <code>DBHelper</code> class.</li>
+        <li>Working with MongoDB collections: <code>tasks</code> and <code>contacts</code>.</li>
+        <li>Understanding database operations:</li>
+        <li><code>save()</code></li>
+        <li><code>save_many()</code></li>
+        <li><code>retrieve()</code></li>
+        <li><code>update()</code></li>
+        <li><code>delete()</code></li>
+        </ul>
+        <h3>4. Contact Management</h3>
+        <ul>
+        <li>Storing contacts in a JSON file.</li>
+        <li>Reading and parsing JSON data using <code>json.loads()</code>.</li>
+        <li>Importing multiple documents into MongoDB using <code>insert_many()</code>.</li>
+        </ul>
+        <h2>Learning Outcomes</h2>
+        <p>By the end of this session, I learned:</p>
+        <ul>
+        <li>How to organize a Python project into separate modules.</li>
+        <li>Why configuration should be separated from application logic.</li>
+        <li>How to protect API keys and credentials using environment variables.</li>
+        <li>How to create a reusable database helper class.</li>
+        <li>How to import initial data from a JSON file into MongoDB.</li>
+        </ul>
+        <h2>Folder Structure</h2>
+        <pre><code class="language-text">Day-20/
+│
+├── README.md
+├── Notes.md
+├── assignment/
+│   └── README.md
+└── images/
+    ├── day20-project-directory.png
+    ├── day20-config-file.png
+    ├── day20-database-helper.png
+    └── day20-contacts-import.png</code></pre>
+        <h2>Technologies Used</h2>
+        <ul>
+        <li>Python 3</li>
+        <li>python-dotenv</li>
+        <li>OpenAI API</li>
+        <li>ElevenLabs</li>
+        <li>MongoDB Atlas</li>
+        <li>PyMongo</li>
+        <li>JSON</li>
+        <li>Visual Studio Code</li>
+        <li>Git and GitHub</li>
+        </ul>
+        <h2>Key Takeaways</h2>
+        <ul>
+        <li>A modular project structure makes applications easier to maintain, debug, and extend.</li>
+        <li>API keys and sensitive credentials should be stored in a <code>.env</code> file and excluded through <code>.gitignore</code>.</li>
+        <li>A centralized configuration module makes service clients reusable across the application.</li>
+        <li>JSON files provide a simple way to store and import initial data into a database.</li>
+        </ul>
+
+        <h2>Detailed notes</h2>
+        <h3>Day 20 - Delegate AI: Introduction to ElevenLabs Conversational AI</h3>
+        <p><strong>Training Program:</strong> Agentic AI Training <strong>Organization:</strong> Auribises Technologies <strong>Day:</strong> 20</p>
+        <h3>Session Overview</h3>
+        <p>The twentieth day focused on integrating <strong>ElevenLabs Conversational AI</strong> into the Delegate AI project.</p>
+        <p>The session introduced conversational AI agents, their configuration, and the use of Guardrails and Knowledge Bases to improve interactions. We also explored the ElevenLabs Developer Dashboard, understood the role of API Keys and Agent IDs, received an introduction to Twilio, and worked on creating a basic chat interface using Streamlit.</p>
+        <h3>Topics Covered</h3>
+        <h3>1. Introduction to ElevenLabs</h3>
+        <ul>
+        <li>Understanding ElevenLabs Conversational AI.</li>
+        <li>Introduction to AI-powered conversational agents.</li>
+        <li>Exploring the capabilities of conversational AI.</li>
+        </ul>
+        <h3>2. Guardrails</h3>
+        <ul>
+        <li>Understanding Guardrails in conversational AI.</li>
+        <li>Defining boundaries for AI agent responses.</li>
+        <li>Improving the reliability and control of agent interactions.</li>
+        </ul>
+        <h3>3. Knowledge Base</h3>
+        <ul>
+        <li>Understanding the role of a Knowledge Base.</li>
+        <li>Providing relevant information to conversational agents.</li>
+        <li>Using knowledge sources to support more contextual responses.</li>
+        </ul>
+        <h3>4. ElevenLabs Developer Dashboard</h3>
+        <ul>
+        <li>Exploring the ElevenLabs Developer Dashboard.</li>
+        <li>Understanding API Key and Agent ID.</li>
+        <li>Learning how these credentials are used to access and identify an AI agent.</li>
+        </ul>
+        <h3>5. Introduction to Twilio</h3>
+        <ul>
+        <li>Understanding Twilio and its communication capabilities.</li>
+        <li>Exploring its role in enabling voice-based interactions.</li>
+        </ul>
+        <h3>6. Streamlit Chat Interface</h3>
+        <ul>
+        <li>Introduction to Streamlit.</li>
+        <li>Creating a basic chat interface.</li>
+        <li>Understanding session state for maintaining conversation data.</li>
+        <li>Introduction to callback functions for handling user interactions.</li>
+        </ul>
+        <h3>Learning Outcomes</h3>
+        <p>By the end of this session, I learned:</p>
+        <ul>
+        <li>The fundamentals of ElevenLabs Conversational AI.</li>
+        <li>How Guardrails help control AI agent behaviour.</li>
+        <li>The purpose of a Knowledge Base in conversational AI.</li>
+        <li>The difference between an API Key and an Agent ID.</li>
+        <li>The basic role of Twilio in voice communication.</li>
+        <li>How Streamlit can be used to create an interactive chat interface.</li>
+        <li>The importance of session state and callback functions in interactive applications.</li>
+        </ul>
+        <h3>Technologies and Tools</h3>
+        <ul>
+        <li>ElevenLabs Conversational AI</li>
+        <li>ElevenLabs Developer Dashboard</li>
+        <li>Twilio</li>
+        <li>Streamlit</li>
+        <li>Python</li>
+        </ul>
+        <h3>Key Takeaways</h3>
+        <ul>
+        <li>Conversational AI agents can support natural interactions through text and voice.</li>
+        <li>Guardrails help maintain controlled and reliable AI responses.</li>
+        <li>Knowledge Bases provide agents with relevant contextual information.</li>
+        <li>API Keys and Agent IDs serve different purposes when working with external AI services.</li>
+        <li>Twilio provides communication capabilities for voice-based applications.</li>
+        <li>Streamlit makes it possible to build interactive interfaces for AI applications.</li>
+        </ul>
+
+        <h2>Assignment - Delegate AI Project Foundation</h2>
+        <h3>Objective</h3>
+        <p>The objective of this assignment was to build the complete foundation of the Delegate AI project: the directory structure, the service configuration, the MongoDB connection and the contact import.</p>
+        <h3>Problem Statement</h3>
+        <p>Build the foundation of Delegate AI by:</p>
+        <ul>
+        <li>Creating the project directory and its source files.</li>
+        <li>Configuring OpenAI, ElevenLabs and MongoDB using environment variables.</li>
+        <li>Connecting to MongoDB Atlas through a reusable helper class.</li>
+        <li>Importing a list of contacts from a JSON file into the database.</li>
+        </ul>
+        <h3>Approach</h3>
+        <ul>
+        <li>Create one module for each responsibility (configuration, database, AI, contacts, calling).</li>
+        <li>Keep every secret in a <code>.env</code> file and load it with <code>python-dotenv</code>.</li>
+        <li>Create the OpenAI, ElevenLabs and MongoDB clients once in <code>config.py</code>.</li>
+        <li>Write <code>DBHelper</code> with <code>save()</code>, <code>save_many()</code>, <code>retrieve()</code>, <code>update()</code> and <code>delete()</code>.</li>
+        <li>Write <code>save_contacts()</code> to read <code>contacts.json</code>, parse it and insert all contacts into the <code>contacts</code> collection.</li>
+        <li>Check the imported contacts in MongoDB Atlas.</li>
+        </ul>
+        <h3>Concepts Applied</h3>
+        <ul>
+        <li>Modular Project Structure</li>
+        <li>Environment Variables and <code>python-dotenv</code></li>
+        <li>Reusable Helper Classes</li>
+        <li>MongoDB <code>insert_many()</code></li>
+        <li>JSON Reading and Parsing</li>
+        <li>Separation of Configuration from Logic</li>
+        </ul>
+        <h3>Logic</h3>
+        <pre><code>config.py
+
+    Load .env
+    Read keys and database details
+    Create OpenAI, ElevenLabs and MongoDB clients
+
+database.py
+
+    Connect to MongoDB using the shared settings
+    DBHelper -&gt; select collection, save, save_many, retrieve, update, delete
+
+    save_contacts()
+
+        Read contacts.json
+        Convert text into a dictionary
+        Take the list under &quot;contacts&quot;
+        Select the contacts collection
+        Insert all contacts at once</code></pre>
+        <h3>Output</h3>
+        <p>&lt;img width="830" height="532" alt="day20-config-file" src="https://github.com/user-attachments/assets/1c42fe5f-c977-4d87-a646-cfe8d1f67242" /&gt;</p>
+        <h3>Learning Outcome</h3>
+        <p>Through this assignment, I learned:</p>
+        <ul>
+        <li>Organizing a real-world project into modules.</li>
+        <li>Why configuration and secrets are kept outside the code.</li>
+        <li>Building a database helper that the whole project can reuse.</li>
+        <li>Loading starting data from a JSON file into a database.</li>
+        </ul>
+        <h3>Skills Practiced</h3>
+        <ul>
+        <li>Software Project Structuring</li>
+        <li>Secure Configuration</li>
+        <li>Database Integration</li>
+        <li>File and JSON Handling</li>
+        <li>Problem Solving</li>
+        </ul>
+        <h3>Conclusion</h3>
+        <p>This assignment created the base on which all later Delegate AI features are built. A clean structure, safe configuration and a reusable database layer make it easy to add the task manager, scheduling and AI calling features in the following sessions.</p>
+
+    </main>
+
+    <nav class="entry-pager" aria-label="Previous and next entry">
+        <a class="prev" href="day19.html">← Day 19</a>
+        <a class="next" href="day21.html">Day 21 →</a>
+    </nav>
+
+</body>
+
+</html>
