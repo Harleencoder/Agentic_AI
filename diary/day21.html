@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day 21 - DelegatAI: Task Delegation Agent and Project Setup</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="shortcut icon" href="../assets/images/favicon.png" type="image/x-icon">
+    <link rel="stylesheet" href="../style.css?v=5">
+</head>
+
+<body>
+
+    <header class="entry-head ch3">
+            <nav class="entry-nav" aria-label="Diary">
+                <a href="../index.html#chapters">← All entries</a>
+                <a href="../index.html#ch3-title">Delegate AI</a>
+            </nav>
+            <h1>Day 21: DelegatAI: Task Delegation Agent and Project Setup</h1>
+            <div class="entry-facts">
+                <p><strong>Training:</strong> Agentic AI Training</p>
+                <p><strong>Organisation:</strong> Auribises Technologies</p>
+            </div>
+        </header>
+
+    <main class="day-page">
+
+        <h2>Session Overview</h2>
+        <p>The twenty-first day focused on initializing <strong>DelegatAI</strong>, an AI-powered task delegation application. The session covered project planning, modular architecture, Python environment setup, Git configuration, secure credential management, and MongoDB integration.</p>
+        <p>A JSON-based contact list was also created and imported into MongoDB Atlas using PyMongo.</p>
+        <h2>Topics Covered</h2>
+        <h2>Project Initialization</h2>
+        <ul>
+        <li>DelegatAI Project Overview</li>
+        <li>Modular Software Architecture</li>
+        <li>Python Virtual Environment (<code>venv</code>)</li>
+        <li>Project Directory Structure</li>
+        </ul>
+        <h2>Git and Dependency Configuration</h2>
+        <ul>
+        <li>Git Repository Initialization</li>
+        <li>Connecting a Remote GitHub Repository</li>
+        <li><code>.gitignore</code> Configuration</li>
+        <li><code>requirements.txt</code> and Dependency Installation</li>
+        </ul>
+        <h2>Configuration Management</h2>
+        <ul>
+        <li>Environment Variables</li>
+        <li><code>.env</code> File</li>
+        <li><code>python-dotenv</code> and <code>load_dotenv()</code></li>
+        <li>Configuration Module (<code>config.py</code>)</li>
+        <li>API Client Initialization</li>
+        </ul>
+        <h2>Database Management</h2>
+        <ul>
+        <li>MongoDB Atlas</li>
+        <li>PyMongo</li>
+        <li>Reusable <code>DBHelper</code> Class</li>
+        <li>Database Abstraction Layer</li>
+        <li>CRUD Operations and Batch Insertion</li>
+        </ul>
+        <h2>JSON Processing</h2>
+        <ul>
+        <li>JSON Data Structure</li>
+        <li>Reading JSON Files using Python</li>
+        <li>Contact List Management</li>
+        <li>Batch Import using <code>insert_many()</code></li>
+        </ul>
+        <h2>Learning Outcomes</h2>
+        <p>By the end of this session, I learned:</p>
+        <ul>
+        <li>How to initialize and organize a Python project.</li>
+        <li>Why modular architecture is important.</li>
+        <li>How to create and manage virtual environments.</li>
+        <li>How to configure Git and connect a remote repository.</li>
+        <li>How to protect credentials using environment variables.</li>
+        <li>How to organize application configuration in <code>config.py</code>.</li>
+        <li>How a database helper simplifies MongoDB operations.</li>
+        <li>How to read JSON data and import multiple records into MongoDB Atlas.</li>
+        </ul>
+        <h2>Folder Structure</h2>
+        <pre><code class="language-text">Day-21/
+│
+├── README.md
+├── Notes.md
+├── assignment/
+│   └── README.md
+└── images/</code></pre>
+        <h2>Technologies Used</h2>
+        <ul>
+        <li>Python 3</li>
+        <li>MongoDB Atlas</li>
+        <li>PyMongo</li>
+        <li>JSON</li>
+        <li>Streamlit</li>
+        <li>Google GenAI</li>
+        <li>ElevenLabs</li>
+        <li>python-dotenv</li>
+        <li>Git and GitHub</li>
+        <li>Visual Studio Code</li>
+        </ul>
+        <h2>Key Takeaways</h2>
+        <ul>
+        <li>Modular architecture improves code organization and maintainability.</li>
+        <li>Virtual environments help isolate project dependencies.</li>
+        <li><code>.gitignore</code> prevents sensitive and unnecessary files from being pushed to GitHub.</li>
+        <li>Environment variables keep credentials separate from application code.</li>
+        <li>A reusable database helper simplifies database operations.</li>
+        <li>JSON provides a convenient way to store and import structured data.</li>
+        </ul>
+
+    </main>
+
+    <nav class="entry-pager" aria-label="Previous and next entry">
+        <a class="prev" href="day20.html">← Day 20</a>
+        <a class="next" href="day22.html">Day 22 →</a>
+    </nav>
+
+</body>
+
+</html>
