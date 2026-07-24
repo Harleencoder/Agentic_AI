@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day 22 - DelegatAI: Multi-Page Navigation and Agentic Task Saving</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="shortcut icon" href="../assets/images/favicon.png" type="image/x-icon">
+    <link rel="stylesheet" href="../style.css?v=5">
+</head>
+
+<body>
+
+    <header class="entry-head ch3">
+            <nav class="entry-nav" aria-label="Diary">
+                <a href="../index.html#chapters">← All entries</a>
+                <a href="../index.html#ch3-title">Delegate AI</a>
+            </nav>
+            <h1>Day 22: DelegatAI: Multi-Page Navigation and Agentic Task Saving</h1>
+            <div class="entry-facts">
+                <p><strong>Training:</strong> Agentic AI Training</p>
+                <p><strong>Organisation:</strong> Auribises Technologies</p>
+            </div>
+        </header>
+
+    <main class="day-page">
+
+        <h2>Session Overview</h2>
+        <p>This session focused on developing a multi-page Streamlit application and integrating GenAI function calling into DelegatAI. We learned to organize application pages, separate AI logic from the user interface, and save tasks in MongoDB through function tools.</p>
+        <h2>Topics Covered</h2>
+        <h3>1. Multi-Page Streamlit Application</h3>
+        <ul>
+        <li>Creating separate application pages.</li>
+        <li>Using <code>st.navigation()</code> for page navigation.</li>
+        <li>Importing page functions into <code>app.py</code>.</li>
+        </ul>
+        <h3>2. Software Architecture</h3>
+        <ul>
+        <li>Single Responsibility Principle (SRP).</li>
+        <li>Separation of AI logic and UI.</li>
+        <li>Modular application structure.</li>
+        </ul>
+        <h3>3. GenAI Function Calling</h3>
+        <ul>
+        <li>Understanding function tools and their parameters.</li>
+        <li>Extracting task details from natural language.</li>
+        <li>Executing Python functions through LLM tool calls.</li>
+        <li>Saving tasks into MongoDB.</li>
+        </ul>
+        <h3>4. Agentic Chat Interface</h3>
+        <ul>
+        <li>Using <code>st.chat_message()</code> and <code>st.chat_input()</code>.</li>
+        <li>Connecting the Streamlit interface with the AI agent.</li>
+        <li>Displaying AI responses and task confirmations.</li>
+        </ul>
+        <h2>Learning Outcomes</h2>
+        <ul>
+        <li>Built the structure of a multi-page Streamlit application.</li>
+        <li>Understood the importance of SRP and modular design.</li>
+        <li>Separated AI agent functionality from the chat interface.</li>
+        <li>Learned how GenAI function calling works.</li>
+        <li>Understood how natural language instructions can trigger database operations.</li>
+        </ul>
+        <h2>Technologies Used</h2>
+        <ul>
+        <li>Python</li>
+        <li>Streamlit</li>
+        <li>Google GenAI</li>
+        <li>MongoDB Atlas</li>
+        <li>PyMongo</li>
+        </ul>
+        <h2>Key Takeaways</h2>
+        <ul>
+        <li><code>st.navigation()</code> enables multi-page navigation.</li>
+        <li>SRP improves code organization and maintainability.</li>
+        <li>Function calling connects LLM responses with Python functions.</li>
+        <li>AI agents can extract task details and trigger database operations.</li>
+        <li>Separating AI logic from UI makes applications easier to maintain.</li>
+        </ul>
+
+        <h2>Detailed notes</h2>
+        <h3>Day 22 Notes - Multi-Page Navigation and Agentic Task Saving</h3>
+        <h3>1. Multi-Page Streamlit Application</h3>
+        <p>A multi-page application organizes different features into separate Python files and connects them through a navigation system.</p>
+        <p><strong>Streamlit function:</strong> <code>st.navigation()</code></p>
+        <h3>Pages in DelegatAI</h3>
+        <table><thead><tr><th>Page</th><th>Purpose</th></tr></thead><tbody><tr><td><code>save_tasks.py</code></td><td>AI-powered task saving</td></tr><tr><td><code>execute_calls.py</code></td><td>Phone call execution</td></tr><tr><td><code>dashboard.py</code></td><td>Dashboard and analytics</td></tr></tbody></table>
+        <h3>Navigation Workflow</h3>
+        <pre><code class="language-text">app.py
+  ↓
+st.navigation()
+  ↓
+Sidebar Menu
+  ↓
+User Selects Page
+  ↓
+Corresponding Page Function</code></pre>
+        <p>Each page function is imported into the main <code>app.py</code> file.</p>
+        <h3>2. Single Responsibility Principle (SRP)</h3>
+        <p>SRP states that each module or function should have <strong>one responsibility and one reason to change</strong>.</p>
+        <h3>Application Structure</h3>
+        <table><thead><tr><th>Module</th><th>Responsibility</th></tr></thead><tbody><tr><td><code>config.py</code></td><td>Configuration</td></tr><tr><td><code>database.py</code></td><td>Database operations</td></tr><tr><td><code>aiagent.py</code></td><td>AI logic and function tools</td></tr><tr><td><code>app.py</code></td><td>Application navigation</td></tr><tr><td><code>pages/save_tasks.py</code></td><td>Chat interface</td></tr></tbody></table>
+        <p><strong>Benefits:</strong></p>
+        <ul>
+        <li>Easier debugging and maintenance.</li>
+        <li>Reduced code duplication.</li>
+        <li>Independent module development.</li>
+        <li>Better code organization.</li>
+        </ul>
+        <h3>3. Separating AI Logic from UI</h3>
+        <p>The earlier <code>session16C.py</code> implementation contained the chat interface, AI logic, function tools, and database operations in one file.</p>
+        <p>To improve maintainability, the functionality was separated into two modules.</p>
+        <table><thead><tr><th>Module</th><th>Main Functionality</th></tr></thead><tbody><tr><td><code>aiagent.py</code></td><td>AI interactions, function tools, and database-saving logic</td></tr><tr><td><code>pages/save_tasks.py</code></td><td>Chat interface and user interaction</td></tr></tbody></table>
+        <p>This separation allows the AI agent and user interface to be modified independently.</p>
+        <h3>4. GenAI Function Calling</h3>
+        <p>Function calling allows an LLM to select predefined Python functions based on a user's natural language request.</p>
+        <h3>Example</h3>
+        <p><strong>User:</strong> "Save a task for Amandeep to review the report by Friday."</p>
+        <p>The LLM extracts the following information:</p>
+        <table><thead><tr><th>Parameter</th><th>Value</th></tr></thead><tbody><tr><td>Function</td><td><code>save_task</code></td></tr><tr><td>Assignee</td><td>Amandeep</td></tr><tr><td>Task</td><td>Review the report</td></tr><tr><td>Deadline</td><td>Friday</td></tr></tbody></table>
+        <h3>Function Tool Components</h3>
+        <ul>
+        <li><strong>Name:</strong> Function identifier.</li>
+        <li><strong>Description:</strong> Explains the function's purpose.</li>
+        <li><strong>Parameters:</strong> Defines the required inputs.</li>
+        </ul>
+        <h3>Function Calling Workflow</h3>
+        <pre><code class="language-text">User Request
+     ↓
+LLM Understands Intent
+     ↓
+Selects Function Tool
+     ↓
+Extracts Parameters
+     ↓
+Python Executes Function
+     ↓
+Task Saved in MongoDB
+     ↓
+Result Returned to LLM
+     ↓
+Confirmation Displayed</code></pre>
+        <p><strong>Important:</strong> The LLM selects the function, but the application executes the actual Python function.</p>
+        <h3>5. Streamlit Chat Interface</h3>
+        <p>The chat interface was implemented in <code>pages/save_tasks.py</code>.</p>
+        <h3>Important Streamlit Components</h3>
+        <table><thead><tr><th>Component</th><th>Purpose</th></tr></thead><tbody><tr><td><code>st.chat_message()</code></td><td>Displays chat messages</td></tr><tr><td><code>st.chat_input()</code></td><td>Accepts user input</td></tr></tbody></table>
+        <p>The page captures user messages, calls the AI agent, and displays the generated responses.</p>
+        <h3>6. Complete Application Workflow</h3>
+        <pre><code class="language-text">User Opens Application
+        ↓
+      app.py
+        ↓
+    Navigation
+        ↓
+     Save Tasks
+        ↓
+    User Input
+        ↓
+    aiagent.py
+        ↓
+    GenAI Model
+        ↓
+  Function Tool Execution
+        ↓
+   database.py
+        ↓
+   MongoDB Atlas
+        ↓
+ Confirmation in Chat</code></pre>
+        <h3>7. Quick Revision</h3>
+        <table><thead><tr><th>Concept</th><th>Purpose</th></tr></thead><tbody><tr><td><code>st.navigation()</code></td><td>Multi-page navigation</td></tr><tr><td>SRP</td><td>One responsibility per module</td></tr><tr><td><code>st.chat_message()</code></td><td>Displays chat messages</td></tr><tr><td><code>st.chat_input()</code></td><td>Accepts user input</td></tr><tr><td><code>aiagent.py</code></td><td>Handles AI agent logic</td></tr><tr><td>Function Calling</td><td>Invokes predefined Python functions</td></tr><tr><td>MongoDB</td><td>Stores extracted task information</td></tr></tbody></table>
+        <h3>Summary</h3>
+        <p>Day 22 focused on converting DelegatAI into a modular, multi-page application. The main learning was separating the Streamlit chat interface from AI agent logic and using GenAI function calling to extract task details and save them into MongoDB.</p>
+
+    </main>
+
+    <nav class="entry-pager" aria-label="Previous and next entry">
+        <a class="prev" href="day21.html">← Day 21</a>
+        <a class="next" href="day23.html">Day 23 →</a>
+    </nav>
+
+</body>
+
+</html>
