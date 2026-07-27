@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day 23 - DelegatAI: ElevenLabs Outbound Calls &amp; Status Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="shortcut icon" href="../assets/images/favicon.png" type="image/x-icon">
+    <link rel="stylesheet" href="../style.css?v=5">
+</head>
+
+<body>
+
+    <header class="entry-head ch3">
+            <nav class="entry-nav" aria-label="Diary">
+                <a href="../index.html#chapters">← All entries</a>
+                <a href="../index.html#ch3-title">Delegate AI</a>
+            </nav>
+            <h1>Day 23: DelegatAI: ElevenLabs Outbound Calls &amp; Status Dashboard</h1>
+            <div class="entry-facts">
+                <p><strong>Training:</strong> Agentic AI Training</p>
+                <p><strong>Organisation:</strong> Auribises Technologies</p>
+            </div>
+        </header>
+
+    <main class="day-page">
+
+        <h2>Overview</h2>
+        <p>Today's session focused on integrating <strong>ElevenLabs Conversational AI</strong> into DelegatAI to make automated outbound calls and track their execution status.</p>
+        <p>We created a separate caller agent module, connected it with MongoDB and Streamlit, and developed a dashboard to monitor call progress.</p>
+        <h2>Key Topics Covered</h2>
+        <ul>
+        <li>Centralized database configuration using <code>DB_NAME = &#x27;delegate_ai&#x27;</code>.</li>
+        <li>MongoDB database and collection references in <code>database.py</code>.</li>
+        <li>Updated GenAI function tools to extract contact names with task details.</li>
+        <li>Created <code>calleragent.py</code> for outbound calling and status tracking.</li>
+        <li>Integrated ElevenLabs Outbound Call API with Twilio.</li>
+        <li>Stored <code>conversation_id</code> in MongoDB for tracking calls.</li>
+        <li>Developed call execution and dashboard interfaces using Streamlit.</li>
+        <li>Retrieved call status and duration through the ElevenLabs Conversation API.</li>
+        </ul>
+        <h2>Technologies Used</h2>
+        <ul>
+        <li>Python</li>
+        <li>Streamlit</li>
+        <li>MongoDB and PyMongo</li>
+        <li>ElevenLabs Conversational AI</li>
+        <li>Twilio</li>
+        <li>GenAI Function Calling</li>
+        <li>Requests API</li>
+        </ul>
+        <h2>Learning Outcomes</h2>
+        <ul>
+        <li>Understood how AI agents can initiate automated phone calls.</li>
+        <li>Learned to connect contact information with pending tasks.</li>
+        <li>Understood how conversation IDs help track call execution.</li>
+        <li>Implemented API-based status fetching and database updates.</li>
+        <li>Learned to display task and call metrics through a dashboard.</li>
+        </ul>
+        <h2>Key Takeaway</h2>
+        <p>DelegatAI evolved into a voice-enabled task delegation system that can save tasks, initiate AI-powered outbound calls, and monitor call statuses through a centralized dashboard.</p>
+
+        <h2>Detailed notes</h2>
+        <h3>Day 23 Notes - DelegatAI Caller Agent &amp; Dashboard</h3>
+        <p><strong>Date:</strong> 24 July 2026</p>
+        <h3>1. Centralized Database Configuration</h3>
+        <p>The database name was moved to <code>config.py</code> to avoid hardcoding it across multiple files.</p>
+        <pre><code class="language-python">DB_NAME = &#x27;delegate_ai&#x27;</code></pre>
+        <p>In <code>database.py</code>, the database and collection references are initialized using this configuration.</p>
+        <p>Main collections:</p>
+        <ul>
+        <li><code>contacts</code></li>
+        <li><code>tasks</code></li>
+        <li><code>conversations</code></li>
+        </ul>
+        <h3>2. Updating Task Information</h3>
+        <p>The GenAI function tool was updated to extract the contact's name along with task details.</p>
+        <p><strong>Example:</strong></p>
+        <p>User prompt: <em>"Call Mannat and ask her to send the sales report by 4 PM."</em></p>
+        <p>Extracted information:</p>
+        <ul>
+        <li><strong>Name:</strong> Mannat</li>
+        <li><strong>Task:</strong> Send the sales report</li>
+        <li><strong>Deadline:</strong> 4 PM</li>
+        </ul>
+        <p>This information is saved in MongoDB and displayed in the Streamlit interface.</p>
+        <h3>3. Caller Agent – <code>calleragent.py</code></h3>
+        <p>A separate module was created to handle voice calling and conversation status tracking.</p>
+        <h3><code>execute_pending_calls()</code></h3>
+        <p>This function:</p>
+        <ol>
+        <li>Fetches pending tasks from MongoDB.</li>
+        <li>Finds the contact's phone number.</li>
+        <li>Sends an outbound call request to ElevenLabs.</li>
+        <li>Receives the <code>conversation_id</code>.</li>
+        <li>Updates the task status and saves the conversation ID in MongoDB.</li>
+        </ol>
+        <h3>ElevenLabs Outbound Call API</h3>
+        <p><strong>Endpoint:</strong></p>
+        <pre><code class="language-text">https://api.elevenlabs.io/v1/convai/twilio/outbound-call</code></pre>
+        <p>The request uses:</p>
+        <ul>
+        <li>ElevenLabs API key in the request header.</li>
+        <li>Agent ID and recipient phone number in the request payload.</li>
+        <li>Task instructions as the agent's conversation prompt.</li>
+        </ul>
+        <h3>4. Call Execution Interface</h3>
+        <p>The <code>pages/execute_calls.py</code> page connects the Streamlit interface with <code>execute_pending_calls()</code>.</p>
+        <p>It displays:</p>
+        <ul>
+        <li>Contact name</li>
+        <li>Task description</li>
+        <li>Deadline</li>
+        <li>Current task status</li>
+        <li>Button to trigger outbound calls</li>
+        </ul>
+        <p>After successful initiation, the returned results are displayed on the interface.</p>
+        <h3>5. Conversation Status Tracking</h3>
+        <p>Outbound calls are asynchronous, so their status may change after initiation.</p>
+        <p>Two functions were introduced in <code>calleragent.py</code>:</p>
+        <table><thead><tr><th>Function</th><th>Purpose</th></tr></thead><tbody><tr><td><code>fetch_conversation_status()</code></td><td>Fetches the status of a particular conversation using its ID</td></tr><tr><td><code>update_all_call_statuses()</code></td><td>Checks and updates statuses for active tasks</td></tr></tbody></table>
+        <p>The status API uses the conversation ID:</p>
+        <pre><code class="language-text">https://api.elevenlabs.io/v1/convai/conversations/{conversation_id}</code></pre>
+        <p>The retrieved status and call duration are synchronized with MongoDB.</p>
+        <p><strong>Important:</strong> The <code>conversation_id</code> must be stored because it is required to retrieve the call's status and related details later.</p>
+        <h3>6. Dashboard Integration</h3>
+        <p>The <code>pages/dashboard.py</code> page displays task and call execution information.</p>
+        <p>Main dashboard features:</p>
+        <ul>
+        <li>Total tasks</li>
+        <li>Pending tasks</li>
+        <li>Initiated calls</li>
+        <li>Completed calls</li>
+        <li>Task execution table</li>
+        <li>Call status and duration</li>
+        </ul>
+        <p>The refresh button calls <code>update_all_call_statuses()</code> to fetch the latest available statuses from ElevenLabs.</p>
+        <h3>7. Complete Application Workflow</h3>
+        <ol>
+        <li>User enters a task through the Streamlit chat interface.</li>
+        <li>GenAI extracts the contact name, task and deadline.</li>
+        <li>Task is saved in MongoDB with <code>pending</code> status.</li>
+        <li>User triggers outbound calls from the execution page.</li>
+        <li>Caller agent finds the contact's phone number.</li>
+        <li>ElevenLabs initiates the AI phone call through Twilio.</li>
+        <li>The returned <code>conversation_id</code> is saved in MongoDB.</li>
+        <li>Dashboard requests the latest conversation status.</li>
+        <li>MongoDB is updated and the dashboard displays the results.</li>
+        </ol>
+        <h3>8. Important Concepts</h3>
+        <table><thead><tr><th>Concept</th><th>Purpose</th></tr></thead><tbody><tr><td>Outbound Call API</td><td>Initiates AI-powered phone calls</td></tr><tr><td>Conversation ID</td><td>Uniquely identifies a call conversation</td></tr><tr><td>Status Polling</td><td>Retrieves updated call status</td></tr><tr><td>MongoDB Collections</td><td>Store contacts, tasks and conversation data</td></tr><tr><td>Dashboard</td><td>Displays task and call execution metrics</td></tr><tr><td>SRP</td><td>Separates task saving, calling and dashboard responsibilities</td></tr></tbody></table>
+        <h3>Quick Revision</h3>
+        <ul>
+        <li><code>config.py</code> – Stores centralized configuration, including <code>DB_NAME = &#x27;delegate_ai&#x27;</code>.</li>
+        <li><code>database.py</code> – Provides MongoDB database and collection references.</li>
+        <li><code>aiagent.py</code> – Extracts task details and contact names using GenAI function tools.</li>
+        <li><code>calleragent.py</code> – Handles outbound calls and conversation status fetching.</li>
+        <li><code>execute_calls.py</code> – Provides the call execution interface.</li>
+        <li><code>dashboard.py</code> – Displays task metrics and call statuses.</li>
+        </ul>
+        <p><strong>Key Learning:</strong> Integrated ElevenLabs outbound calling with DelegatAI and learned how to track asynchronous call execution using conversation IDs and a Streamlit dashboard.</p>
+
+    </main>
+
+    <nav class="entry-pager" aria-label="Previous and next entry">
+        <a class="prev" href="day22.html">← Day 22</a>
+        <a class="next" href="day24.html">Day 24 →</a>
+    </nav>
+
+</body>
+
+</html>
