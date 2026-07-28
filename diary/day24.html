@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day 24 - Delegate AI: Web Search APIs &amp; Web Scraping</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="shortcut icon" href="../assets/images/favicon.png" type="image/x-icon">
+    <link rel="stylesheet" href="../style.css?v=5">
+</head>
+
+<body>
+
+    <header class="entry-head ch3">
+            <nav class="entry-nav" aria-label="Diary">
+                <a href="../index.html#chapters">← All entries</a>
+                <a href="../index.html#ch3-title">Delegate AI</a>
+            </nav>
+            <h1>Day 24: Delegate AI: Web Search APIs &amp; Web Scraping</h1>
+            <div class="entry-facts">
+                <p><strong>Training:</strong> Agentic AI Training</p>
+                <p><strong>Organisation:</strong> Auribises Technologies</p>
+            </div>
+        </header>
+
+    <main class="day-page">
+
+        <h2>Session Overview</h2>
+        <p>This session focused on retrieving information from the internet using <strong>REST APIs</strong> and <strong>web scraping</strong>. We explored how Python applications can access external information through search APIs and extract useful content from website HTML.</p>
+        <h2>Key Topics Covered</h2>
+        <ul>
+        <li><strong>Serper Search API:</strong> Integrated web search using Python's <code>requests</code> library and HTTP POST requests.</li>
+        <li><strong>JSON Handling:</strong> Sent search queries as JSON payloads and extracted organic search results, including titles and snippets.</li>
+        <li><strong>Web Scraping:</strong> Used <code>requests</code> to fetch website HTML content.</li>
+        <li><strong>BeautifulSoup:</strong> Parsed HTML and extracted text from elements such as anchor (<code>&lt;a&gt;</code>) tags.</li>
+        <li><strong>API vs Web Scraping:</strong> Understood the difference between retrieving structured data through APIs and extracting information directly from web pages.</li>
+        </ul>
+        <h2>Technologies Used</h2>
+        <ul>
+        <li>Python</li>
+        <li>Requests</li>
+        <li>Serper Search API</li>
+        <li>BeautifulSoup</li>
+        <li>JSON</li>
+        </ul>
+        <h2>Learning Outcomes</h2>
+        <ul>
+        <li>Learned how to connect Python applications with REST APIs.</li>
+        <li>Understood HTTP POST requests and JSON data exchange.</li>
+        <li>Retrieved and displayed search results from Serper.</li>
+        <li>Learned basic HTML parsing and data extraction using BeautifulSoup.</li>
+        <li>Understood two approaches to collecting information from the internet.</li>
+        </ul>
+        <h2>Key Takeaway</h2>
+        <p>Search APIs and web scraping allow AI applications to retrieve external information dynamically, helping agents work with information beyond their locally stored data.</p>
+
+        <h2>Detailed notes</h2>
+        <h3>Day 23 Notes - Web Search APIs &amp; Web Scraping</h3>
+        <h3>1. Introduction</h3>
+        <p>Web search APIs and web scraping help Python applications retrieve information from the internet.</p>
+        <p>Two approaches covered:</p>
+        <ul>
+        <li><strong>API Integration:</strong> Retrieves structured data from an external service.</li>
+        <li><strong>Web Scraping:</strong> Extracts information directly from a website's HTML.</li>
+        </ul>
+        <h3>2. Using Serper Search API</h3>
+        <p><strong>Serper</strong> provides search engine results through an API.</p>
+        <p><strong>Libraries used:</strong></p>
+        <ul>
+        <li><code>requests</code> – Sends HTTP requests to the API.</li>
+        <li><code>json</code> – Handles JSON data.</li>
+        </ul>
+        <p><strong>Working:</strong></p>
+        <ol>
+        <li>Prepare a search query.</li>
+        <li>Send it to the Serper API using an HTTP POST request.</li>
+        <li>Pass the query as a JSON payload.</li>
+        <li>Receive the response in JSON format.</li>
+        <li>Extract organic search results.</li>
+        <li>Display each result's title and snippet.</li>
+        </ol>
+        <p><strong>Important concepts:</strong></p>
+        <ul>
+        <li><strong>POST Request:</strong> Sends data to an API.</li>
+        <li><strong>JSON Payload:</strong> Data sent in JSON format.</li>
+        <li><strong>JSON Response:</strong> Structured data returned by the API.</li>
+        <li><strong>Organic Results:</strong> Regular search results returned by the search engine.</li>
+        </ul>
+        <h3>3. Introduction to Web Scraping</h3>
+        <p>Web scraping is the process of extracting useful information from website pages.</p>
+        <p><strong>Libraries used:</strong></p>
+        <table><thead><tr><th>Library</th><th>Purpose</th></tr></thead><tbody><tr><td><code>requests</code></td><td>Fetches webpage HTML</td></tr><tr><td><code>BeautifulSoup</code></td><td>Parses HTML content</td></tr></tbody></table>
+        <p><strong>Working:</strong></p>
+        <ol>
+        <li>Send an HTTP request to a website using <code>requests</code>.</li>
+        <li>Fetch the HTML response.</li>
+        <li>Parse the HTML using BeautifulSoup.</li>
+        <li>Locate required HTML elements.</li>
+        <li>Extract and display their text.</li>
+        </ol>
+        <h3>Extracting Anchor Tags</h3>
+        <ul>
+        <li>Anchor tags (<code>&lt;a&gt;</code>) represent links in HTML.</li>
+        <li>BeautifulSoup can locate these elements.</li>
+        <li>Their text content can be extracted for display.</li>
+        </ul>
+        <h3>4. API Integration vs Web Scraping</h3>
+        <table><thead><tr><th>API Integration</th><th>Web Scraping</th></tr></thead><tbody><tr><td>Uses an API to retrieve data</td><td>Extracts data from webpage HTML</td></tr><tr><td>Usually returns structured data</td><td>Parses HTML content</td></tr><tr><td>Uses API endpoints</td><td>Uses website URLs</td></tr><tr><td>Depends on API availability and access</td><td>Depends on webpage structure and access</td></tr></tbody></table>
+        <h3>5. Class Activity</h3>
+        <ul>
+        <li>Connected to Serper using HTTP POST requests.</li>
+        <li>Sent search queries through JSON payloads.</li>
+        <li>Extracted titles and snippets from search results.</li>
+        <li>Retrieved webpage HTML using Requests.</li>
+        <li>Parsed HTML and extracted anchor tag content using BeautifulSoup.</li>
+        </ul>
+        <h3>6. Quick Revision</h3>
+        <ul>
+        <li><strong>REST API:</strong> Allows applications to communicate through HTTP requests.</li>
+        <li><strong>Requests:</strong> Python library for sending HTTP requests.</li>
+        <li><strong>JSON:</strong> Format used to exchange structured data.</li>
+        <li><strong>Serper:</strong> Search API used to retrieve web search results.</li>
+        <li><strong>Web Scraping:</strong> Extracting information from websites.</li>
+        <li><strong>BeautifulSoup:</strong> Python library for parsing HTML.</li>
+        <li><strong>Anchor Tag:</strong> HTML <code>&lt;a&gt;</code> element used to create links.</li>
+        </ul>
+        <h3>Key Takeaway</h3>
+        <p>APIs provide structured access to external services, while web scraping extracts information from website content. Both techniques help AI agents gather information dynamically.</p>
+
+    </main>
+
+    <nav class="entry-pager" aria-label="Previous and next entry">
+        <a class="prev" href="day23.html">← Day 23</a>
+        <a class="next" href="day25.html">Day 25 →</a>
+    </nav>
+
+</body>
+
+</html>
