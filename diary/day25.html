@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day 25 - DelegatAI: Platform Enhancement &amp; Automation</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="shortcut icon" href="../assets/images/favicon.png" type="image/x-icon">
+    <link rel="stylesheet" href="../style.css?v=5">
+</head>
+
+<body>
+
+    <header class="entry-head ch3">
+            <nav class="entry-nav" aria-label="Diary">
+                <a href="../index.html#chapters">← All entries</a>
+                <a href="../index.html#ch3-title">Delegate AI</a>
+            </nav>
+            <h1>Day 25: DelegatAI: Platform Enhancement &amp; Automation</h1>
+            <div class="entry-facts">
+                <p><strong>Training:</strong> Agentic AI Training</p>
+                <p><strong>Organisation:</strong> Auribises Technologies</p>
+            </div>
+        </header>
+
+    <main class="day-page">
+
+        <h2>Overview</h2>
+        <p>Today's session focused on enhancing DelegatAI with a modern Streamlit interface, expanded GenAI capabilities, automated outbound calling, and an executive dashboard.</p>
+        <p>The application was improved to support natural language task creation and retrieval, contact management, automatic call execution, and real-time operational metrics.</p>
+        <h2>Key Topics Covered</h2>
+        <ul>
+        <li>Modern Streamlit UI using custom HTML, CSS, and glassmorphism styling.</li>
+        <li>Expanded GenAI function tools for task creation and natural language querying.</li>
+        <li>Contact CRUD operations using MongoDB.</li>
+        <li>Date-based and status-based task filtering.</li>
+        <li>Automated outbound call execution through ElevenLabs.</li>
+        <li>Error handling for missing contact information.</li>
+        <li>Executive dashboard with task, call, and contact metrics.</li>
+        <li>Centralized database configuration using <code>DB_NAME = &#x27;delegate_ai&#x27;</code>.</li>
+        </ul>
+        <h2>Technologies Used</h2>
+        <ul>
+        <li>Python</li>
+        <li>Streamlit</li>
+        <li>HTML and CSS</li>
+        <li>Google GenAI Function Calling</li>
+        <li>MongoDB and PyMongo</li>
+        <li>ElevenLabs Conversational AI</li>
+        <li>Twilio</li>
+        </ul>
+        <h2>Learning Outcomes</h2>
+        <ul>
+        <li>Learned to customize Streamlit interfaces using CSS and HTML.</li>
+        <li>Expanded AI agent capabilities through function calling.</li>
+        <li>Implemented natural language task retrieval and contact management.</li>
+        <li>Understood automated, event-driven call execution.</li>
+        <li>Learned to monitor system activity using dashboard metrics.</li>
+        </ul>
+        <h2>Key Takeaway</h2>
+        <p>DelegatAI became a more interactive and automated AI voice delegation platform, combining natural language interaction, contact management, automatic calling, and executive-level monitoring.</p>
+
+        <h2>Detailed notes</h2>
+        <h3>Day 25 Notes - DelegatAI Platform Enhancement</h3>
+        <p><strong>Date:</strong> 25 July 2026</p>
+        <h3>1. Modern Interactive UI – Vibe Coding</h3>
+        <p>The Streamlit interface was modernized using custom HTML and CSS styling.</p>
+        <p><strong>Key improvements:</strong></p>
+        <ul>
+        <li>Glassmorphism-style cards with transparent backgrounds and blur effects.</li>
+        <li>Dynamic, color-coded status badges.</li>
+        <li>Improved typography, spacing, and layout.</li>
+        <li>Consistent styling across task, call execution, and dashboard pages.</li>
+        </ul>
+        <p><strong>Purpose:</strong> To make the application more interactive and visually appealing.</p>
+        <h3>2. Expanded GenAI Agent Capabilities</h3>
+        <p>The <code>aiagent.py</code> module was enhanced with function tools for task management and natural language queries.</p>
+        <h3>A. Task Creation</h3>
+        <p>The agent extracts task information such as:</p>
+        <ul>
+        <li>Task title and description</li>
+        <li>Contact name</li>
+        <li>Action type (call, message, email)</li>
+        <li>Deadline</li>
+        </ul>
+        <h3>B. Natural Language Task Querying</h3>
+        <p>The agent can retrieve tasks based on status and time filters.</p>
+        <p><strong>Examples:</strong></p>
+        <ul>
+        <li>"Show pending tasks."</li>
+        <li>"Show tasks from yesterday."</li>
+        <li>"How many calls were made today?"</li>
+        </ul>
+        <p>The <code>fetch_tasks</code> tool uses:</p>
+        <ul>
+        <li><code>status</code> – Filters tasks by pending, calling, completed, failed, or all.</li>
+        <li><code>time_filter</code> – Filters tasks by today, yesterday, this week, or all.</li>
+        </ul>
+        <h3>C. Contact CRUD Operations</h3>
+        <p>Contact management was added through GenAI function tools and MongoDB helper methods.</p>
+        <table><thead><tr><th>Operation</th><th>Purpose</th></tr></thead><tbody><tr><td>Create</td><td>Save a new contact</td></tr><tr><td>Read</td><td>Retrieve contact details</td></tr><tr><td>Update</td><td>Update an existing contact's phone number</td></tr><tr><td>Delete</td><td>Remove a contact</td></tr></tbody></table>
+        <p><strong>Example command:</strong></p>
+        <p>"Save Mannat with phone number +91 98765 12345."</p>
+        <p>The <code>save_or_update_contact()</code> method uses MongoDB <code>update_one()</code> with <code>upsert=True</code> to insert or update contact details.</p>
+        <p>The <code>get_contact_by_name()</code> method retrieves a contact using their name.</p>
+        <h3>3. Automated Outbound Call Execution</h3>
+        <p>Previously, users had to click a button to trigger pending calls. This workflow was updated to automatically initiate calls when a call task is saved.</p>
+        <h3>Automated Workflow</h3>
+        <ol>
+        <li>User creates a task through the AI chat interface.</li>
+        <li>GenAI extracts the task details.</li>
+        <li>Task is saved in MongoDB with <code>pending</code> status and <code>call</code> action.</li>
+        <li>The system automatically invokes <code>execute_pending_calls()</code>.</li>
+        <li>Caller agent searches for the contact's phone number.</li>
+        <li>ElevenLabs outbound calling is triggered.</li>
+        <li>Task status and call information are updated in MongoDB.</li>
+        </ol>
+        <h3>Error Handling</h3>
+        <p>If the contact is not found, the task is marked as <code>failed</code> and an error message is stored.</p>
+        <p>Datetime fields such as <code>called_at</code> and <code>updated_at</code> help track call execution.</p>
+        <h3>4. Executive Dashboard &amp; System Metrics</h3>
+        <p>The <code>pages/dashboard.py</code> page was enhanced to display important operational metrics using Streamlit metric cards.</p>
+        <p><strong>Dashboard baseline metrics:</strong></p>
+        <table><thead><tr><th>Metric</th><th>Value</th></tr></thead><tbody><tr><td>Total Calls</td><td>7</td></tr><tr><td>Total Tasks</td><td>12</td></tr><tr><td>Calls Failed</td><td>3</td></tr><tr><td>Total Contacts</td><td>31</td></tr></tbody></table>
+        <p>Additional information includes:</p>
+        <ul>
+        <li>Completed calls</li>
+        <li>Pending tasks</li>
+        <li>Task execution directory</li>
+        <li>Call status and timestamps</li>
+        </ul>
+        <p>MongoDB <code>count_documents()</code> is used to calculate the total counts.</p>
+        <h3>5. Database Configuration</h3>
+        <p>The database name is maintained centrally in <code>config.py</code>.</p>
+        <pre><code class="language-python">DB_NAME = &#x27;delegate_ai&#x27;</code></pre>
+        <p>MongoDB collections used:</p>
+        <ul>
+        <li><code>tasks</code></li>
+        <li><code>contacts</code></li>
+        <li><code>conversations</code></li>
+        </ul>
+        <p>This avoids hardcoding database names across application modules.</p>
+        <h3>6. Overall Application Workflow</h3>
+        <ol>
+        <li>User enters a natural language command through Streamlit.</li>
+        <li>GenAI identifies the required operation.</li>
+        <li>Function tools create tasks, retrieve tasks, or manage contacts.</li>
+        <li>Task information is stored in MongoDB.</li>
+        <li>Pending call tasks automatically trigger the caller agent.</li>
+        <li>ElevenLabs handles outbound AI calling.</li>
+        <li>MongoDB stores task and call execution details.</li>
+        <li>The executive dashboard displays updated system metrics.</li>
+        </ol>
+        <h3>7. Important Concepts</h3>
+        <table><thead><tr><th>Concept</th><th>Purpose</th></tr></thead><tbody><tr><td>Glassmorphism</td><td>Modern UI design using transparency and blur</td></tr><tr><td>GenAI Function Calling</td><td>Allows the AI to invoke application functions</td></tr><tr><td>Natural Language Querying</td><td>Retrieves information through conversational commands</td></tr><tr><td>CRUD</td><td>Create, Read, Update, and Delete operations</td></tr><tr><td>Upsert</td><td>Inserts a record if it does not already exist</td></tr><tr><td>Automated Execution</td><td>Triggers calls without manual button clicks</td></tr><tr><td>Dashboard Metrics</td><td>Displays overall system performance</td></tr></tbody></table>
+        <h3>Quick Revision</h3>
+        <ul>
+        <li><code>config.py</code> – Centralized database configuration (<code>DB_NAME = &#x27;delegate_ai&#x27;</code>).</li>
+        <li><code>database.py</code> – MongoDB contact operations.</li>
+        <li><code>aiagent.py</code> – Task creation, querying, and contact-related function tools.</li>
+        <li><code>calleragent.py</code> – Automated outbound call execution.</li>
+        <li><code>pages/save_tasks.py</code> – Modern task creation interface.</li>
+        <li><code>pages/execute_calls.py</code> – Call execution and monitoring interface.</li>
+        <li><code>pages/dashboard.py</code> – Executive metrics and task directory.</li>
+        </ul>
+        <p><strong>Key Learning:</strong> Enhanced DelegatAI with modern UI styling, agentic task querying, contact CRUD operations, automated outbound calls, and dashboard-based system monitoring.</p>
+
+    </main>
+
+    <nav class="entry-pager" aria-label="Previous and next entry">
+        <a class="prev" href="day24.html">← Day 24</a>
+        <a class="next" href="day26.html">Day 26 →</a>
+    </nav>
+
+</body>
+
+</html>
