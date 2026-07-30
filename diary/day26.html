@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day 26 - Python Microservices with Flask &amp; Google Cloud Firestore</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="shortcut icon" href="../assets/images/favicon.png" type="image/x-icon">
+    <link rel="stylesheet" href="../style.css?v=5">
+</head>
+
+<body>
+
+    <header class="entry-head ch3">
+            <nav class="entry-nav" aria-label="Diary">
+                <a href="../index.html#chapters">← All entries</a>
+                <a href="../index.html#ch3-title">Delegate AI</a>
+            </nav>
+            <h1>Day 26: Python Microservices with Flask &amp; Google Cloud Firestore</h1>
+            <div class="entry-facts">
+                <p><strong>Training:</strong> Agentic AI Training</p>
+                <p><strong>Organisation:</strong> Auribises Technologies</p>
+            </div>
+        </header>
+
+    <main class="day-page">
+
+        <h2>Overview</h2>
+        <p>Today's session focused on developing Python web applications and RESTful APIs using the <strong>Flask framework</strong> and integrating <strong>Google Cloud Firestore</strong> for cloud-based NoSQL data storage.</p>
+        <p>We explored Flask routing, dynamic URL parameters, query strings, JSON responses, and HTML template rendering. We also connected Firestore using the Firebase Admin SDK and implemented CRUD operations and form-based data submission.</p>
+        <h2>Key Topics Covered</h2>
+        <ul>
+        <li>Introduction to Flask, FastAPI, and Django.</li>
+        <li>Flask application setup and development server.</li>
+        <li>Static routes and dynamic URL parameters.</li>
+        <li>HTTP GET query parameters using <code>request.args</code>.</li>
+        <li>JSON responses using <code>jsonify()</code>.</li>
+        <li>HTML template rendering using <code>render_template()</code> and Jinja2.</li>
+        <li>Google Cloud Firestore architecture and authentication.</li>
+        <li>Firestore CRUD operations.</li>
+        <li>Flask POST routes and HTML form handling.</li>
+        <li>Integration of Flask applications with Firestore.</li>
+        </ul>
+        <h2>Technologies Used</h2>
+        <ul>
+        <li>Python</li>
+        <li>Flask</li>
+        <li>HTML and Jinja2</li>
+        <li>Google Cloud Firestore</li>
+        <li>Firebase Admin SDK</li>
+        <li>REST APIs</li>
+        </ul>
+        <h2>Learning Outcomes</h2>
+        <ul>
+        <li>Learned to create lightweight Python web applications using Flask.</li>
+        <li>Understood URL routing and HTTP request handling.</li>
+        <li>Learned to build JSON-based API endpoints.</li>
+        <li>Understood server-side HTML template rendering.</li>
+        <li>Connected Python applications with Google Cloud Firestore.</li>
+        <li>Implemented database CRUD operations and form submissions.</li>
+        </ul>
+        <h2>Key Takeaway</h2>
+        <p>Learned how to build Python web services using Flask and connect them with Google Cloud Firestore for cloud-based data storage and management.</p>
+
+        <h2>Detailed notes</h2>
+        <h3>Day 26 Notes - Flask Framework &amp; Google Cloud Firestore</h3>
+        <h3>1. Introduction to Flask</h3>
+        <p><strong>Flask</strong> is a lightweight Python web framework used to develop web applications, REST APIs, and microservices.</p>
+        <h3>Python Web Frameworks</h3>
+        <table><thead><tr><th>Framework</th><th>Main Use</th></tr></thead><tbody><tr><td>Flask</td><td>Lightweight applications and microservices</td></tr><tr><td>FastAPI</td><td>High-performance APIs and asynchronous applications</td></tr><tr><td>Django</td><td>Full-stack web applications</td></tr></tbody></table>
+        <h3>Basic Flask Application</h3>
+        <pre><code class="language-python">from flask import Flask
+
+app = Flask(&#x27;MyApp&#x27;)
+
+@app.route(&#x27;/&#x27;)
+def home():
+    return &#x27;Welcome to Flask&#x27;
+
+if __name__ == &#x27;__main__&#x27;:
+    app.run(debug=True)</code></pre>
+        <ul>
+        <li><code>Flask()</code> creates the application instance.</li>
+        <li><code>@app.route()</code> defines a URL endpoint.</li>
+        <li><code>app.run(debug=True)</code> starts the development server.</li>
+        </ul>
+        <h3>2. Flask Routing &amp; Request Handling</h3>
+        <p>Flask supports static routes, dynamic URL parameters, and query string parameters.</p>
+        <h3>A. Static Routes</h3>
+        <pre><code class="language-python">@app.route(&#x27;/about&#x27;)
+def about():
+    return &#x27;About Us&#x27;</code></pre>
+        <h3>B. Dynamic URL Parameters</h3>
+        <p>Dynamic routes accept values directly from the URL.</p>
+        <pre><code class="language-python">@app.route(&#x27;/hello/&lt;name&gt;&#x27;)
+def hello(name):
+    return f&quot;Hello {name}&quot;</code></pre>
+        <p>Example: <code>/hello/Mannat</code> returns <code>Hello Mannat</code>.</p>
+        <h3>C. Query Parameters</h3>
+        <p><code>request.args.get()</code> retrieves values from an HTTP GET query string.</p>
+        <pre><code class="language-python">from flask import request
+
+@app.route(&#x27;/search&#x27;)
+def search():
+    keyword = request.args.get(&#x27;q&#x27;)
+    city = request.args.get(&#x27;city&#x27;)
+    return f&quot;Searching {keyword} in {city}&quot;</code></pre>
+        <p>Example URL:</p>
+        <pre><code class="language-text">/search?q=flask&amp;city=ludhiana</code></pre>
+        <h3>D. JSON Responses</h3>
+        <p><code>jsonify()</code> converts Python dictionaries into JSON HTTP responses.</p>
+        <pre><code class="language-python">from flask import jsonify
+
+@app.route(&#x27;/weather&#x27;)
+def weather():
+    data = {
+        &#x27;city&#x27;: &#x27;ludhiana&#x27;,
+        &#x27;temperature&#x27;: &#x27;24 degrees&#x27;,
+        &#x27;rain&#x27;: 75
+    }
+    return jsonify(data)</code></pre>
+        <h3>3. HTML Template Rendering – Jinja2</h3>
+        <p>Instead of writing HTML directly inside Python functions, Flask provides <code>render_template()</code> to render separate HTML files.</p>
+        <p><strong>Project structure:</strong></p>
+        <pre><code class="language-text">project/
+├── session25A.py
+└── templates/
+    └── index.html</code></pre>
+        <p><strong>Flask example:</strong></p>
+        <pre><code class="language-python">from flask import Flask, render_template
+
+app = Flask(&#x27;MyApp&#x27;)
+
+@app.route(&#x27;/&#x27;)
+def home():
+    return render_template(
+        &#x27;index.html&#x27;,
+        name=&#x27;Task Delegation Agent&#x27;
+    )</code></pre>
+        <ul>
+        <li><code>render_template()</code> loads an HTML file from the <code>templates</code> folder.</li>
+        <li>Jinja2 allows dynamic values to be passed into HTML templates.</li>
+        </ul>
+        <h3>4. Google Cloud Firestore</h3>
+        <p><strong>Firestore</strong> is a cloud-hosted NoSQL document database provided by Google Firebase.</p>
+        <p>Unlike relational databases that organize data into tables and rows, Firestore stores information in collections and documents.</p>
+        <h3>Firestore Data Structure</h3>
+        <pre><code class="language-text">users (Collection)
+│
+├── john (Document)
+│   ├── name
+│   ├── email
+│   └── orders (Sub-collection)
+│       ├── o1 (Document)
+│       └── o2 (Document)
+│
+└── jim (Document)
+    └── name</code></pre>
+        <p><strong>Main components:</strong></p>
+        <ul>
+        <li>Collection – Groups related documents.</li>
+        <li>Document – Stores data as key-value fields.</li>
+        <li>Sub-collection – Stores nested collections inside documents.</li>
+        </ul>
+        <h3>Firebase Admin SDK Connection</h3>
+        <p>A service account JSON key is used to authenticate the Python application with Firebase.</p>
+        <pre><code class="language-python">import firebase_admin
+from firebase_admin import credentials, firestore
+
+cred = credentials.Certificate(&#x27;service-account-key.json&#x27;)
+firebase_admin.initialize_app(cred)
+
+db = firestore.client()</code></pre>
+        <h3>5. Firestore CRUD Operations</h3>
+        <p>CRUD stands for <strong>Create, Read, Update, and Delete</strong>.</p>
+        <table><thead><tr><th>Operation</th><th>Firestore Method</th><th>Purpose</th></tr></thead><tbody><tr><td>Create</td><td><code>.add()</code></td><td>Adds a new document</td></tr><tr><td>Read</td><td><code>.stream()</code></td><td>Retrieves documents</td></tr><tr><td>Filter</td><td><code>.where()</code></td><td>Retrieves matching documents</td></tr><tr><td>Update</td><td><code>.update()</code></td><td>Modifies document fields</td></tr><tr><td>Delete</td><td><code>.delete()</code></td><td>Removes a document</td></tr></tbody></table>
+        <h3>A. Create</h3>
+        <pre><code class="language-python">db.collection(&#x27;tasks&#x27;).add({
+    &#x27;title&#x27;: &#x27;Send report&#x27;,
+    &#x27;status&#x27;: &#x27;pending&#x27;
+})</code></pre>
+        <h3>B. Read</h3>
+        <pre><code class="language-python">docs = db.collection(&#x27;tasks&#x27;).stream()
+
+for task in docs:
+    print(task.id, task.to_dict())</code></pre>
+        <h3>C. Filter</h3>
+        <pre><code class="language-python">docs = db.collection(&#x27;tasks&#x27;).where(
+    &#x27;status&#x27;, &#x27;==&#x27;, &#x27;pending&#x27;
+).stream()</code></pre>
+        <h3>D. Update</h3>
+        <pre><code class="language-python">db.collection(&#x27;tasks&#x27;).document(doc_id).update({
+    &#x27;status&#x27;: &#x27;completed&#x27;
+})</code></pre>
+        <h3>E. Delete</h3>
+        <pre><code class="language-python">db.collection(&#x27;tasks&#x27;).document(doc_id).delete()</code></pre>
+        <h3>6. Flask POST Endpoint with Firestore</h3>
+        <p>The final practical combined Flask form handling with Firestore database storage.</p>
+        <h3>Important Concepts</h3>
+        <ul>
+        <li>GET – Used to request a page or retrieve information.</li>
+        <li>POST – Used to submit data to the server.</li>
+        <li><code>request.form</code> – Retrieves submitted HTML form values.</li>
+        <li><code>methods=[&#x27;POST&#x27;]</code> – Allows a route to handle POST requests.</li>
+        </ul>
+        <h3>Example Workflow</h3>
+        <ol>
+        <li>User opens the registration page.</li>
+        <li>Flask renders <code>register-user.html</code>.</li>
+        <li>User submits the registration form.</li>
+        <li>Flask receives data through <code>request.form</code>.</li>
+        <li>Firebase Admin SDK saves the data in Firestore.</li>
+        <li>Flask renders a confirmation page.</li>
+        </ol>
+        <p><strong>Example POST route:</strong></p>
+        <pre><code class="language-python">@app.route(&#x27;/save-user&#x27;, methods=[&#x27;POST&#x27;])
+def save_user_in_db():
+    user_data = {
+        &#x27;name&#x27;: request.form[&#x27;name&#x27;],
+        &#x27;email&#x27;: request.form[&#x27;email&#x27;]
+    }
+
+    db.collection(&#x27;users&#x27;).add(user_data)
+
+    return render_template(
+        &#x27;home.html&#x27;,
+        name=user_data[&#x27;name&#x27;]
+    )</code></pre>
+        <h3>7. Complete Flask &amp; Firestore Workflow</h3>
+        <pre><code class="language-text">Browser / Client
+       |
+       | GET /
+       v
+Flask Application
+       |
+       v
+Render Registration Form
+       |
+       | POST /save-user
+       v
+request.form
+       |
+       v
+Firebase Admin SDK
+       |
+       v
+Google Cloud Firestore
+       |
+       v
+Save User Document
+       |
+       v
+Render Confirmation Page</code></pre>
+        <h3>Quick Revision</h3>
+        <ul>
+        <li>Flask – Lightweight Python web framework.</li>
+        <li><code>@app.route()</code> – Defines application routes.</li>
+        <li><code>&lt;name&gt;</code> – Dynamic URL parameter.</li>
+        <li><code>request.args</code> – Reads GET query parameters.</li>
+        <li><code>jsonify()</code> – Returns JSON responses.</li>
+        <li><code>render_template()</code> – Renders HTML templates using Jinja2.</li>
+        <li>Firestore – Cloud-based NoSQL document database.</li>
+        <li>Firebase Admin SDK – Connects Python applications with Firebase.</li>
+        <li><code>.add()</code>, <code>.stream()</code>, <code>.where()</code>, <code>.update()</code>, <code>.delete()</code> – Firestore database operations.</li>
+        <li><code>request.form</code> – Reads submitted HTML form data.</li>
+        </ul>
+        <p><strong>Key Learning:</strong> Understood how Flask handles web requests and connects with Google Cloud Firestore to build cloud-integrated Python applications.</p>
+
+    </main>
+
+    <nav class="entry-pager" aria-label="Previous and next entry">
+        <a class="prev" href="day25.html">← Day 25</a>
+        <a class="next" href="day27.html">Day 27 →</a>
+    </nav>
+
+</body>
+
+</html>
