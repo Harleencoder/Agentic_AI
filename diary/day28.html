@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day 28 - Marine, phase 1: Foundation, data layer and the Contact Agent</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="shortcut icon" href="../assets/images/favicon.png" type="image/x-icon">
+    <link rel="stylesheet" href="../style.css?v=5">
+</head>
+
+<body>
+
+    <header class="entry-head ch4">
+            <nav class="entry-nav" aria-label="Diary">
+                <a href="../index.html#chapters">← All entries</a>
+                <a href="../index.html#ch4-title">Marine</a>
+            </nav>
+            <h1>Day 28: Marine, phase 1: Foundation, data layer and the Contact Agent</h1>
+            <div class="entry-facts">
+                <p><strong>Project:</strong> Marine</p>
+                <p><strong>Phase:</strong> 1 of 3</p>
+                <p><strong>Stack:</strong> Streamlit, Gemini, ElevenLabs, MongoDB Atlas</p>
+            </div>
+        </header>
+
+    <main class="day-page">
+
+        <h2>Session Overview</h2>
+        <p>With the training sessions complete, the last three days went into my own capstone project, <strong>Marine</strong>, an AI-assisted task delegation workspace. A manager describes work in plain language, for example <em>"Assign Rahul to prepare the sales report by tomorrow at 6 PM with high priority and call him"</em>, and Marine turns it into a structured task, phones the assignee with an AI voice agent, reads the conversation and keeps the task up to date.</p>
+        <p>I split the build into three phases. Phase 1, covered here, laid the foundation every later feature stands on: configuration and secrets, the MongoDB data layer, the Streamlit application shell, and the first agent, which manages contacts through Gemini function calling.</p>
+        <img src="../assets/images/d28-marine_architecture.png" alt="Marine system architecture" class="activity-image" loading="lazy">
+        <h2>Technology Stack</h2>
+        <table><thead><tr><th>Layer</th><th>Technology</th><th>Used for</th></tr></thead><tbody><tr><td>Interface</td><td>Streamlit (multi-page)</td><td>Overview, Delegate Tasks, AI Calls, Contacts and AI Assistant pages</td></tr><tr><td>Reasoning</td><td>Google Gemini (<code>google-genai</code>)</td><td>Function calling and structured JSON output</td></tr><tr><td>Voice</td><td>ElevenLabs Conversational AI over Twilio</td><td>Outbound calls to assignees</td></tr><tr><td>Database</td><td>MongoDB Atlas (<code>pymongo</code>)</td><td><code>tasks</code> and <code>contacts</code> collections</td></tr><tr><td>Config</td><td><code>python-dotenv</code></td><td>Keeping API keys and credentials out of the code</td></tr><tr><td>Charts</td><td>Plotly</td><td>Dashboard visualisations</td></tr></tbody></table>
+        <h2>Configuration and Secrets</h2>
+        <p>All keys and credentials are read from a <code>.env</code> file, which is listed in <code>.gitignore</code>, so nothing secret is committed. <code>config.py</code> builds the MongoDB connection string from its parts and creates the Gemini and ElevenLabs clients once, so every module imports the same clients.</p>
+        <pre><code class="language-python"># config.py
+import os
+from dotenv import load_dotenv
+from google import genai
+from elevenlabs import ElevenLabs
+
+load_dotenv()
+
+GEMINI_API_KEY = os.getenv(&#x27;GEMINI_API_KEY&#x27;)
+GEMINI_MODEL = &quot;gemini-3.5-flash-lite&quot;
+ELEVENLABS_API_KEY = os.getenv(&#x27;ELEVENLABS_API_KEY&#x27;)
+ELEVENLABS_AGENT_ID = os.getenv(&#x27;ELEVENLABS_AGENT_ID&#x27;)
+ELEVENLABS_PHONE_NUMBER_ID = os.getenv(&#x27;ELEVENLABS_PHONE_NUMBER_ID&#x27;)
+
+MONGODB_URI = f&quot;mongodb+srv://{MONGODB_USERNAME}:{MONGODB_PASSWORD}@{MONGODB_CLUSTER}&quot;
+DB_Name = &quot;Delegate_AI_Project&quot;
+
+gemini_client = genai.Client(api_key=GEMINI_API_KEY)
+elevenlabs_client = ElevenLabs(api_key=ELEVENLABS_API_KEY,
+                               base_url=&quot;https://api.us.elevenlabs.io&quot;)</code></pre>
+        <h2>The Data Layer</h2>
+        <p><code>database.py</code> opens one MongoDB Atlas connection and exposes the two collections the whole app works with. It also keeps the <code>DBHelper</code> class from the training days for generic save, retrieve, update and delete operations, plus a helper that bulk-imports contacts from <code>contacts.json</code>.</p>
+        <pre><code class="language-python"># database.py
+from pymongo import MongoClient
+from pymongo.server_api import ServerApi
+from config import MONGODB_URI, DB_Name
+
+mongo_client = MongoClient(MONGODB_URI, server_api=ServerApi(&#x27;1&#x27;))
+db = mongo_client[DB_Name]
+tasks_collection = db[&#x27;tasks&#x27;]
+contacts_collection = db[&#x27;contacts&#x27;]</code></pre>
+        <img src="../assets/images/d28-marine_er.png" alt="Marine ER diagram" class="activity-image" loading="lazy">
+        <h2>The Application Shell</h2>
+        <p><code>app.py</code> registers the five pages with <code>st.navigation</code>, hides Streamlit's default menu, loads one global stylesheet and draws a custom sidebar with the Marine brand. Pages are plain functions, which keeps each screen in its own file under <code>pages/</code>.</p>
+        <pre><code class="language-python"># app.py
+pages = {
+    &quot;overview&quot;:  st.Page(page_dashboard, title=&quot;Overview&quot;,
+                         icon=&quot;:material/dashboard:&quot;, default=True),
+    &quot;tasks&quot;:     st.Page(page_tasks, title=&quot;Delegate Tasks&quot;,
+                         icon=&quot;:material/task_alt:&quot;, url_path=&quot;tasks&quot;),
+    &quot;calls&quot;:     st.Page(page_calls, title=&quot;AI Calls&quot;,
+                         icon=&quot;:material/call:&quot;, url_path=&quot;calls&quot;),
+    &quot;contacts&quot;:  st.Page(page_contacts, title=&quot;Contacts&quot;,
+                         icon=&quot;:material/group:&quot;, url_path=&quot;contacts&quot;),
+    &quot;assistant&quot;: st.Page(page_ai_dashboard, title=&quot;AI Assistant&quot;,
+                         icon=&quot;:material/auto_awesome:&quot;, url_path=&quot;assistant&quot;),
+}
+
+pg = st.navigation(list(pages.values()), position=&quot;hidden&quot;)
+show_sidebar(pages)
+pg.run()</code></pre>
+        <h2>The Contact Agent</h2>
+        <p>Every call needs a valid phone number, so contacts came first. Before anything reaches the database, names are normalised to lower case and phone numbers to international format, so "Rahul", " rahul " and "RAHUL" are the same person and a ten-digit number gets the <code>+91</code> prefix.</p>
+        <pre><code class="language-python"># aiagent_contacts.py
+def normalize_phone(phone):
+    phone = re.sub(r&quot;[\s\-()]&quot;, &quot;&quot;, str(phone))
+
+    if phone.startswith(&quot;00&quot;):
+        phone = &quot;+&quot; + phone[2:]
+    elif re.fullmatch(r&quot;[0-9]{10}&quot;, phone):
+        phone = &quot;+91&quot; + phone
+    elif re.fullmatch(r&quot;91[0-9]{10}&quot;, phone):
+        phone = &quot;+&quot; + phone
+
+    if not re.fullmatch(r&quot;\+[1-9][0-9]{7,14}&quot;, phone):
+        raise ValueError(&quot;Please provide a valid phone number &quot;
+                         &quot;with its country code.&quot;)
+    return phone</code></pre>
+        <p>The five operations (save, update, delete, list, search) are declared to Gemini as tools. Gemini only chooses the function and fills in the arguments; automatic function calling is switched off, so my Python code decides whether and how the operation actually runs.</p>
+        <pre><code class="language-python"># aiagent_contacts.py
+def agentic_contacts(input_list):
+    user_text = input_list[-1][&quot;content&quot;]
+
+    response = gemini_client.models.generate_content(
+        model=GEMINI_MODEL,
+        contents=user_text,
+        config=types.GenerateContentConfig(
+            system_instruction=(
+                &quot;You are Marine Contact Intelligence, ... &quot;
+                &quot;Never invent names or phone numbers. &quot;
+                &quot;Ask for missing information. &quot;
+                &quot;Only modify contacts when explicitly requested.&quot;),
+            tools=[tools],
+            automatic_function_calling=types.AutomaticFunctionCallingConfig(disable=True),
+        ),
+    )
+
+    if not response.function_calls:
+        return response.text or &quot;Please provide more information.&quot;
+
+    call = response.function_calls[0]
+    arguments = dict(call.args or {})
+
+    if call.name == &quot;save_contact&quot;:
+        return save_contact(arguments)
+    elif call.name == &quot;search_contact&quot;:
+        return search_contact(query=arguments[&quot;query&quot;])
+    # ... update_contact, delete_contact, list_contact</code></pre>
+        <p>Deletion is deliberately strict: the tool description tells Gemini to call <code>delete_contact</code> only when the user asks for it and gives both the name and the phone number.</p>
+        <h2>Key Learnings</h2>
+        <ul>
+        <li>Reading every secret from the environment keeps the repository safe to share.</li>
+        <li>Normalising data at the point of entry prevents duplicate contacts later.</li>
+        <li>Disabling automatic function calling keeps the final decision in my own code, not the model's.</li>
+        <li>A thin <code>app.py</code> with one function per page makes a multi-page Streamlit app easy to grow.</li>
+        </ul>
+        <h2>Next Phase</h2>
+        <p>With contacts in place, phase 2 adds the Task Agent and the Caller Agent that turns a saved task into a real phone call.</p>
+
+    </main>
+
+    <nav class="entry-pager" aria-label="Previous and next entry">
+        <a class="prev" href="day27.html">← Day 27</a>
+        <a class="next" href="day29.html">Day 29 →</a>
+    </nav>
+
+</body>
+
+</html>
