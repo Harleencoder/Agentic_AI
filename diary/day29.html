@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day 29 - Marine, phase 2: Task delegation and AI voice calls</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="shortcut icon" href="../assets/images/favicon.png" type="image/x-icon">
+    <link rel="stylesheet" href="../style.css?v=5">
+</head>
+
+<body>
+
+    <header class="entry-head ch4">
+            <nav class="entry-nav" aria-label="Diary">
+                <a href="../index.html#chapters">← All entries</a>
+                <a href="../index.html#ch4-title">Marine</a>
+            </nav>
+            <h1>Day 29: Marine, phase 2: Task delegation and AI voice calls</h1>
+            <div class="entry-facts">
+                <p><strong>Project:</strong> Marine</p>
+                <p><strong>Phase:</strong> 2 of 3</p>
+                <p><strong>Stack:</strong> Streamlit, Gemini, ElevenLabs, MongoDB Atlas</p>
+            </div>
+        </header>
+
+    <main class="day-page">
+
+        <h2>Session Overview</h2>
+        <p>Phase 2 is the core of Marine: turning a sentence into a task and the task into a phone call. The <strong>Task Agent</strong> extracts the title, assignee, action, priority, deadline and call time from plain language and saves a validated task. The <strong>Caller Agent</strong> then claims eligible tasks safely and asks an ElevenLabs voice agent to call the assignee through Twilio, passing the task details as dynamic variables.</p>
+        <img src="../assets/images/d29-marine_call_flow.png" alt="Marine call flow" class="activity-image" loading="lazy">
+        <h2>The Task Agent</h2>
+        <p>Gemini receives the current local date and time with every request, so phrases like "tomorrow at 6 PM" can be turned into an exact ISO timestamp. The instructions also forbid the model from inventing deadlines or claiming that a call has happened.</p>
+        <pre><code class="language-python"># aiagent_tasks.py
+def agentic_save(input_list):
+    user_text = input_list[-1][&quot;content&quot;]
+    now = datetime.now()
+
+    instructions = f&quot;&quot;&quot;
+You are Marine Task Intelligence.
+
+Current local date and time:
+{now.strftime(&#x27;%Y-%m-%d %H:%M:%S&#x27;)}
+
+Rules:
+- Create tasks only when requested.
+- Use medium priority unless specified.
+- Convert explicitly provided dates and times into ISO format.
+- Do not invent deadlines or scheduled call times.
+- Saving a task does not initiate or authorize calls.
+- Never delete or update unless explicitly requested.
+&quot;&quot;&quot;
+    response = gemini_client.models.generate_content(
+        model=GEMINI_MODEL, contents=user_text,
+        config=types.GenerateContentConfig(
+            system_instruction=instructions,
+            tools=[types.Tool(function_declarations=tools)],
+            automatic_function_calling=types.AutomaticFunctionCallingConfig(disable=True),
+        ),
+    )
+    ...
+    if name == &quot;save_task&quot;:
+        arguments[&quot;user_original_text&quot;] = user_text
+        return save_task(arguments)</code></pre>
+        <h2>Validating a Task Before It Is Saved</h2>
+        <p>The model's output is treated as a suggestion, not as truth. <code>save_task</code> checks every field again in Python: required details, allowed actions and priorities, a deadline in the future, and a call time that falls before the deadline. Automatic calling is off unless the manager explicitly authorises it.</p>
+        <pre><code class="language-python"># aiagent_tasks.py
+def save_task(task, *, authorize_call=False, call_now=False):
+    ...
+    if not title or not description or not name:
+        return &quot;Please provide all required task details.&quot;
+    if action not in ACTIONS:          # call, message, email, others
+        return &quot;Invalid action.&quot;
+    if deadline and deadline &lt;= now:
+        return &quot;The deadline must be in the future.&quot;
+
+    if authorize_call is True:
+        if action != &quot;call&quot;:
+            return &quot;Automatic calling is only available for call tasks.&quot;
+        next_call_at = now if call_now else next_call_at
+        next_call_at = next_allowed_time(next_call_at)
+
+    if deadline and next_call_at and next_call_at &gt; deadline:
+        return &quot;The notification call must be before the deadline.&quot;
+
+    authorized = authorize_call is True and action == &quot;call&quot;
+    document = {
+        &quot;title&quot;: title, &quot;name&quot;: name, &quot;action&quot;: action,
+        &quot;priority&quot;: priority, &quot;deadline&quot;: deadline,
+        &quot;status&quot;: &quot;pending&quot;,
+        &quot;communication_status&quot;: &quot;scheduled&quot; if authorized else &quot;not_informed&quot;,
+        &quot;next_call_at&quot;: next_call_at,
+        &quot;retry_count&quot;: 0,
+        &quot;auto_call_enabled&quot;: authorized,
+        &quot;transcript&quot;: [], &quot;call_history&quot;: [],
+        &quot;created_at&quot;: now,
+    }
+    tasks_collection.insert_one(document)</code></pre>
+        <h2>Calling Hours and Retries</h2>
+        <p>Marine only calls between 9 AM and 8 PM. Any time outside that window is moved to the next allowed moment, and an unanswered call is retried at most three times, sixty minutes apart.</p>
+        <pre><code class="language-python"># calleragent.py
+MAX_ATTEMPTS = 3
+RETRY_DELAY = 60
+CALL_START_HOUR = 9
+CALL_END_HOUR = 20
+
+def next_allowed_time(value):
+    if value.hour &lt; CALL_START_HOUR:
+        return value.replace(hour=CALL_START_HOUR, minute=0, second=0, microsecond=0)
+    if value.hour &gt;= CALL_END_HOUR:
+        return (value + datetime.timedelta(days=1)).replace(
+            hour=CALL_START_HOUR, minute=0, second=0, microsecond=0)
+    return value</code></pre>
+        <h2>Claiming a Task Safely</h2>
+        <p>Two people pressing "Call" at the same time, or the scheduler and a person acting together, must never phone someone twice. The Caller Agent uses MongoDB's atomic <code>find_one_and_update</code> to move a task into the <code>calling</code> state only if it is still eligible; whoever loses the race simply gets nothing back and skips the task.</p>
+        <pre><code class="language-python"># calleragent.py
+task = tasks_collection.find_one_and_update(
+    condition,                       # still eligible right now
+    {&#x27;$set&#x27;: {
+        &#x27;communication_status&#x27;: &#x27;calling&#x27;,
+        &#x27;conversation_id&#x27;: None,
+        &#x27;transcript&#x27;: [],
+        &#x27;call_claimed_at&#x27;: now,
+        &#x27;next_call_at&#x27;: None,
+    }},
+    return_document=ReturnDocument.AFTER,
+)
+if not task:
+    continue                         # someone else already claimed it</code></pre>
+        <p>Before dialling, the agent looks up the contact's number and checks that the person has not asked to stop receiving calls. Missing numbers and opt-outs are flagged as <code>verification_required</code> instead of failing silently.</p>
+        <h2>Placing the Call</h2>
+        <p>The task is summarised into a short brief that the ElevenLabs agent receives as dynamic variables. The brief tells the agent to identify itself as an AI assistant, respect requests to stop calling, and ask for an agreed follow-up time.</p>
+        <pre><code class="language-python"># calleragent.py
+summary = (
+    f&quot;Call purpose: {call_type}\n&quot;
+    f&quot;Task: {title}\n&quot;
+    f&quot;Description: {task.get(&#x27;description&#x27;, &#x27;&#x27;)}\n&quot;
+    f&quot;Priority: {task.get(&#x27;priority&#x27;, &#x27;medium&#x27;)}&quot;
+    &quot;\nIdentify yourself as an AI assistant. &quot;
+    &quot;Respect requests to stop calling. &quot;
+)
+
+response = elevenlabs_client.conversational_ai.twilio.outbound_call(
+    agent_id=ELEVENLABS_AGENT_ID,
+    agent_phone_number_id=ELEVENLABS_PHONE_NUMBER_ID,
+    to_number=phone,
+    conversation_initiation_client_data={
+        &#x27;dynamic_variables&#x27;: {
+            &#x27;contact_name&#x27;: name,
+            &#x27;task_summary&#x27;: summary,
+        }
+    },
+)
+
+tasks_collection.update_one(guard, {&#x27;$set&#x27;: {
+    &#x27;conversation_id&#x27;: response.conversation_id,
+    &#x27;called_at&#x27;: datetime.datetime.now(),
+    &#x27;call_type&#x27;: call_type,
+}})</code></pre>
+        <p>If the provider call fails, the error is cleaned of any sensitive values before it is stored, automatic calling is switched off for that task, and the attempt is recorded in <code>call_history</code> for review.</p>
+        <img src="../assets/images/d29-marine_sequence.png" alt="Marine sequence diagram" class="activity-image" loading="lazy">
+        <h2>Key Learnings</h2>
+        <ul>
+        <li>The model extracts and suggests; Python validates and decides.</li>
+        <li>Atomic database updates are the simplest reliable lock for "call exactly once".</li>
+        <li>Calling hours, retry limits and opt-outs belong in code, not in the prompt.</li>
+        <li>Passing a short, structured brief as dynamic variables keeps each call on topic.</li>
+        </ul>
+        <h2>Next Phase</h2>
+        <p>Phase 3 closes the loop: reading what was said on the call, scheduling follow-ups only with consent, and turning everything into a dashboard and an analytics assistant.</p>
+
+    </main>
+
+    <nav class="entry-pager" aria-label="Previous and next entry">
+        <a class="prev" href="day28.html">← Day 28</a>
+        <a class="next" href="day30.html">Day 30 →</a>
+    </nav>
+
+</body>
+
+</html>
