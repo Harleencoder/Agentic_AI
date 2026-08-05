@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day 30 - Marine, phase 3: Transcript intelligence, automation and the dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="shortcut icon" href="../assets/images/favicon.png" type="image/x-icon">
+    <link rel="stylesheet" href="../style.css?v=5">
+</head>
+
+<body>
+
+    <header class="entry-head ch4">
+            <nav class="entry-nav" aria-label="Diary">
+                <a href="../index.html#chapters">← All entries</a>
+                <a href="../index.html#ch4-title">Marine</a>
+            </nav>
+            <h1>Day 30: Marine, phase 3: Transcript intelligence, automation and the dashboard</h1>
+            <div class="entry-facts">
+                <p><strong>Project:</strong> Marine</p>
+                <p><strong>Phase:</strong> 3 of 3</p>
+                <p><strong>Stack:</strong> Streamlit, Gemini, ElevenLabs, MongoDB Atlas</p>
+            </div>
+        </header>
+
+    <main class="day-page">
+
+        <h2>Session Overview</h2>
+        <p>The final phase turns Marine from a tool that makes calls into one that understands them. After each call, the <strong>Transcript Analyzer</strong> asks Gemini to classify the outcome and pull out promised completion and follow-up times as structured JSON. A background <strong>Scheduler</strong> runs the whole loop every thirty seconds, and the <strong>Overview</strong> dashboard and <strong>AI Assistant</strong> give the manager a live, read-only picture of the workspace.</p>
+        <img src="../assets/images/d30-marine_concept.png" alt="Marine concept" class="activity-image" loading="lazy">
+        <h2>Reading the Conversation</h2>
+        <p>Gemini returns JSON that must match a fixed schema, so the result can be stored without guessing. Each call ends in one of seven outcomes: acknowledged, in progress, completed, callback requested, declined, opt out, or unclear. The prompt treats the transcript as untrusted data and only accepts the assignee's own words as evidence of progress.</p>
+        <pre><code class="language-python"># transcript_analyzer.py
+schema = {
+    &quot;type&quot;: &quot;object&quot;,
+    &quot;properties&quot;: {
+        &quot;outcome&quot;: {
+            &quot;type&quot;: &quot;string&quot;,
+            &quot;enum&quot;: [&quot;acknowledged&quot;, &quot;in_progress&quot;, &quot;completed&quot;,
+                     &quot;callback_requested&quot;, &quot;declined&quot;, &quot;opt_out&quot;, &quot;unclear&quot;],
+        },
+        &quot;summary&quot;: {&quot;type&quot;: &quot;string&quot;},
+        &quot;expected_completion_at&quot;: {&quot;type&quot;: &quot;string&quot;, &quot;nullable&quot;: True},
+        &quot;followup_at&quot;: {&quot;type&quot;: &quot;string&quot;, &quot;nullable&quot;: True},
+        &quot;followup_consent&quot;: {&quot;type&quot;: &quot;boolean&quot;},
+        &quot;followup_evidence_index&quot;: {&quot;type&quot;: &quot;integer&quot;, &quot;nullable&quot;: True},
+    },
+}
+
+response = gemini_client.models.generate_content(
+    model=GEMINI_MODEL,
+    contents=prompt,
+    config=types.GenerateContentConfig(
+        system_instruction=instructions,
+        response_mime_type=&quot;application/json&quot;,
+        response_schema=schema,
+    ),
+)</code></pre>
+        <h2>Follow-ups Only With Consent</h2>
+        <p>A follow-up call is scheduled only when the assignee clearly agreed to one. Gemini has to point at the exact line of the transcript that shows consent, and Python checks that line again: it must be spoken by the assignee, it cannot be a bare "thank you", "okay" or "bye", and a short "yes" only counts if it directly answers a question about calling back. The check also understands Hindi and Punjabi replies.</p>
+        <pre><code class="language-python"># transcript_analyzer.py
+def has_followup_evidence(task, analysis):
+    &quot;&quot;&quot;Conservative evidence gate; ambiguous replies require manual review.&quot;&quot;&quot;
+    turns = task.get(&quot;transcript&quot;) or []
+    index = analysis.get(&quot;followup_evidence_index&quot;)
+    if type(index) is not int or not 0 &lt;= index &lt; len(turns):
+        return False
+    turn = turns[index]
+    if turn.get(&quot;role&quot;) != &quot;user&quot;:
+        return False
+
+    message = str(turn.get(&quot;message&quot;, &quot;&quot;)).strip().casefold()
+    normalized = re.sub(r&quot;[^\w\s]&quot;, &quot;&quot;, message).strip()
+    if normalized in {&quot;thank you&quot;, &quot;thanks&quot;, &quot;goodbye&quot;, &quot;bye&quot;, &quot;okay&quot;, &quot;ok&quot;, &quot;&quot;}:
+        return False
+    if analysis.get(&quot;followup_consent&quot;) is not True:
+        return False
+
+    call_words = r&quot;\b(call|callback|follow[ -]?up|phone|फोन|कॉल|ਫੋਨ|ਕਾਲ)\b&quot;
+    if re.search(call_words, message) and re.search(
+            r&quot;\b(please|can you|could you|call me|call back|yes|haan|hanji)\b&quot;, message):
+        return True
+    ...</code></pre>
+        <p>The analysis then updates the task: an opt-out stops all future calls, a completed task is never reopened, and when the promised completion time is later than the deadline the task is marked as a delay risk.</p>
+        <pre><code class="language-python"># transcript_analyzer.py  (inside prepare_task_update)
+fields.update({
+    &quot;expected_completion_at&quot;: expected,
+    &quot;followup_at&quot;: parse_local_time(requested_time),
+    &quot;followup_consent&quot;: consent,
+    &quot;delay_risk&quot;: expected &gt; deadline if expected and deadline else None,
+})
+
+if outcome == &quot;opt_out&quot;:
+    fields.update({&quot;communication_status&quot;: &quot;opted_out&quot;,
+                   &quot;auto_call_enabled&quot;: False, &quot;next_call_at&quot;: None})</code></pre>
+        <h2>The Automation Scheduler</h2>
+        <p><code>scheduler.py</code> runs separately from the Streamlit app. Every thirty seconds it refreshes the status of ongoing calls, analyses finished conversations and places the calls that are due. It starts in a safe preview mode; real calls are only placed when it is launched with <code>--live</code>.</p>
+        <pre><code class="language-python"># scheduler.py
+CHECK_INTERVAL = 30
+
+def run_cycle(live=False):
+    if live:
+        for update in fetch_conversation_status():      # [1] refresh calls
+            print(update)
+        for analysis in process_pending_analyses():     # [2] read transcripts
+            print(analysis)
+
+    due_calls = get_due_calls()                          # [3] calls that are due
+    ...
+
+def start_scheduler(live=False):
+    while True:
+        try:
+            run_cycle(live=live)
+        except Exception as exc:
+            print(&quot;Scheduler error:&quot;, type(exc).__name__, str(exc))
+        time.sleep(CHECK_INTERVAL)</code></pre>
+        <pre><code class="language-bash">python scheduler.py          # preview: shows what would happen
+python scheduler.py --live   # authorised automatic calls</code></pre>
+        <h2>Analytics and the AI Assistant</h2>
+        <p><code>analytics.py</code> is a read-only layer of small MongoDB queries: totals, pending, overdue, upcoming calls, failed calls, completion rate and more. The Overview page uses them for its cards, charts and a predictive panel that compares each deadline with the assignee's promised completion time.</p>
+        <pre><code class="language-python"># analytics.py
+def _overdue():
+    return _and(OPEN, {&#x27;deadline&#x27;: {&#x27;$type&#x27;: &#x27;date&#x27;, &#x27;$lt&#x27;: datetime.now()}})
+
+def count_total_tasks():   return _count_tasks({})
+def count_overdue_tasks(): return _count_tasks(_overdue())
+def count_upcoming_calls(): return _count_tasks(_upcoming())
+def count_failed_calls():  return _count_tasks(FAILED)</code></pre>
+        <p>The AI Assistant page answers questions like "How many calls failed yesterday?" by letting Gemini call these analytics functions as tools, keeping the last ten messages as chat history. It can only read: every figure it gives comes from a tool result, never from the model's imagination.</p>
+        <pre><code class="language-python"># aiagent_dashboard.py
+def dashboard_agent(user_input: str, history=None) -&gt; str:
+    config = types.GenerateContentConfig(
+        system_instruction=SYSTEM_INSTRUCTIONS,
+        tools=[gemini_tools],
+        automatic_function_calling=types.AutomaticFunctionCallingConfig(disable=True),
+    )
+    chat_history = [
+        types.Content(role=&quot;model&quot; if m[&quot;role&quot;] == &quot;assistant&quot; else &quot;user&quot;,
+                      parts=[types.Part.from_text(text=str(m[&quot;content&quot;]))])
+        for m in (history or [])[-10:]
+    ]
+    chat = gemini_client.chats.create(model=GEMINI_MODEL, config=config,
+                                      history=chat_history)
+    response = chat.send_message(user_input)
+    # run each requested analytics tool, then send the results back to Gemini</code></pre>
+        <img src="../assets/images/d30-marine_dfd_level1.png" alt="Marine data flow, level 1" class="activity-image" loading="lazy">
+        <h2>Project Outcome</h2>
+        <p>By the end of phase 3, Marine covered the full delegation loop:</p>
+        <ol>
+        <li>Describe a task in plain language and have it saved with validated details.</li>
+        <li>Inform the assignee with an AI voice call during calling hours.</li>
+        <li>Read the conversation, record what was promised, and follow up only with consent.</li>
+        <li>See progress, risks and call performance on a live dashboard, and ask questions about it.</li>
+        </ol>
+        <h2>Reflection</h2>
+        <p>Building Marine brought together almost everything from the training: Python data structures and OOP, MongoDB CRUD, Streamlit pages, function calling, voice agents and careful prompt design. The most important lesson was where to draw the line between the model and the code. Gemini is excellent at understanding language, but the rules that protect real people (who gets called, when, how often, and whether they agreed) are written and enforced in Python.</p>
+        <h2>Future Scope</h2>
+        <ul>
+        <li>WhatsApp and email delivery for message and email tasks.</li>
+        <li>Multi-user workspaces with roles for managers and team members.</li>
+        <li>Calendar integration so deadlines and follow-ups appear in the manager's schedule.</li>
+        <li>Deployment as a container with the scheduler running as its own service.</li>
+        </ul>
+
+    </main>
+
+    <nav class="entry-pager" aria-label="Previous and next entry">
+        <a class="prev" href="day29.html">← Day 29</a>
+        <a class="next" href="../index.html">Back to the diary →</a>
+    </nav>
+
+</body>
+
+</html>
